@@ -11,6 +11,7 @@ const SAGE = '#9db38a'
 const SAGE_DEEP = '#7a9268'
 const GOLD = '#d9b25f'
 const WOOD = '#d9a48a'
+const WOOD_DEEP = '#c08b70'
 
 /* ── Mascots ────────────────────────────────────── */
 
