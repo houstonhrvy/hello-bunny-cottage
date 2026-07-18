@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Rose, Bow, RoseVine } from './Decor.jsx'
+import { RoseVine, PottedPlant, RoseVase } from './Decor.jsx'
+import { scenes } from './Scenes.jsx'
 import { ExitDoor, RoomWindow } from './Structures.jsx'
 
 // Ang pasilyo sa loob ng bahay — tunay na 3D corridor sa CSS
@@ -15,6 +16,13 @@ const WALK_TARGETS = {
 }
 
 const MAX_DEPTH = 1080
+
+const BunnyBerry = scenes['bunny-strawberry']
+const BunnyBalloon = scenes['bunny-balloon']
+const BunnyBasket = scenes['bunny-basket']
+const KittyPortrait = scenes['kitty-portrait']
+const KittyCupcake = scenes['kitty-cupcake']
+const KittyTea = scenes['kitty-teatime']
 
 export default function Hallway({ onNavigate, preview = false }) {
   const [look, setLook] = useState({ x: 0, y: 0 })
@@ -45,6 +53,13 @@ export default function Hallway({ onNavigate, preview = false }) {
     raf.current = requestAnimationFrame(() => setLook({ x: nx, y: ny }))
   }
 
+  const walkTo = (page) => {
+    if (preview || busy.current) return
+    busy.current = true
+    setWalk(WALK_TARGETS[page])
+    setTimeout(() => onNavigate(page), 920)
+  }
+
   // scroll pasulong / paatras sa pasilyo; kapag umatras pa
   // sa may pasukan, lalabas ka ng bahay
   const onWheel = (e) => {
@@ -57,13 +72,6 @@ export default function Hallway({ onNavigate, preview = false }) {
     const clamped = Math.min(MAX_DEPTH, Math.max(-160, next))
     depthRef.current = clamped
     setDepth(clamped)
-  }
-
-  const walkTo = (page) => {
-    if (preview || busy.current) return
-    busy.current = true
-    setWalk(WALK_TARGETS[page])
-    setTimeout(() => onNavigate(page), 920)
   }
 
   const camera = preview
@@ -91,37 +99,48 @@ export default function Hallway({ onNavigate, preview = false }) {
           {/* kaliwang pader — papunta sa Bunny Gallery */}
           <div className="hall-plane hall-wall hall-wall-left">
             <RoseVine className="hall-garland" />
-            <div className="hall-art hall-art-1">
-              <Rose size={44} />
+            <div className="hall-art hall-art-lg hall-art-a">
+              <BunnyBerry />
             </div>
+            <RoseVase className="hall-vase hall-vase-1" />
             <ExitDoor
               label="bunny gallery"
               onExit={() => walkTo('bunnies')}
               className="hall-door"
             />
-            <div className="hall-art hall-art-2">
-              <Bow size={48} />
+            <PottedPlant className="hall-plant hall-plant-1" />
+            <div className="hall-art hall-art-sm hall-art-b">
+              <BunnyBalloon />
+            </div>
+            <div className="hall-art hall-art-md hall-art-c">
+              <BunnyBasket />
             </div>
           </div>
 
           {/* kanang pader — papunta sa Kitty Parlor */}
           <div className="hall-plane hall-wall hall-wall-right">
             <RoseVine className="hall-garland" />
-            <div className="hall-art hall-art-1">
-              <Bow size={48} />
+            <div className="hall-art hall-art-lg hall-art-a">
+              <KittyPortrait />
             </div>
+            <RoseVase className="hall-vase hall-vase-1" />
             <ExitDoor
               label="kitty parlor"
               onExit={() => walkTo('kitties')}
               className="hall-door"
             />
-            <div className="hall-art hall-art-2">
-              <Rose size={44} />
+            <PottedPlant className="hall-plant hall-plant-1" />
+            <div className="hall-art hall-art-sm hall-art-b">
+              <KittyCupcake />
+            </div>
+            <div className="hall-art hall-art-md hall-art-c">
+              <KittyTea />
             </div>
           </div>
 
           {/* dulo ng pasilyo — pinto papunta sa hardin */}
           <div className="hall-plane hall-end">
+            <PottedPlant className="hall-end-plant" />
             <RoomWindow className="hall-end-window" />
             <ExitDoor
               label="the garden"
@@ -129,6 +148,7 @@ export default function Hallway({ onNavigate, preview = false }) {
               className="hall-door hall-door-end"
             />
             <RoomWindow className="hall-end-window" />
+            <PottedPlant className="hall-end-plant" />
           </div>
         </div>
       </div>

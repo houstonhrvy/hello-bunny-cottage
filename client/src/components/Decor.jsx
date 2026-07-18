@@ -644,3 +644,97 @@ export function Petal({ size = 14, className = '' }) {
     </svg>
   )
 }
+
+// Terracotta pot na may malagong halaman — pang-cottagecore corner.
+export function PottedPlant({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 110 150" aria-hidden="true">
+      <path
+        d="M55 96 C 50 70 40 52 24 40 M55 96 C 58 64 66 48 84 36 M55 96 C 54 76 50 62 55 44"
+        fill="none"
+        stroke={SAGE_DEEP}
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      {[
+        [24, 40, -40],
+        [36, 58, -25],
+        [46, 76, -15],
+        [84, 36, 40],
+        [74, 54, 25],
+        [64, 72, 15],
+        [55, 44, 0],
+        [30, 48, -60],
+        [78, 46, 60],
+      ].map(([x, y, deg]) => (
+        <ellipse
+          key={`${x}-${y}`}
+          cx={x}
+          cy={y}
+          rx="13"
+          ry="6"
+          fill={SAGE}
+          stroke={SAGE_DEEP}
+          strokeWidth="1.6"
+          transform={`rotate(${deg} ${x} ${y})`}
+        />
+      ))}
+      <g transform="translate(43 26)">
+        <circle cx="12" cy="12" r="9" fill={ROSE} stroke={DEEP} strokeWidth="1.6" />
+        <path d="M12 12 m-5 0 a5 5 0 1 1 9 3 a3.4 3.4 0 1 0 -6 -3" fill="none" stroke={DEEP} strokeWidth="1.4" strokeLinecap="round" />
+      </g>
+      <g transform="translate(14 52) scale(0.7)">
+        <circle cx="12" cy="12" r="9" fill={ROSE} stroke={DEEP} strokeWidth="1.6" />
+        <path d="M12 12 m-5 0 a5 5 0 1 1 9 3 a3.4 3.4 0 1 0 -6 -3" fill="none" stroke={DEEP} strokeWidth="1.4" strokeLinecap="round" />
+      </g>
+      <g transform="translate(80 50) scale(0.7)">
+        <circle cx="12" cy="12" r="9" fill={ROSE} stroke={DEEP} strokeWidth="1.6" />
+        <path d="M12 12 m-5 0 a5 5 0 1 1 9 3 a3.4 3.4 0 1 0 -6 -3" fill="none" stroke={DEEP} strokeWidth="1.4" strokeLinecap="round" />
+      </g>
+      {/* paso */}
+      <path d="M26 96 h58 l-8 50 h-42 Z" fill={WOOD} stroke={OUT} strokeWidth="3" strokeLinejoin="round" />
+      <rect x="20" y="90" width="70" height="14" rx="6" fill="#e3b295" stroke={OUT} strokeWidth="3" />
+      <path
+        d="M42 118 c-3.4 -4.2 -9.4 -1.4 -9.4 3 c0 3.2 4.2 6.6 9.4 9.8 c5.2 -3.2 9.4 -6.6 9.4 -9.8 c0 -4.4 -6 -7.2 -9.4 -3 Z"
+        transform="translate(13 -6)"
+        fill={BLUSH}
+        stroke={OUT}
+        strokeWidth="2"
+      />
+    </svg>
+  )
+}
+
+// Pinong vase na may bouquet ng mga rosas.
+export function RoseVase({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 90 140" aria-hidden="true">
+      {[
+        [45, 30, 11],
+        [26, 40, 9],
+        [64, 40, 9],
+        [36, 24, 7.5],
+        [56, 24, 7.5],
+      ].map(([x, y, r]) => (
+        <g key={`${x}-${y}`} transform={`translate(${x - r} ${y - r}) scale(${r / 12})`}>
+          <circle cx="12" cy="12" r="11" fill={ROSE} stroke={DEEP} strokeWidth="2" />
+          <path d="M12 12 m-6 0 a6 6 0 1 1 11 3.6 a4 4 0 1 0 -7.3 -3.6" fill="none" stroke={DEEP} strokeWidth="1.7" strokeLinecap="round" />
+        </g>
+      ))}
+      <ellipse cx="20" cy="52" rx="10" ry="4.6" fill={SAGE} transform="rotate(-40 20 52)" />
+      <ellipse cx="70" cy="52" rx="10" ry="4.6" fill={SAGE} transform="rotate(40 70 52)" />
+      <ellipse cx="45" cy="50" rx="4.6" ry="10" fill={SAGE} />
+      {/* vase */}
+      <path
+        d="M30 58 C 26 70 22 76 22 90 C 22 112 32 122 45 122 C 58 122 68 112 68 90 C 68 76 64 70 60 58 Z"
+        fill={CREAM}
+        stroke={OUT}
+        strokeWidth="3"
+      />
+      <ellipse cx="45" cy="58" rx="15" ry="4" fill={BLUSH} stroke={OUT} strokeWidth="2.2" />
+      <path d="M34 88 q11 8 22 0 M34 98 q11 8 22 0" stroke={ROSE} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      <circle cx="45" cy="80" r="3.4" fill={ROSE} />
+      <ellipse cx="45" cy="126" rx="16" ry="4" fill="none" stroke={OUT} strokeWidth="2.4" />
+    </svg>
+  )
+}
