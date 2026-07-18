@@ -94,6 +94,7 @@ button {
    makikitang background kahit saan lumingon o umusad. */
 .hallway {
   --hallw: min(68vw, 740px);
+  --hallceil: 17vh; /* taas ng kisame mula sa itaas ng screen */
   position: relative;
   height: 100vh;
   overflow: hidden;
@@ -160,7 +161,7 @@ button {
 .hall-ceiling {
   left: calc(50% - var(--hallw) / 2);
   width: var(--hallw);
-  top: 0;
+  top: var(--hallceil);
   height: 2000px;
   transform-origin: top center;
   transform: translateZ(600px) rotateX(-90deg);
@@ -172,9 +173,9 @@ button {
 }
 
 .hall-wall {
-  top: -6vh;
+  top: var(--hallceil);
   width: 2000px;
-  height: 112vh;
+  height: calc(100vh - var(--hallceil) + 6vh);
   background-color: #fbeee6;
   background-image:
     repeating-linear-gradient(
@@ -218,8 +219,8 @@ button {
 .hall-end {
   left: calc(50% - var(--hallw) / 2);
   width: var(--hallw);
-  top: -6vh;
-  height: 112vh;
+  top: var(--hallceil);
+  height: calc(100vh - var(--hallceil));
   transform: translateZ(-1400px);
   background-color: #fbe3ea;
   background-image:
@@ -242,7 +243,7 @@ button {
    600px ng pader ay nasa likod na ng camera */
 .hall-garland {
   position: absolute;
-  top: calc(6vh + 26px);
+  top: 22px;
   left: 660px;
   width: 1200px;
   height: 44px;
@@ -251,8 +252,8 @@ button {
 .hall-door {
   position: absolute;
   bottom: 0;
-  left: 1160px;
-  width: 250px;
+  left: 1100px;
+  width: 360px;
   cursor: pointer;
   transition: filter 0.25s ease;
 }
@@ -265,7 +266,7 @@ button {
 
 .hall-door-end {
   position: static;
-  width: clamp(170px, 22vw, 250px);
+  width: clamp(220px, 27vw, 310px);
   flex-shrink: 0;
 }
 
@@ -277,7 +278,7 @@ button {
 
 .hall-art {
   position: absolute;
-  top: calc(6vh + 22vh);
+  top: 16vh;
   display: grid;
   place-items: center;
   width: 130px;
@@ -1238,9 +1239,9 @@ button {
   .room-resident { right: 4vw; }
   .kitty-shelf { display: none; }
 
-  .hallway { --hallw: 86vw; }
+  .hallway { --hallw: 86vw; --hallceil: 13vh; }
   .hall-viewport { perspective: 620px; }
-  .hall-door { width: 210px; left: 1120px; }
+  .hall-door { width: 280px; left: 1090px; }
   .hall-art { display: none; }
   .hall-end-window { display: none; }
 

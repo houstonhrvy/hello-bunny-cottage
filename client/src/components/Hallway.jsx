@@ -22,6 +22,7 @@ export default function Hallway({ onNavigate, preview = false }) {
   const [entered, setEntered] = useState(preview)
   const [walk, setWalk] = useState(null)
   const raf = useRef(0)
+  const depthRef = useRef(0)
   const busy = useRef(false)
 
   // pagpasok: nagsisimula ang camera sa may pintuan at
@@ -44,10 +45,18 @@ export default function Hallway({ onNavigate, preview = false }) {
     raf.current = requestAnimationFrame(() => setLook({ x: nx, y: ny }))
   }
 
-  // scroll pasulong / paatras sa pasilyo
+  // scroll pasulong / paatras sa pasilyo; kapag umatras pa
+  // sa may pasukan, lalabas ka ng bahay
   const onWheel = (e) => {
     if (preview || walk || busy.current) return
-    setDepth((d) => Math.min(MAX_DEPTH, Math.max(0, d + e.deltaY * 0.85)))
+    const next = depthRef.current + e.deltaY * 0.85
+    if (next < -170) {
+      walkTo('outside')
+      return
+    }
+    const clamped = Math.min(MAX_DEPTH, Math.max(-160, next))
+    depthRef.current = clamped
+    setDepth(clamped)
   }
 
   const walkTo = (page) => {

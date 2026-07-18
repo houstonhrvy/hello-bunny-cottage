@@ -9,7 +9,7 @@ import Petals from './components/Petals.jsx'
 const hints = {
   outside: 'Knock on the front door to step inside — or peek through the window and the rose archway',
   hallway:
-    'Move your mouse to look around — the bunny gallery is to your left, the kitty parlor to your right, and the garden straight ahead',
+    'Move your mouse to look around and scroll to walk — bunny gallery on the left, kitty parlor on the right, the garden ahead. Scroll back at the entrance to step outside',
   bunnies: 'Click a painting to look closer — the door leads back to the hallway',
   kitties: 'Miss Kitty insists you admire every portrait — the door leads back to the hallway',
   garden: 'Say hello to the bunnies — their favorite paintings hang on the fence',
