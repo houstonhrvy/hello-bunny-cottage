@@ -646,10 +646,28 @@ export function Petal({ size = 14, className = '' }) {
   )
 }
 
-// Terracotta pot na may malagong halaman — pang-cottagecore corner.
+// Terracotta pot na may malagong halaman — may shading para
+// may volume, hindi flat na sticker.
 export function PottedPlant({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 110 150" aria-hidden="true">
+      <defs>
+        <linearGradient id="ppPot" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#eab08d" />
+          <stop offset="45%" stopColor="#d9a48a" />
+          <stop offset="100%" stopColor="#a9714f" />
+        </linearGradient>
+        <linearGradient id="ppRim" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#f2c3a3" />
+          <stop offset="60%" stopColor="#e3b295" />
+          <stop offset="100%" stopColor="#b97e5c" />
+        </linearGradient>
+        <radialGradient id="ppRose" cx="0.35" cy="0.3" r="0.9">
+          <stop offset="0%" stopColor="#f3c1cc" />
+          <stop offset="60%" stopColor="#e8a7b4" />
+          <stop offset="100%" stopColor="#cc7d92" />
+        </radialGradient>
+      </defs>
       <path
         d="M55 96 C 50 70 40 52 24 40 M55 96 C 58 64 66 48 84 36 M55 96 C 54 76 50 62 55 44"
         fill="none"
@@ -657,6 +675,23 @@ export function PottedPlant({ className = '' }) {
         strokeWidth="4"
         strokeLinecap="round"
       />
+      {/* madidilim na dahon sa likod para may lalim */}
+      {[
+        [30, 46, -38],
+        [70, 50, 30],
+        [50, 58, -8],
+        [60, 40, 14],
+      ].map(([x, y, deg]) => (
+        <ellipse
+          key={`b-${x}-${y}`}
+          cx={x}
+          cy={y}
+          rx="13"
+          ry="6"
+          fill="#6d8360"
+          transform={`rotate(${deg} ${x} ${y})`}
+        />
+      ))}
       {[
         [24, 40, -40],
         [36, 58, -25],
@@ -668,36 +703,30 @@ export function PottedPlant({ className = '' }) {
         [30, 48, -60],
         [78, 46, 60],
       ].map(([x, y, deg]) => (
-        <ellipse
-          key={`${x}-${y}`}
-          cx={x}
-          cy={y}
-          rx="13"
-          ry="6"
-          fill={SAGE}
-          stroke={SAGE_DEEP}
-          strokeWidth="1.6"
-          transform={`rotate(${deg} ${x} ${y})`}
-        />
+        <g key={`${x}-${y}`} transform={`rotate(${deg} ${x} ${y})`}>
+          <ellipse cx={x} cy={y} rx="13" ry="6" fill={SAGE} stroke={SAGE_DEEP} strokeWidth="1.6" />
+          <path d={`M${x - 9} ${y} h18`} stroke="#c3d4b2" strokeWidth="1.4" strokeLinecap="round" opacity="0.9" />
+        </g>
       ))}
-      <g transform="translate(43 26)">
-        <circle cx="12" cy="12" r="9" fill={ROSE} stroke={DEEP} strokeWidth="1.6" />
-        <path d="M12 12 m-5 0 a5 5 0 1 1 9 3 a3.4 3.4 0 1 0 -6 -3" fill="none" stroke={DEEP} strokeWidth="1.4" strokeLinecap="round" />
-      </g>
-      <g transform="translate(14 52) scale(0.7)">
-        <circle cx="12" cy="12" r="9" fill={ROSE} stroke={DEEP} strokeWidth="1.6" />
-        <path d="M12 12 m-5 0 a5 5 0 1 1 9 3 a3.4 3.4 0 1 0 -6 -3" fill="none" stroke={DEEP} strokeWidth="1.4" strokeLinecap="round" />
-      </g>
-      <g transform="translate(80 50) scale(0.7)">
-        <circle cx="12" cy="12" r="9" fill={ROSE} stroke={DEEP} strokeWidth="1.6" />
-        <path d="M12 12 m-5 0 a5 5 0 1 1 9 3 a3.4 3.4 0 1 0 -6 -3" fill="none" stroke={DEEP} strokeWidth="1.4" strokeLinecap="round" />
-      </g>
-      {/* paso */}
-      <path d="M26 96 h58 l-8 50 h-42 Z" fill={WOOD} stroke={OUT} strokeWidth="3" strokeLinejoin="round" />
-      <rect x="20" y="90" width="70" height="14" rx="6" fill="#e3b295" stroke={OUT} strokeWidth="3" />
+      {[
+        [43, 26, 1],
+        [14, 52, 0.7],
+        [80, 50, 0.7],
+      ].map(([tx, ty, s]) => (
+        <g key={`${tx}-${ty}`} transform={`translate(${tx} ${ty}) scale(${s})`}>
+          <circle cx="12" cy="12" r="9" fill="url(#ppRose)" stroke={DEEP} strokeWidth="1.6" />
+          <path d="M12 12 m-5 0 a5 5 0 1 1 9 3 a3.4 3.4 0 1 0 -6 -3" fill="none" stroke={DEEP} strokeWidth="1.4" strokeLinecap="round" />
+          <circle cx="8" cy="8" r="2" fill="#fbe0e7" opacity="0.9" />
+        </g>
+      ))}
+      {/* paso na may rim, lupa, at side shading */}
+      <path d="M26 96 h58 l-8 50 h-42 Z" fill="url(#ppPot)" stroke={OUT} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M33 100 C 34 118 36 132 39 142" stroke="#f5cdae" strokeWidth="4" strokeLinecap="round" fill="none" opacity="0.7" />
+      <rect x="20" y="88" width="70" height="15" rx="7.5" fill="url(#ppRim)" stroke={OUT} strokeWidth="3" />
+      <ellipse cx="55" cy="89" rx="28" ry="4.5" fill="#7a5138" opacity="0.85" />
       <path
         d="M42 118 c-3.4 -4.2 -9.4 -1.4 -9.4 3 c0 3.2 4.2 6.6 9.4 9.8 c5.2 -3.2 9.4 -6.6 9.4 -9.8 c0 -4.4 -6 -7.2 -9.4 -3 Z"
-        transform="translate(13 -6)"
+        transform="translate(13 -4)"
         fill={BLUSH}
         stroke={OUT}
         strokeWidth="2"
@@ -737,24 +766,49 @@ export function HallLamp({ className = '' }) {
   )
 }
 
-// Munting kahoy na mesa sa gilid ng pasilyo.
+// Munting kahoy na mesa — may makikitang ibabaw at makapal na
+// gilid para may volume.
 export function SideTable({ className = '' }) {
   return (
-    <svg className={className} viewBox="0 0 150 120" aria-hidden="true">
-      <rect x="6" y="8" width="138" height="18" rx="9" fill={WOOD} stroke={OUT} strokeWidth="3" />
-      <path d="M16 12 q55 7 118 2" fill="none" stroke={WOOD_DEEP} strokeWidth="2" opacity="0.55" />
+    <svg className={className} viewBox="0 0 150 126" aria-hidden="true">
+      <defs>
+        <linearGradient id="stTop" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#efc4a4" />
+          <stop offset="100%" stopColor="#d9a48a" />
+        </linearGradient>
+        <linearGradient id="stLeg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#d9a48a" />
+          <stop offset="100%" stopColor="#a9714f" />
+        </linearGradient>
+      </defs>
+      {/* ibabaw ng mesa — nakikita ang surface (perspective) */}
+      <ellipse cx="75" cy="14" rx="69" ry="11" fill="url(#stTop)" stroke={OUT} strokeWidth="3" />
+      <ellipse cx="75" cy="12" rx="58" ry="7.5" fill="#f6d4b6" opacity="0.75" />
+      {/* makapal na gilid ng mesa */}
+      <path
+        d="M6 14 a69 11 0 0 0 138 0 v11 a69 11 0 0 1 -138 0 Z"
+        fill={WOOD_DEEP}
+        stroke={OUT}
+        strokeWidth="3"
+      />
       {/* scalloped apron */}
       <path
-        d="M18 26 a12 10 0 0 0 24 0 a12 10 0 0 0 24 0 a12 10 0 0 0 24 0 a12 10 0 0 0 24 0 a12 10 0 0 0 18 0"
+        d="M20 34 a11.5 9 0 0 0 23 0 a11.5 9 0 0 0 23 0 a11.5 9 0 0 0 23 0 a11.5 9 0 0 0 23 0 a11.5 9 0 0 0 18 0"
         fill={BLUSH}
         stroke={OUT}
         strokeWidth="2.4"
       />
-      <path d="M26 30 L20 112 M124 30 L130 112" stroke={WOOD} strokeWidth="11" strokeLinecap="round" />
-      <path d="M26 30 L20 112 M124 30 L130 112" stroke={OUT} strokeWidth="2.4" strokeLinecap="round" fill="none" opacity="0.6" />
-      <rect x="30" y="70" width="90" height="9" rx="4.5" fill={WOOD} stroke={OUT} strokeWidth="2.2" />
+      {/* mga binti — apat, may perspective at shading */}
+      <path d="M30 34 L24 116" stroke="url(#stLeg)" strokeWidth="11" strokeLinecap="round" />
+      <path d="M120 34 L126 116" stroke="url(#stLeg)" strokeWidth="11" strokeLinecap="round" />
+      <path d="M52 32 L49 100" stroke="#8f5c3e" strokeWidth="9" strokeLinecap="round" />
+      <path d="M98 32 L101 100" stroke="#8f5c3e" strokeWidth="9" strokeLinecap="round" />
+      <path d="M30 34 L24 116 M120 34 L126 116" stroke={OUT} strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.5" />
+      {/* lower shelf na may lalim */}
+      <ellipse cx="75" cy="78" rx="50" ry="7" fill={WOOD} stroke={OUT} strokeWidth="2.2" />
+      <ellipse cx="75" cy="76" rx="42" ry="4.6" fill="#e8bd9c" opacity="0.7" />
       <path
-        d="M75 42 c-4 -4.8 -10.6 -1.6 -10.6 3.4 c0 3.6 4.8 7.4 10.6 11 c5.8 -3.6 10.6 -7.4 10.6 -11 c0 -5 -6.6 -8.2 -10.6 -3.4 Z"
+        d="M75 48 c-4 -4.8 -10.6 -1.6 -10.6 3.4 c0 3.6 4.8 7.4 10.6 11 c5.8 -3.6 10.6 -7.4 10.6 -11 c0 -5 -6.6 -8.2 -10.6 -3.4 Z"
         fill={ROSE}
         stroke={OUT}
         strokeWidth="2.2"
@@ -782,17 +836,117 @@ export function RoseVase({ className = '' }) {
       <ellipse cx="20" cy="52" rx="10" ry="4.6" fill={SAGE} transform="rotate(-40 20 52)" />
       <ellipse cx="70" cy="52" rx="10" ry="4.6" fill={SAGE} transform="rotate(40 70 52)" />
       <ellipse cx="45" cy="50" rx="4.6" ry="10" fill={SAGE} />
-      {/* vase */}
+      {/* vase na may side shading at kislap para bilog ang dating */}
+      <defs>
+        <linearGradient id="rvBody" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#fffdfa" />
+          <stop offset="55%" stopColor="#f7ebe2" />
+          <stop offset="100%" stopColor="#d9bfae" />
+        </linearGradient>
+      </defs>
       <path
         d="M30 58 C 26 70 22 76 22 90 C 22 112 32 122 45 122 C 58 122 68 112 68 90 C 68 76 64 70 60 58 Z"
-        fill={CREAM}
+        fill="url(#rvBody)"
         stroke={OUT}
         strokeWidth="3"
       />
-      <ellipse cx="45" cy="58" rx="15" ry="4" fill={BLUSH} stroke={OUT} strokeWidth="2.2" />
+      <path d="M31 72 C 28 84 28 100 33 110" stroke="#fff" strokeWidth="5" strokeLinecap="round" fill="none" opacity="0.75" />
+      <ellipse cx="45" cy="58" rx="15" ry="4.6" fill={BLUSH} stroke={OUT} strokeWidth="2.2" />
+      <ellipse cx="45" cy="58" rx="9" ry="2.6" fill="#b98a96" opacity="0.8" />
       <path d="M34 88 q11 8 22 0 M34 98 q11 8 22 0" stroke={ROSE} strokeWidth="2.4" fill="none" strokeLinecap="round" />
       <circle cx="45" cy="80" r="3.4" fill={ROSE} />
-      <ellipse cx="45" cy="126" rx="16" ry="4" fill="none" stroke={OUT} strokeWidth="2.4" />
+      <ellipse cx="45" cy="123" rx="17" ry="4.6" fill="#d9bfae" stroke={OUT} strokeWidth="2.4" />
+    </svg>
+  )
+}
+
+// Marangyang chandelier na may mga kandila, kristal, at rosas.
+export function Chandelier({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 240 210" aria-hidden="true">
+      <defs>
+        <linearGradient id="chGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ecd28f" />
+          <stop offset="55%" stopColor="#d9b25f" />
+          <stop offset="100%" stopColor="#a9832f" />
+        </linearGradient>
+        <radialGradient id="chGlow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0%" stopColor="#fff3c9" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#fff3c9" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {/* kadena */}
+      <g stroke="#a9832f" strokeWidth="2.6" fill="none">
+        <circle cx="120" cy="7" r="4.6" />
+        <circle cx="120" cy="17" r="4.6" />
+        <circle cx="120" cy="27" r="4.6" />
+      </g>
+      {/* katawan */}
+      <ellipse cx="120" cy="42" rx="9" ry="7" fill="url(#chGold)" stroke="#8a6a24" strokeWidth="2.2" />
+      <rect x="115" y="46" width="10" height="46" rx="5" fill="url(#chGold)" stroke="#8a6a24" strokeWidth="2.2" />
+      <ellipse cx="120" cy="98" rx="15" ry="10" fill="url(#chGold)" stroke="#8a6a24" strokeWidth="2.2" />
+      {/* mga braso */}
+      <path
+        d="M115 92 C 60 96 34 112 30 136 M125 92 C 180 96 206 112 210 136 M116 96 C 82 104 68 118 66 142 M124 96 C 158 104 172 118 174 142"
+        fill="none"
+        stroke="url(#chGold)"
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
+      <path
+        d="M115 92 C 60 96 34 112 30 136 M125 92 C 180 96 206 112 210 136"
+        fill="none"
+        stroke="#8a6a24"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
+      {/* mga kandila at liwanag */}
+      {[
+        [30, 136],
+        [66, 142],
+        [174, 142],
+        [210, 136],
+      ].map(([x, y]) => (
+        <g key={`${x}-${y}`}>
+          <ellipse cx={x} cy={y - 34} rx="26" ry="20" fill="url(#chGlow)" />
+          <rect x={x - 5} y={y - 22} width="10" height="16" rx="3" fill="#fffdfa" stroke="#d9bfae" strokeWidth="1.8" />
+          <ellipse cx={x} cy={y - 24} rx="4.4" ry="6.5" fill="#f6c65b" stroke="#c99a2e" strokeWidth="1.6" />
+          <ellipse cx={x - 1.3} cy={y - 26} rx="1.6" ry="2.8" fill="#fff3c9" />
+          <path d={`M${x - 9} ${y} a9 6 0 0 0 18 0 Z`} fill="url(#chGold)" stroke="#8a6a24" strokeWidth="2" />
+        </g>
+      ))}
+      {/* gitnang liwanag */}
+      <ellipse cx="120" cy="112" rx="34" ry="24" fill="url(#chGlow)" />
+      {/* mga kristal na nakabitin */}
+      {[
+        [52, 148, 10],
+        [96, 122, 12],
+        [120, 130, 14],
+        [144, 122, 12],
+        [188, 148, 10],
+      ].map(([x, y, h]) => (
+        <g key={`c-${x}`}>
+          <line x1={x} y1={y} x2={x} y2={y + h} stroke="#a9832f" strokeWidth="1.4" />
+          <path
+            d={`M${x} ${y + h} l4.5 7 l-4.5 9 l-4.5 -9 Z`}
+            fill="#fdf4ed"
+            stroke="#cbb3d1"
+            strokeWidth="1.6"
+            opacity="0.95"
+          />
+        </g>
+      ))}
+      {/* mga rosas sa katawan */}
+      {[
+        [104, 94],
+        [136, 94],
+      ].map(([x, y]) => (
+        <g key={`r-${x}`} transform={`translate(${x - 8} ${y - 8}) scale(0.66)`}>
+          <circle cx="12" cy="12" r="9" fill={ROSE} stroke={DEEP} strokeWidth="1.8" />
+          <path d="M12 12 m-5 0 a5 5 0 1 1 9 3 a3.4 3.4 0 1 0 -6 -3" fill="none" stroke={DEEP} strokeWidth="1.5" strokeLinecap="round" />
+        </g>
+      ))}
     </svg>
   )
 }

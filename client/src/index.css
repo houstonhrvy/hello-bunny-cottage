@@ -278,8 +278,8 @@ button {
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  width: clamp(300px, 38vw, 410px);
-  height: 82%;
+  width: clamp(340px, 42vw, 470px);
+  height: 88%;
   border: 9px solid var(--blush);
   border-bottom: none;
   border-radius: 50% 50% 0 0 / 26% 26% 0 0;
@@ -299,8 +299,8 @@ button {
 .hall-door {
   position: absolute;
   bottom: 0;
-  left: 1500px;
-  width: 380px;
+  left: 1480px;
+  width: 430px;
   cursor: pointer;
   filter: drop-shadow(0 12px 14px rgba(95, 66, 56, 0.3));
   transition: filter 0.25s ease;
@@ -317,7 +317,7 @@ button {
 .hall-door-end {
   left: 50%;
   transform: translateX(-50%);
-  width: clamp(250px, 32vw, 350px);
+  width: clamp(280px, 36vw, 400px);
 }
 
 .hall-end-window {
@@ -371,6 +371,26 @@ button {
   position: absolute;
   bottom: 0;
   display: block;
+}
+
+/* dalawang mukhang naka-krus = may katawan mula sa kahit
+   anong anggulo, hindi flat na sticker */
+.prop-3d {
+  transform-style: preserve-3d;
+}
+
+.prop-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.prop-face-cross {
+  transform: rotateY(90deg);
+}
+
+.hall-prop.prop-3d {
+  aspect-ratio: 110 / 150;
 }
 
 .prop-img {
@@ -441,18 +461,44 @@ button {
   transform: translateZ(-1330px);
 }
 
+/* chandelier sa gitna ng pasilyo */
+.hall-chandelier {
+  position: absolute;
+  top: calc(var(--hallceil) - 6px);
+  left: 50%;
+  width: 250px;
+  aspect-ratio: 240 / 210;
+  transform: translateX(-50%) translateZ(-600px);
+  pointer-events: none;
+}
+
+.chan-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.chan-face svg {
+  display: block;
+  width: 100%;
+}
+
+.chan-face-cross {
+  transform: rotateY(90deg);
+}
+
 /* mga lampara na nakasabit mula sa kisame */
 .hall-lamp {
   position: absolute;
   top: var(--hallceil);
   left: 50%;
   width: 84px;
-  transform: translateX(-50%) translateZ(-380px);
+  transform: translateX(-50%) translateZ(-220px);
   pointer-events: none;
 }
 
 .hall-lamp-2 {
-  transform: translateX(-50%) translateZ(-880px);
+  transform: translateX(-50%) translateZ(-1020px);
 }
 
 .hall-lamp svg {
@@ -1417,8 +1463,8 @@ button {
 
   .hallway { --hallw: 92vw; --hallceil: 13vh; }
   .hall-viewport { perspective: 620px; }
-  .hall-door { width: 300px; left: 1470px; }
-  .hall-art, .hall-prop, .hall-lamp { display: none; }
+  .hall-door { width: 330px; left: 1460px; }
+  .hall-art, .hall-prop, .hall-lamp, .hall-chandelier { display: none; }
   .hall-end-window { display: none; }
 
   .brand { font-size: 1.3rem; }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { RoseVine, PottedPlant, RoseVase, HallLamp, SideTable } from './Decor.jsx'
+import { RoseVine, PottedPlant, RoseVase, HallLamp, SideTable, Chandelier } from './Decor.jsx'
 import { scenes } from './Scenes.jsx'
 import { ExitDoor, RoomWindow } from './Structures.jsx'
 
@@ -142,9 +142,12 @@ export default function Hallway({ onNavigate, preview = false }) {
             />
           </div>
 
-          {/* mga bagay na NAKATAYO sa pasilyo (hindi nakadikit sa pader) */}
-          <div className="hall-prop hall-prop-plant-left">
-            <PottedPlant className="prop-img" />
+          {/* Mga bagay na NAKATAYO sa pasilyo. Ang mga halaman ay may
+              dalawang mukha na naka-krus (90°) para may tunay na
+              katawan sila habang dinadaanan. */}
+          <div className="hall-prop hall-prop-plant-left prop-3d">
+            <span className="prop-face"><PottedPlant className="prop-img" /></span>
+            <span className="prop-face prop-face-cross"><PottedPlant className="prop-img" /></span>
             <span className="prop-shadow" />
           </div>
           <div className="hall-prop hall-prop-table-right">
@@ -157,20 +160,30 @@ export default function Hallway({ onNavigate, preview = false }) {
             <SideTable className="prop-table" />
             <span className="prop-shadow" />
           </div>
-          <div className="hall-prop hall-prop-plant-right">
-            <PottedPlant className="prop-img" />
+          <div className="hall-prop hall-prop-plant-right prop-3d">
+            <span className="prop-face"><PottedPlant className="prop-img" /></span>
+            <span className="prop-face prop-face-cross"><PottedPlant className="prop-img" /></span>
             <span className="prop-shadow" />
           </div>
-          <div className="hall-prop hall-prop-plant-end-l">
-            <PottedPlant className="prop-img" />
+          <div className="hall-prop hall-prop-plant-end-l prop-3d">
+            <span className="prop-face"><PottedPlant className="prop-img" /></span>
+            <span className="prop-face prop-face-cross"><PottedPlant className="prop-img" /></span>
             <span className="prop-shadow" />
           </div>
-          <div className="hall-prop hall-prop-plant-end-r">
-            <PottedPlant className="prop-img" />
+          <div className="hall-prop hall-prop-plant-end-r prop-3d">
+            <span className="prop-face"><PottedPlant className="prop-img" /></span>
+            <span className="prop-face prop-face-cross"><PottedPlant className="prop-img" /></span>
             <span className="prop-shadow" />
           </div>
 
-          {/* mga nakasabit na lampara mula sa kisame */}
+          {/* chandelier sa gitna — dalawang mukhang naka-krus din
+              para 3D mula sa kahit anong anggulo */}
+          <div className="hall-chandelier prop-3d">
+            <span className="chan-face"><Chandelier /></span>
+            <span className="chan-face chan-face-cross"><Chandelier /></span>
+          </div>
+
+          {/* mga munting lampara sa unahan at dulo */}
           <div className="hall-lamp hall-lamp-1">
             <HallLamp />
           </div>
