@@ -8,7 +8,7 @@ export const fallback = {
       description:
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
       link: '#',
-      emoji: '🍓',
+      icon: 'strawberry',
     },
     {
       title: 'Bunny Bakery',
@@ -16,7 +16,7 @@ export const fallback = {
       description:
         'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
       link: '#',
-      emoji: '🐰',
+      icon: 'bunny',
     },
     {
       title: 'Ribbon & Clover',
@@ -24,7 +24,7 @@ export const fallback = {
       description:
         'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.',
       link: '#',
-      emoji: '🎀',
+      icon: 'bow',
     },
     {
       title: 'Teacup Tales',
@@ -32,7 +32,7 @@ export const fallback = {
       description:
         'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt, neque porro quisquam est qui dolorem ipsum.',
       link: '#',
-      emoji: '🫖',
+      icon: 'teacup',
     },
   ],
   posts: [

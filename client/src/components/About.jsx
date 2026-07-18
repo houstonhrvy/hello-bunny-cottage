@@ -1,17 +1,20 @@
-import { Bunny, Flower } from './Decor.jsx'
+import { Bunny, Rose, RoseVine } from './Decor.jsx'
+
+const tags = ['Lorem', 'Ipsum', 'Dolor', 'Sit Amet', 'Consectetur']
 
 export default function About() {
   return (
-    <section className="section" id="about">
-      <h2 className="section-title">
-        <Flower size={30} /> About Me <Flower size={30} />
-      </h2>
-      <div className="about-card">
+    <section className="section">
+      <p className="script-line reveal">a page from the keeper's journal</p>
+      <h2 className="section-title reveal reveal-1">About Me</h2>
+      <RoseVine className="divider reveal reveal-1" />
+
+      <div className="about-card reveal reveal-2">
         <div className="about-portrait">
           <div className="about-portrait-frame">
-            <Bunny size={120} />
+            <Bunny size={116} className="sway" />
           </div>
-          <p className="about-portrait-caption">﹙me, probably ♡﹚</p>
+          <p className="script-caption">me, probably</p>
         </div>
         <div className="about-text">
           <p>
@@ -22,16 +25,14 @@ export default function About() {
           <p>
             Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
             fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-            culpa qui officia deserunt mollit anim id est laborum. 🎀
+            culpa qui officia deserunt mollit anim id est laborum.
           </p>
           <div className="about-tags">
-            {['🌷 Lorem', '🐰 Ipsum', '🍓 Dolor', '🎀 Sit Amet', '🫖 Consectetur'].map(
-              (tag) => (
-                <span key={tag} className="tag">
-                  {tag}
-                </span>
-              )
-            )}
+            {tags.map((tag) => (
+              <span key={tag} className="tag">
+                <Rose size={14} /> {tag}
+              </span>
+            ))}
           </div>
         </div>
       </div>

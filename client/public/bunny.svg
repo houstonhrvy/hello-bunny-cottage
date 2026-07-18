@@ -1,13 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <ellipse cx="24" cy="14" rx="6" ry="13" fill="#fff" stroke="#d94f7e" stroke-width="2.5"/>
-  <ellipse cx="24" cy="15" rx="3" ry="9" fill="#ffd6e0"/>
-  <ellipse cx="40" cy="14" rx="6" ry="13" fill="#fff" stroke="#d94f7e" stroke-width="2.5"/>
-  <ellipse cx="40" cy="15" rx="3" ry="9" fill="#ffd6e0"/>
-  <circle cx="32" cy="38" r="20" fill="#fff" stroke="#d94f7e" stroke-width="2.5"/>
-  <circle cx="25" cy="36" r="2.5" fill="#5b3a44"/>
-  <circle cx="39" cy="36" r="2.5" fill="#5b3a44"/>
-  <ellipse cx="20" cy="43" rx="3.5" ry="2" fill="#ffb6c9"/>
-  <ellipse cx="44" cy="43" rx="3.5" ry="2" fill="#ffb6c9"/>
-  <path d="M29 43 q3 3 6 0" stroke="#5b3a44" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <ellipse cx="32" cy="41" rx="2" ry="1.5" fill="#f06292"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 142">
+  <g transform="rotate(-14 40 36)">
+    <ellipse cx="40" cy="36" rx="13.5" ry="31" fill="#fffdfa" stroke="#c76b84" stroke-width="3"/>
+    <ellipse cx="40" cy="39" rx="6.5" ry="21" fill="#f3cdd3"/>
+  </g>
+  <path d="M76 10 C95 2 108 14 102 31 C97 44 89 52 79 57 C72 45 70 24 76 10 Z" fill="#fffdfa" stroke="#c76b84" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M81 19 C91 15 98 22 94 33 C91 40 86 45 81 48 C77 39 77 27 81 19 Z" fill="#f3cdd3"/>
+  <circle cx="60" cy="90" r="46" fill="#fffdfa" stroke="#c76b84" stroke-width="3"/>
+  <circle cx="42" cy="88" r="7" fill="#5f4238"/>
+  <circle cx="44.5" cy="85.5" r="2.6" fill="#fff"/>
+  <circle cx="78" cy="88" r="7" fill="#5f4238"/>
+  <circle cx="80.5" cy="85.5" r="2.6" fill="#fff"/>
+  <ellipse cx="30" cy="101" rx="8" ry="4.5" fill="#e8a7b4" opacity="0.75"/>
+  <ellipse cx="90" cy="101" rx="8" ry="4.5" fill="#e8a7b4" opacity="0.75"/>
+  <path d="M57 96 q3 -2.5 6 0 q-1.5 3 -3 3 q-1.5 0 -3 -3 Z" fill="#b95c77"/>
+  <path d="M60 99 v3.5 M60 102.5 q-3.5 4 -7 1 M60 102.5 q3.5 4 7 1" stroke="#5f4238" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <g transform="translate(60 132)">
+    <ellipse cx="-11" cy="0" rx="10" ry="7" fill="#e8a7b4" stroke="#c76b84" stroke-width="2.4"/>
+    <ellipse cx="11" cy="0" rx="10" ry="7" fill="#e8a7b4" stroke="#c76b84" stroke-width="2.4"/>
+    <circle cx="0" cy="0" r="4.5" fill="#f3cdd3" stroke="#c76b84" stroke-width="2.4"/>
+  </g>
 </svg>

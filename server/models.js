@@ -5,7 +5,7 @@ const projectSchema = new mongoose.Schema({
   tagline: String,
   description: String,
   link: String,
-  emoji: String,
+  icon: String,
   order: Number
 });
 
