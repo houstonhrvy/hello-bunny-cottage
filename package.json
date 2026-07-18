@@ -1,0 +1,16 @@
+{
+  "name": "hello-bunny-cottage",
+  "version": "1.0.0",
+  "description": "🐰🎀 A cozy cottage core portfolio built with the MERN stack — pink, cartoonish, and full of bunnies",
+  "private": true,
+  "scripts": {
+    "install-all": "npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n server,client -c magenta,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
