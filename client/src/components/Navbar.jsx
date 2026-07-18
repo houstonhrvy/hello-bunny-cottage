@@ -1,18 +1,17 @@
 import { Rose } from './Decor.jsx'
 
 const links = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'diary', label: 'Diary' },
-  { id: 'awards', label: 'Awards' },
-  { id: 'faq', label: 'Tea Time' },
+  { id: 'home', label: 'The Cottage' },
+  { id: 'bunnies', label: 'Bunny Room' },
+  { id: 'kitties', label: 'Kitty Parlor' },
+  { id: 'garden', label: 'Rose Garden' },
+  { id: 'keeper', label: 'The Keeper' },
 ]
 
 export default function Navbar({ page, onNavigate }) {
   return (
     <header className="navbar">
-      <button type="button" className="navbar-brand" onClick={() => onNavigate('home')}>
+      <button type="button" className="navbar-brand" onClick={(e) => onNavigate('home', e)}>
         <Rose size={22} />
         <span>Hello Bunny Cottage</span>
         <Rose size={22} />
@@ -24,7 +23,7 @@ export default function Navbar({ page, onNavigate }) {
             type="button"
             className={`navbar-link ${page === l.id ? 'navbar-link-active' : ''}`}
             aria-current={page === l.id ? 'page' : undefined}
-            onClick={() => onNavigate(l.id)}
+            onClick={(e) => onNavigate(l.id, e)}
           >
             {l.label}
           </button>

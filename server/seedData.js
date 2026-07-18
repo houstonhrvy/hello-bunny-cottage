@@ -1,122 +1,153 @@
-// Lorem ipsum placeholder content — palitan na lang later ng totoong content 🎀
-export const projects = [
+// Lorem ipsum placeholder captions — palitan na lang later ng totoong content.
+// Ang bawat artwork ay isang scene key na iginuguhit ng client (Scenes.jsx).
+export const artworks = [
+  // The Bunny Room
   {
-    title: "Strawberry Meadow",
-    tagline: "A dreamy little garden diary",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-    link: "#",
-    icon: "strawberry",
+    room: "bunnies",
+    title: "Berry Picking Day",
+    caption:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    scene: "bunny-strawberry",
     order: 1
   },
   {
-    title: "Bunny Bakery",
-    tagline: "Freshly baked pixels every morning",
-    description:
-      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-    link: "#",
-    icon: "bunny",
+    room: "bunnies",
+    title: "A Sip of Chamomile",
+    caption:
+      "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    scene: "bunny-teatime",
     order: 2
   },
   {
-    title: "Ribbon & Clover",
-    tagline: "A cozy shop for handmade wonders",
-    description:
-      "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
-    link: "#",
-    icon: "bow",
+    room: "bunnies",
+    title: "Afternoon Nap",
+    caption:
+      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+    scene: "bunny-nap",
     order: 3
   },
   {
-    title: "Teacup Tales",
-    tagline: "Stories brewed with chamomile",
-    description:
-      "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt, neque porro quisquam est qui dolorem ipsum.",
-    link: "#",
-    icon: "teacup",
-    order: 4
-  }
-];
-
-export const posts = [
-  { title: "Lorem ipsum dolor sit amet, consectetur adipiscing", platform: "YouTube", link: "#", order: 1 },
-  { title: "Sed do eiusmod tempor incididunt ut labore", platform: "Instagram", link: "#", order: 2 },
-  { title: "Ut enim ad minim veniam, quis nostrud", platform: "Pinterest", link: "#", order: 3 },
-  { title: "Duis aute irure dolor in reprehenderit", platform: "TikTok", link: "#", order: 4 },
-  { title: "Excepteur sint occaecat cupidatat non proident", platform: "Blog", link: "#", order: 5 },
-  { title: "Sunt in culpa qui officia deserunt mollit", platform: "YouTube", link: "#", order: 6 },
-  { title: "Nemo enim ipsam voluptatem quia voluptas", platform: "Instagram", link: "#", order: 7 },
-  { title: "Quis autem vel eum iure reprehenderit", platform: "Blog", link: "#", order: 8 }
-];
-
-export const awards = [
-  {
-    title: "Golden Carrot Award",
-    project: "Strawberry Meadow",
-    date: "April 2026",
-    kind: "Site of the Day",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
-    link: "#",
-    order: 1
-  },
-  {
-    title: "Honeycomb Honors",
-    project: "Bunny Bakery",
-    date: "March 2026",
-    kind: "Developer Award",
-    description: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.",
-    link: "#",
-    order: 2
-  },
-  {
-    title: "Pink Ribbon Prize",
-    project: "Ribbon & Clover",
-    date: "January 2026",
-    kind: "Honorable Mention",
-    description: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.",
-    link: "#",
-    order: 3
-  },
-  {
-    title: "Clover Leaf Laurel",
-    project: "Teacup Tales",
-    date: "November 2025",
-    kind: "Special Kudos",
-    description: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
-    link: "#",
-    order: 4
-  }
-];
-
-export const faqs = [
-  {
-    question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?",
-    answer:
-      "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis.",
-    order: 1
-  },
-  {
-    question: "Ut enim ad minima veniam, quis nostrum exercitationem?",
-    answer:
-      "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.",
-    order: 2
-  },
-  {
-    question: "Quis autem vel eum iure reprehenderit qui in ea?",
-    answer:
-      "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias.",
-    order: 3
-  },
-  {
-    question: "Temporibus autem quibusdam et aut officiis debitis?",
-    answer:
-      "Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat.",
+    room: "bunnies",
+    title: "Up, Up and Away",
+    caption:
+      "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    scene: "bunny-balloon",
     order: 4
   },
   {
-    question: "Nam libero tempore, cum soluta nobis est eligendi?",
-    answer:
-      "Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus.",
+    room: "bunnies",
+    title: "Roses for the Table",
+    caption:
+      "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
+    scene: "bunny-basket",
     order: 5
+  },
+  {
+    room: "bunnies",
+    title: "A New Friend",
+    caption:
+      "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.",
+    scene: "bunny-butterfly",
+    order: 6
+  },
+
+  // The Kitty Parlor
+  {
+    room: "kitties",
+    title: "Miss Kitty, Herself",
+    caption:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    scene: "kitty-portrait",
+    order: 1
+  },
+  {
+    room: "kitties",
+    title: "Tea for One",
+    caption:
+      "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum.",
+    scene: "kitty-teatime",
+    order: 2
+  },
+  {
+    room: "kitties",
+    title: "Strawberry Frosting",
+    caption:
+      "Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias.",
+    scene: "kitty-cupcake",
+    order: 3
+  },
+  {
+    room: "kitties",
+    title: "Tangled Again",
+    caption:
+      "Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates.",
+    scene: "kitty-yarn",
+    order: 4
+  },
+  {
+    room: "kitties",
+    title: "A Love Note",
+    caption:
+      "Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime.",
+    scene: "kitty-letter",
+    order: 5
+  },
+  {
+    room: "kitties",
+    title: "Queen of the Meadow",
+    caption:
+      "Et harum quidem rerum facilis est et expedita distinctio, nam libero tempore cum soluta nobis.",
+    scene: "kitty-crown",
+    order: 6
+  },
+
+  // The Rose Garden
+  {
+    room: "garden",
+    title: "Home Sweet Home",
+    caption:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+    scene: "garden-home",
+    order: 1
+  },
+  {
+    room: "garden",
+    title: "Picnic for Two",
+    caption:
+      "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur.",
+    scene: "garden-picnic",
+    order: 2
+  },
+  {
+    room: "garden",
+    title: "Under the Rose Arch",
+    caption:
+      "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.",
+    scene: "garden-gate",
+    order: 3
+  },
+  {
+    room: "garden",
+    title: "Morning Chores",
+    caption:
+      "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam.",
+    scene: "garden-watering",
+    order: 4
+  },
+  {
+    room: "garden",
+    title: "By the Picket Fence",
+    caption:
+      "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti.",
+    scene: "garden-fence",
+    order: 5
+  },
+  {
+    room: "garden",
+    title: "Goodnight, Garden",
+    caption:
+      "Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi.",
+    scene: "garden-goodnight",
+    order: 6
   }
 ];

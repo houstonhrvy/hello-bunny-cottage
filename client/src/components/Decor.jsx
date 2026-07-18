@@ -1,5 +1,5 @@
-// Hand-drawn vintage decorations: chibi mascots, lace, roses, ribbons, and garden bits.
-// Palette is muted — dusty rose outlines, cream fills, sage leaves.
+// Hand-drawn cartoon decorations: chibi mascots, the cottage itself,
+// vines, roses, and every little prop used sa mga artwork scenes.
 
 const OUT = '#c76b84'
 const CREAM = '#fffdfa'
@@ -10,6 +10,9 @@ const INK = '#5f4238'
 const SAGE = '#9db38a'
 const SAGE_DEEP = '#7a9268'
 const GOLD = '#d9b25f'
+const WOOD = '#d9a48a'
+
+/* ── Mascots ────────────────────────────────────── */
 
 export function Bunny({ size = 110, className = '' }) {
   return (
@@ -21,53 +24,74 @@ export function Bunny({ size = 110, className = '' }) {
       role="img"
       aria-label="a cute chibi bunny with a ribbon"
     >
-      {/* upright ear */}
       <g transform="rotate(-14 40 36)">
-        <ellipse cx="40" cy="36" rx="13.5" ry="31" fill={CREAM} stroke={OUT} strokeWidth="3" />
+        <ellipse cx="40" cy="36" rx="13.5" ry="31" fill={CREAM} stroke={OUT} strokeWidth="3.5" />
         <ellipse cx="40" cy="39" rx="6.5" ry="21" fill={BLUSH} />
       </g>
-      {/* floppy ear */}
       <path
         d="M76 10 C95 2 108 14 102 31 C97 44 89 52 79 57 C72 45 70 24 76 10 Z"
         fill={CREAM}
         stroke={OUT}
-        strokeWidth="3"
+        strokeWidth="3.5"
         strokeLinejoin="round"
       />
-      <path
-        d="M81 19 C91 15 98 22 94 33 C91 40 86 45 81 48 C77 39 77 27 81 19 Z"
-        fill={BLUSH}
-      />
-      {/* head */}
-      <circle cx="60" cy="90" r="46" fill={CREAM} stroke={OUT} strokeWidth="3" />
-      {/* eyes — big and shiny */}
-      <circle cx="42" cy="88" r="7" fill={INK} />
-      <circle cx="44.5" cy="85.5" r="2.6" fill="#fff" />
-      <circle cx="40" cy="90.5" r="1.2" fill="#fff" />
-      <circle cx="78" cy="88" r="7" fill={INK} />
-      <circle cx="80.5" cy="85.5" r="2.6" fill="#fff" />
-      <circle cx="76" cy="90.5" r="1.2" fill="#fff" />
-      {/* lashes */}
-      <path d="M34 82 q3 -3 6 -3 M86 79 q-3 -3 -6 -3" stroke={INK} strokeWidth="1.6" strokeLinecap="round" fill="none" />
-      {/* blush */}
-      <ellipse cx="30" cy="101" rx="8" ry="4.5" fill={ROSE} opacity="0.75" />
-      <ellipse cx="90" cy="101" rx="8" ry="4.5" fill={ROSE} opacity="0.75" />
-      {/* nose + mouth */}
+      <path d="M81 19 C91 15 98 22 94 33 C91 40 86 45 81 48 C77 39 77 27 81 19 Z" fill={BLUSH} />
+      <circle cx="60" cy="90" r="46" fill={CREAM} stroke={OUT} strokeWidth="3.5" />
+      <circle cx="42" cy="88" r="7.5" fill={INK} />
+      <circle cx="44.5" cy="85.5" r="2.8" fill="#fff" />
+      <circle cx="40" cy="90.5" r="1.3" fill="#fff" />
+      <circle cx="78" cy="88" r="7.5" fill={INK} />
+      <circle cx="80.5" cy="85.5" r="2.8" fill="#fff" />
+      <circle cx="76" cy="90.5" r="1.3" fill="#fff" />
+      <path d="M34 82 q3 -3 6 -3 M86 79 q-3 -3 -6 -3" stroke={INK} strokeWidth="1.8" strokeLinecap="round" fill="none" />
+      <ellipse cx="30" cy="101" rx="8.5" ry="5" fill={ROSE} opacity="0.8" />
+      <ellipse cx="90" cy="101" rx="8.5" ry="5" fill={ROSE} opacity="0.8" />
       <path d="M57 96 q3 -2.5 6 0 q-1.5 3 -3 3 q-1.5 0 -3 -3 Z" fill={DEEP} />
-      <path d="M60 99 v3.5 M60 102.5 q-3.5 4 -7 1 M60 102.5 q3.5 4 7 1" stroke={INK} strokeWidth="1.8" strokeLinecap="round" fill="none" />
-      {/* whisker freckles */}
+      <path d="M60 99 v3.5 M60 102.5 q-3.5 4 -7 1 M60 102.5 q3.5 4 7 1" stroke={INK} strokeWidth="2" strokeLinecap="round" fill="none" />
       <g fill={OUT} opacity="0.8">
-        <circle cx="26" cy="92" r="1.1" />
-        <circle cx="22" cy="96.5" r="1.1" />
-        <circle cx="94" cy="92" r="1.1" />
-        <circle cx="98" cy="96.5" r="1.1" />
+        <circle cx="26" cy="92" r="1.2" />
+        <circle cx="22" cy="96.5" r="1.2" />
+        <circle cx="94" cy="92" r="1.2" />
+        <circle cx="98" cy="96.5" r="1.2" />
       </g>
-      {/* neck ribbon */}
       <g transform="translate(60 132)">
-        <ellipse cx="-11" cy="0" rx="10" ry="7" fill={ROSE} stroke={OUT} strokeWidth="2.4" />
-        <ellipse cx="11" cy="0" rx="10" ry="7" fill={ROSE} stroke={OUT} strokeWidth="2.4" />
-        <circle cx="0" cy="0" r="4.5" fill={BLUSH} stroke={OUT} strokeWidth="2.4" />
+        <ellipse cx="-11" cy="0" rx="10" ry="7" fill={ROSE} stroke={OUT} strokeWidth="2.6" />
+        <ellipse cx="11" cy="0" rx="10" ry="7" fill={ROSE} stroke={OUT} strokeWidth="2.6" />
+        <circle cx="0" cy="0" r="4.5" fill={BLUSH} stroke={OUT} strokeWidth="2.6" />
       </g>
+    </svg>
+  )
+}
+
+export function SleepyBunny({ size = 110, className = '' }) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size * 1.18}
+      viewBox="0 0 120 142"
+      role="img"
+      aria-label="a sleeping chibi bunny"
+    >
+      <g transform="rotate(-20 40 40)">
+        <ellipse cx="40" cy="40" rx="13.5" ry="31" fill={CREAM} stroke={OUT} strokeWidth="3.5" />
+        <ellipse cx="40" cy="43" rx="6.5" ry="21" fill={BLUSH} />
+      </g>
+      <path
+        d="M76 14 C95 6 108 18 102 35 C97 48 89 56 79 61 C72 49 70 28 76 14 Z"
+        fill={CREAM}
+        stroke={OUT}
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+      <path d="M81 23 C91 19 98 26 94 37 C91 44 86 49 81 52 C77 43 77 31 81 23 Z" fill={BLUSH} />
+      <circle cx="60" cy="92" r="46" fill={CREAM} stroke={OUT} strokeWidth="3.5" />
+      {/* closed dreamy eyes */}
+      <path d="M34 90 q8 7 16 0 M70 90 q8 7 16 0" stroke={INK} strokeWidth="2.6" strokeLinecap="round" fill="none" />
+      <ellipse cx="30" cy="103" rx="8.5" ry="5" fill={ROSE} opacity="0.8" />
+      <ellipse cx="90" cy="103" rx="8.5" ry="5" fill={ROSE} opacity="0.8" />
+      <path d="M57 98 q3 -2.5 6 0 q-1.5 3 -3 3 q-1.5 0 -3 -3 Z" fill={DEEP} />
+      <path d="M60 101 v3 M60 104 q-3 3.5 -6 1" stroke={INK} strokeWidth="2" strokeLinecap="round" fill="none" />
     </svg>
   )
 }
@@ -82,32 +106,25 @@ export function Kitty({ size = 120, className = '' }) {
       role="img"
       aria-label="a cute chibi kitty with a rose bow"
     >
-      {/* ears */}
-      <path d="M26 42 L14 10 L52 24 Z" fill={CREAM} stroke={OUT} strokeWidth="3" strokeLinejoin="round" />
-      <path d="M124 42 L136 10 L98 24 Z" fill={CREAM} stroke={OUT} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M26 42 L14 10 L52 24 Z" fill={CREAM} stroke={OUT} strokeWidth="3.5" strokeLinejoin="round" />
+      <path d="M124 42 L136 10 L98 24 Z" fill={CREAM} stroke={OUT} strokeWidth="3.5" strokeLinejoin="round" />
       <path d="M27 34 L21 18 L40 25 Z" fill={BLUSH} />
       <path d="M123 34 L129 18 L110 25 Z" fill={BLUSH} />
-      {/* head — wide and round */}
-      <ellipse cx="75" cy="82" rx="64" ry="50" fill={CREAM} stroke={OUT} strokeWidth="3" />
-      {/* bow on the ear */}
+      <ellipse cx="75" cy="82" rx="64" ry="50" fill={CREAM} stroke={OUT} strokeWidth="3.5" />
       <g transform="translate(118 30) rotate(18)">
-        <path d="M-2 0 C-10 -10 -24 -10 -26 -1 C-27 7 -12 9 -2 4 Z" fill={ROSE} stroke={OUT} strokeWidth="2.4" strokeLinejoin="round" />
-        <path d="M2 0 C10 -10 24 -10 26 -1 C27 7 12 9 2 4 Z" fill={ROSE} stroke={OUT} strokeWidth="2.4" strokeLinejoin="round" />
-        <circle cx="0" cy="1" r="5.5" fill={BLUSH} stroke={OUT} strokeWidth="2.4" />
+        <path d="M-2 0 C-10 -10 -24 -10 -26 -1 C-27 7 -12 9 -2 4 Z" fill={ROSE} stroke={OUT} strokeWidth="2.6" strokeLinejoin="round" />
+        <path d="M2 0 C10 -10 24 -10 26 -1 C27 7 12 9 2 4 Z" fill={ROSE} stroke={OUT} strokeWidth="2.6" strokeLinejoin="round" />
+        <circle cx="0" cy="1" r="5.5" fill={BLUSH} stroke={OUT} strokeWidth="2.6" />
       </g>
-      {/* eyes */}
-      <circle cx="52" cy="82" r="6.5" fill={INK} />
-      <circle cx="54.5" cy="79.5" r="2.4" fill="#fff" />
-      <circle cx="98" cy="82" r="6.5" fill={INK} />
-      <circle cx="100.5" cy="79.5" r="2.4" fill="#fff" />
-      {/* blush */}
-      <ellipse cx="38" cy="96" rx="8.5" ry="4.5" fill={ROSE} opacity="0.75" />
-      <ellipse cx="112" cy="96" rx="8.5" ry="4.5" fill={ROSE} opacity="0.75" />
-      {/* nose + smile */}
-      <ellipse cx="75" cy="92" rx="5" ry="3.6" fill={GOLD} stroke={OUT} strokeWidth="1.6" />
-      <path d="M75 96 q-4 5 -9 2 M75 96 q4 5 9 2" stroke={INK} strokeWidth="1.8" strokeLinecap="round" fill="none" />
-      {/* whiskers */}
-      <g stroke={OUT} strokeWidth="2" strokeLinecap="round">
+      <circle cx="52" cy="82" r="7" fill={INK} />
+      <circle cx="54.5" cy="79.5" r="2.6" fill="#fff" />
+      <circle cx="98" cy="82" r="7" fill={INK} />
+      <circle cx="100.5" cy="79.5" r="2.6" fill="#fff" />
+      <ellipse cx="38" cy="96" rx="9" ry="5" fill={ROSE} opacity="0.8" />
+      <ellipse cx="112" cy="96" rx="9" ry="5" fill={ROSE} opacity="0.8" />
+      <ellipse cx="75" cy="92" rx="5" ry="3.6" fill={GOLD} stroke={OUT} strokeWidth="1.8" />
+      <path d="M75 96 q-4 5 -9 2 M75 96 q4 5 9 2" stroke={INK} strokeWidth="2" strokeLinecap="round" fill="none" />
+      <g stroke={OUT} strokeWidth="2.2" strokeLinecap="round">
         <path d="M8 78 L28 82" />
         <path d="M6 90 L27 90" />
         <path d="M10 102 L29 97" />
@@ -119,13 +136,15 @@ export function Kitty({ size = 120, className = '' }) {
   )
 }
 
+/* ── Ribbons, roses, vines ──────────────────────── */
+
 export function Bow({ size = 44, className = '' }) {
   return (
     <svg className={className} width={size} height={size * 0.72} viewBox="0 0 44 32" aria-hidden="true">
-      <path d="M18 12 C8 2 -4 4 1 14 C4 21 12 21 18 17 Z" fill={ROSE} stroke={OUT} strokeWidth="2.2" strokeLinejoin="round" />
-      <path d="M26 12 C36 2 48 4 43 14 C40 21 32 21 26 17 Z" fill={ROSE} stroke={OUT} strokeWidth="2.2" strokeLinejoin="round" />
-      <path d="M19 18 C16 24 14 28 10 31 M25 18 C28 24 30 28 34 31" stroke={OUT} strokeWidth="2.2" strokeLinecap="round" fill="none" />
-      <circle cx="22" cy="14.5" r="5" fill={BLUSH} stroke={OUT} strokeWidth="2.2" />
+      <path d="M18 12 C8 2 -4 4 1 14 C4 21 12 21 18 17 Z" fill={ROSE} stroke={OUT} strokeWidth="2.4" strokeLinejoin="round" />
+      <path d="M26 12 C36 2 48 4 43 14 C40 21 32 21 26 17 Z" fill={ROSE} stroke={OUT} strokeWidth="2.4" strokeLinejoin="round" />
+      <path d="M19 18 C16 24 14 28 10 31 M25 18 C28 24 30 28 34 31" stroke={OUT} strokeWidth="2.4" strokeLinecap="round" fill="none" />
+      <circle cx="22" cy="14.5" r="5" fill={BLUSH} stroke={OUT} strokeWidth="2.4" />
     </svg>
   )
 }
@@ -133,12 +152,12 @@ export function Bow({ size = 44, className = '' }) {
 export function Rose({ size = 26, className = '' }) {
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 26 26" aria-hidden="true">
-      <circle cx="13" cy="13" r="9" fill={ROSE} stroke={DEEP} strokeWidth="1.6" />
+      <circle cx="13" cy="13" r="9" fill={ROSE} stroke={DEEP} strokeWidth="1.8" />
       <path
         d="M13 13 m-5 0 a5 5 0 1 1 9 3 a3.4 3.4 0 1 0 -6 -3 a1.8 1.8 0 1 1 3 1"
         fill="none"
         stroke={DEEP}
-        strokeWidth="1.4"
+        strokeWidth="1.5"
         strokeLinecap="round"
       />
       <ellipse cx="4" cy="17" rx="4" ry="2.2" fill={SAGE} transform="rotate(-30 4 17)" />
@@ -147,82 +166,82 @@ export function Rose({ size = 26, className = '' }) {
   )
 }
 
-export function RoseVine({ className = '' }) {
-  const roses = [90, 260, 430, 600, 770, 910]
+function VineRose({ x, y, r = 8 }) {
   return (
-    <svg className={className} viewBox="0 0 1000 44" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g transform={`translate(${x - r} ${y - r})`}>
+      <circle cx={r} cy={r} r={r} fill={ROSE} stroke={DEEP} strokeWidth="1.5" />
       <path
-        d="M0 24 C 80 6, 170 42, 250 24 S 420 6, 500 24 S 670 42, 750 24 S 920 6, 1000 24"
+        d={`M${r} ${r} m-${r * 0.55} 0 a${r * 0.55} ${r * 0.55} 0 1 1 ${r} ${r * 0.33} a${r * 0.37} ${r * 0.37} 0 1 0 -${r * 0.66} -${r * 0.33}`}
         fill="none"
-        stroke={SAGE_DEEP}
-        strokeWidth="2.4"
+        stroke={DEEP}
+        strokeWidth="1.3"
         strokeLinecap="round"
       />
-      {[45, 180, 340, 520, 690, 850, 960].map((x, i) => (
+    </g>
+  )
+}
+
+export function RoseVine({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 1000 48" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path
+        d="M0 26 C 80 6, 170 46, 250 26 S 420 6, 500 26 S 670 46, 750 26 S 920 6, 1000 26"
+        fill="none"
+        stroke={SAGE_DEEP}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      {[30, 130, 210, 300, 380, 465, 545, 640, 725, 815, 900, 975].map((x, i) => (
         <ellipse
           key={x}
           cx={x}
-          cy={i % 2 ? 16 : 31}
+          cy={i % 2 ? 17 : 34}
           rx="9"
           ry="4.5"
           fill={SAGE}
-          transform={`rotate(${i % 2 ? -28 : 28} ${x} ${i % 2 ? 16 : 31})`}
+          transform={`rotate(${i % 2 ? -28 : 28} ${x} ${i % 2 ? 17 : 34})`}
         />
       ))}
-      {roses.map((x, i) => (
-        <g key={x} transform={`translate(${x - 11} ${(i % 2 ? 26 : 10) - 11})`}>
-          <circle cx="11" cy="11" r="8" fill={ROSE} stroke={DEEP} strokeWidth="1.5" />
-          <path
-            d="M11 11 m-4.4 0 a4.4 4.4 0 1 1 8 2.6 a3 3 0 1 0 -5.3 -2.6"
-            fill="none"
-            stroke={DEEP}
-            strokeWidth="1.3"
-            strokeLinecap="round"
-          />
-        </g>
+      {[90, 260, 430, 600, 770, 940].map((x, i) => (
+        <VineRose key={x} x={x} y={i % 2 ? 30 : 14} r={9} />
+      ))}
+      {[170, 345, 515, 690, 860].map((x, i) => (
+        <VineRose key={x} x={x} y={i % 2 ? 14 : 32} r={5.5} />
       ))}
     </svg>
   )
 }
 
-export function Curtain({ className = '' }) {
-  const swags = [0, 200, 400, 600, 800]
+// Malagong vine para sa mga sulok ng frame.
+export function CornerVine({ size = 150, className = '' }) {
   return (
-    <svg className={className} viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-      <rect x="0" y="0" width="1000" height="26" fill={ROSE} />
-      <rect x="0" y="20" width="1000" height="8" fill={DEEP} opacity="0.35" />
-      {swags.map((x) => (
-        <g key={x}>
-          <path
-            d={`M${x} 18 C${x + 35} 92 ${x + 165} 92 ${x + 200} 18 L${x + 200} 0 L${x} 0 Z`}
-            fill={BLUSH}
-            stroke={OUT}
-            strokeWidth="2.5"
-          />
-          <path
-            d={`M${x + 30} 22 C${x + 55} 68 ${x + 85} 74 ${x + 100} 75 M${x + 170} 22 C${x + 145} 68 ${x + 115} 74 ${x + 100} 75`}
-            fill="none"
-            stroke={OUT}
-            strokeWidth="1.6"
-            opacity="0.55"
-          />
-        </g>
+    <svg className={className} width={size} height={size} viewBox="0 0 150 150" aria-hidden="true">
+      <path
+        d="M4 4 C 60 10, 110 30, 146 90 M4 4 C 10 60, 30 110, 90 146"
+        fill="none"
+        stroke={SAGE_DEEP}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      {[
+        [40, 12, -20],
+        [78, 24, -35],
+        [112, 48, -50],
+        [136, 74, -60],
+        [12, 40, 70],
+        [24, 78, 55],
+        [48, 112, 40],
+        [74, 136, 30],
+      ].map(([x, y, deg]) => (
+        <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="9" ry="4.2" fill={SAGE} transform={`rotate(${deg} ${x} ${y})`} />
       ))}
-      {swags.slice(1).map((x) => (
-        <g key={`rosette-${x}`} transform={`translate(${x} 22)`}>
-          <circle r="11" fill={ROSE} stroke={OUT} strokeWidth="2" />
-          <path
-            d="M0 0 m-5 0 a5 5 0 1 1 9 3 a3.4 3.4 0 1 0 -6 -3"
-            fill="none"
-            stroke={DEEP}
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-        </g>
-      ))}
-      {/* side tails */}
-      <path d="M0 18 C14 60 16 92 6 120 L0 120 Z" fill={BLUSH} stroke={OUT} strokeWidth="2.5" />
-      <path d="M1000 18 C986 60 984 92 994 120 L1000 120 Z" fill={BLUSH} stroke={OUT} strokeWidth="2.5" />
+      <VineRose x={16} y={16} r={11} />
+      <VineRose x={64} y={22} r={7} />
+      <VineRose x={22} y={64} r={7} />
+      <VineRose x={104} y={42} r={6} />
+      <VineRose x={42} y={104} r={6} />
+      <VineRose x={134} y={88} r={5} />
+      <VineRose x={88} y={134} r={5} />
     </svg>
   )
 }
@@ -237,18 +256,17 @@ export function PicketFence({ className = '' }) {
           d={`M${x} 74 V26 L${x + 13} 12 L${x + 26} 26 V74 Z`}
           fill={CREAM}
           stroke={OUT}
-          strokeWidth="2.2"
+          strokeWidth="2.4"
           strokeLinejoin="round"
         />
       ))}
-      <rect x="0" y="34" width="1000" height="8" rx="4" fill={BLUSH} stroke={OUT} strokeWidth="1.8" />
-      <rect x="0" y="56" width="1000" height="8" rx="4" fill={BLUSH} stroke={OUT} strokeWidth="1.8" />
-      {/* climbing vine along the top */}
+      <rect x="0" y="34" width="1000" height="8" rx="4" fill={BLUSH} stroke={OUT} strokeWidth="2" />
+      <rect x="0" y="56" width="1000" height="8" rx="4" fill={BLUSH} stroke={OUT} strokeWidth="2" />
       <path
         d="M0 22 C 90 4, 200 34, 300 18 S 500 2, 620 20 S 850 34, 1000 14"
         fill="none"
         stroke={SAGE_DEEP}
-        strokeWidth="2.2"
+        strokeWidth="2.4"
         strokeLinecap="round"
       />
       {[70, 190, 330, 460, 590, 720, 850, 950].map((x, i) => (
@@ -261,12 +279,182 @@ export function PicketFence({ className = '' }) {
             fill={SAGE}
             transform={`rotate(${i % 2 ? -30 : 30} ${x} ${i % 2 ? 12 : 24})`}
           />
-          <circle cx={x + 26} cy={i % 2 ? 22 : 12} r="4.5" fill={ROSE} stroke={DEEP} strokeWidth="1.2" />
+          <VineRose x={x + 26} y={i % 2 ? 22 : 12} r={5.5} />
         </g>
       ))}
     </svg>
   )
 }
+
+/* ── The cottage house (interactive!) ───────────── */
+
+export function CottageHouse({ onDoor, onWindow, className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 380 320" role="img" aria-label="a little pink cottage">
+      {/* chimney + smoke */}
+      <rect x="268" y="42" width="28" height="66" rx="4" fill={DEEP} stroke={OUT} strokeWidth="3" />
+      <rect x="262" y="36" width="40" height="14" rx="5" fill={ROSE} stroke={OUT} strokeWidth="3" />
+      <circle className="smoke smoke-1" cx="284" cy="24" r="8" fill={CREAM} opacity="0.8" />
+      <circle className="smoke smoke-2" cx="296" cy="10" r="6" fill={CREAM} opacity="0.6" />
+      {/* roof */}
+      <path d="M22 158 L190 34 L358 158 Z" fill={ROSE} stroke={OUT} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M58 158 L190 61 L322 158 Z" fill="none" stroke={OUT} strokeWidth="1.8" opacity="0.35" />
+      {/* scalloped roof trim */}
+      {Array.from({ length: 11 }, (_, i) => 35 + i * 31).map((x) => (
+        <path key={x} d={`M${x} 158 a15.5 13 0 0 0 31 0 Z`} fill={BLUSH} stroke={OUT} strokeWidth="2.4" />
+      ))}
+      {/* wall */}
+      <rect x="52" y="158" width="276" height="132" rx="8" fill={CREAM} stroke={OUT} strokeWidth="4" />
+      {/* door — knock to enter */}
+      <g
+        className="house-hotspot"
+        role="button"
+        tabIndex={0}
+        aria-label="Open the front door to the Bunny Room"
+        onClick={onDoor}
+        onKeyDown={(e) => e.key === 'Enter' && onDoor(e)}
+      >
+        <path
+          d="M158 290 v-64 a32 32 0 0 1 64 0 v64 Z"
+          fill={WOOD}
+          stroke={OUT}
+          strokeWidth="4"
+          strokeLinejoin="round"
+        />
+        <path d="M190 290 v-92 M166 236 h48 M166 262 h48" stroke={OUT} strokeWidth="2" opacity="0.45" fill="none" />
+        <circle cx="177" cy="252" r="4.5" fill={GOLD} stroke={OUT} strokeWidth="2" />
+        <path
+          d="M190 214 c-3.6 -4.4 -10 -1.6 -10 3 c0 3.4 4.4 7 10 10.4 c5.6 -3.4 10 -7 10 -10.4 c0 -4.6 -6.4 -7.4 -10 -3 Z"
+          fill={BLUSH}
+          stroke={OUT}
+          strokeWidth="2"
+        />
+      </g>
+      {/* windows — peek inside */}
+      {[78, 246].map((x, i) => (
+        <g
+          key={x}
+          className="house-hotspot"
+          role="button"
+          tabIndex={0}
+          aria-label={i === 0 ? 'Peek through the window into the Kitty Parlor' : 'Peek through the window into the Kitty Parlor'}
+          onClick={onWindow}
+          onKeyDown={(e) => e.key === 'Enter' && onWindow(e)}
+        >
+          <rect x={x - 8} y="176" width="72" height="60" rx="8" fill={BLUSH} stroke={OUT} strokeWidth="3.4" />
+          <rect x={x} y="184" width="56" height="44" rx="5" fill="#fdf0e6" stroke={OUT} strokeWidth="2.6" />
+          <path d={`M${x + 28} 184 v44 M${x} 206 h56`} stroke={OUT} strokeWidth="2.2" />
+          {/* shutters */}
+          <rect x={x - 22} y="178" width="13" height="56" rx="4" fill={ROSE} stroke={OUT} strokeWidth="2.4" />
+          <rect x={x + 65} y="178" width="13" height="56" rx="4" fill={ROSE} stroke={OUT} strokeWidth="2.4" />
+          {/* window box */}
+          <rect x={x - 12} y="236" width="80" height="14" rx="5" fill={WOOD} stroke={OUT} strokeWidth="2.6" />
+          <VineRose x={x + 4} y={234} r={7} />
+          <VineRose x={x + 28} y={231} r={8} />
+          <VineRose x={x + 52} y={234} r={7} />
+        </g>
+      ))}
+      {/* climbing roses up the walls */}
+      <path
+        d="M56 290 C 48 240, 62 200, 52 170 M324 290 C 332 244, 318 206, 328 172"
+        fill="none"
+        stroke={SAGE_DEEP}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      {[
+        [58, 268, -30],
+        [52, 232, 30],
+        [60, 198, -25],
+        [322, 270, 30],
+        [328, 236, -30],
+        [320, 202, 25],
+      ].map(([x, y, deg]) => (
+        <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="8" ry="4" fill={SAGE} transform={`rotate(${deg} ${x} ${y})`} />
+      ))}
+      <VineRose x={54} y={252} r={7} />
+      <VineRose x={60} y={214} r={6} />
+      <VineRose x={50} y={182} r={7.5} />
+      <VineRose x={326} y={254} r={7} />
+      <VineRose x={320} y={218} r={6} />
+      <VineRose x={330} y={186} r={7.5} />
+      {/* roses along the roofline */}
+      <VineRose x={190} y={40} r={9} />
+      <VineRose x={166} y={54} r={6} />
+      <VineRose x={214} y={54} r={6} />
+    </svg>
+  )
+}
+
+// Garden gate na may rose arch — pasukan papunta sa Rose Garden.
+export function GardenGate({ onEnter, className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 220 230" role="img" aria-label="a rose-covered garden gate">
+      <g
+        className="house-hotspot"
+        role="button"
+        tabIndex={0}
+        aria-label="Open the gate to the Rose Garden"
+        onClick={onEnter}
+        onKeyDown={(e) => e.key === 'Enter' && onEnter(e)}
+      >
+        {/* arch */}
+        <path
+          d="M28 226 V96 a82 78 0 0 1 164 0 V226"
+          fill="none"
+          stroke={WOOD}
+          strokeWidth="12"
+          strokeLinecap="round"
+        />
+        <path
+          d="M28 226 V96 a82 78 0 0 1 164 0 V226"
+          fill="none"
+          stroke={OUT}
+          strokeWidth="2.4"
+          opacity="0.5"
+        />
+        {/* little gate doors */}
+        {[46, 112].map((x) => (
+          <g key={x}>
+            <rect x={x} y="150" width="62" height="76" rx="6" fill="none" stroke={CREAM} strokeWidth="0" />
+            {[0, 15, 30, 45, 60].map((o) => (
+              <path key={o} d={`M${x + o} 226 V162 a6 6 0 0 1 4 -6`} fill="none" stroke={CREAM} strokeWidth="7" strokeLinecap="round" />
+            ))}
+            <rect x={x - 2} y="180" width="66" height="7" rx="3.5" fill={BLUSH} stroke={OUT} strokeWidth="1.8" />
+            <rect x={x - 2} y="206" width="66" height="7" rx="3.5" fill={BLUSH} stroke={OUT} strokeWidth="1.8" />
+          </g>
+        ))}
+        {/* roses over the arch */}
+        <path
+          d="M24 130 C 40 70, 90 30, 110 28 C 130 30, 180 70, 196 130"
+          fill="none"
+          stroke={SAGE_DEEP}
+          strokeWidth="2.6"
+          strokeLinecap="round"
+        />
+        {[
+          [34, 108, -50],
+          [56, 66, -35],
+          [90, 38, -15],
+          [130, 38, 15],
+          [164, 66, 35],
+          [186, 108, 50],
+        ].map(([x, y, deg]) => (
+          <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="9" ry="4.4" fill={SAGE} transform={`rotate(${deg} ${x} ${y})`} />
+        ))}
+        <VineRose x={44} y={88} r={8} />
+        <VineRose x={72} y={50} r={9} />
+        <VineRose x={110} y={32} r={10} />
+        <VineRose x={148} y={50} r={9} />
+        <VineRose x={176} y={88} r={8} />
+        <VineRose x={28} y={130} r={6.5} />
+        <VineRose x={192} y={130} r={6.5} />
+      </g>
+    </svg>
+  )
+}
+
+/* ── Little props for the artwork scenes ────────── */
 
 export function Sparkle({ size = 16, className = '' }) {
   return (
@@ -283,22 +471,15 @@ export function Strawberry({ size = 30, className = '' }) {
         d="M17 31 C8 26 5 19 6 13 C7 9 12 8 17 10 C22 8 27 9 28 13 C29 19 26 26 17 31 Z"
         fill={ROSE}
         stroke={DEEP}
-        strokeWidth="2"
+        strokeWidth="2.2"
       />
       <path
         d="M17 10 C15 6 13 5 10 4 C14 3 16 4 17 6 C18 4 20 3 24 4 C21 5 19 6 17 10 Z"
         fill={SAGE}
         stroke={SAGE_DEEP}
-        strokeWidth="1.5"
+        strokeWidth="1.6"
       />
-      {[
-        [12, 16],
-        [17, 15],
-        [22, 16],
-        [14, 22],
-        [20, 22],
-        [17, 27],
-      ].map(([x, y]) => (
+      {[[12, 16], [17, 15], [22, 16], [14, 22], [20, 22], [17, 27]].map(([x, y]) => (
         <circle key={`${x}-${y}`} cx={x} cy={y} r="1.1" fill={CREAM} />
       ))}
     </svg>
@@ -308,35 +489,150 @@ export function Strawberry({ size = 30, className = '' }) {
 export function Teacup({ size = 30, className = '' }) {
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 36 34" aria-hidden="true">
-      <path d="M4 12 h22 v7 a11 9 0 0 1 -22 0 Z" fill={CREAM} stroke={OUT} strokeWidth="2.2" strokeLinejoin="round" />
-      <path d="M26 14 c6 -1 8 3 5 6 c-2 2 -4 2 -6 1" fill="none" stroke={OUT} strokeWidth="2.2" strokeLinecap="round" />
-      <ellipse cx="15" cy="12" rx="11" ry="3" fill={BLUSH} stroke={OUT} strokeWidth="1.8" />
-      <path d="M11 7 q1.5 -2.5 0 -5 M19 7 q1.5 -2.5 0 -5" stroke={OUT} strokeWidth="1.8" strokeLinecap="round" fill="none" opacity="0.7" />
-      <ellipse cx="15" cy="31" rx="12" ry="2.4" fill="none" stroke={OUT} strokeWidth="1.8" />
+      <path d="M4 12 h22 v7 a11 9 0 0 1 -22 0 Z" fill={CREAM} stroke={OUT} strokeWidth="2.4" strokeLinejoin="round" />
+      <path d="M26 14 c6 -1 8 3 5 6 c-2 2 -4 2 -6 1" fill="none" stroke={OUT} strokeWidth="2.4" strokeLinecap="round" />
+      <ellipse cx="15" cy="12" rx="11" ry="3" fill={BLUSH} stroke={OUT} strokeWidth="2" />
+      <path d="M11 7 q1.5 -2.5 0 -5 M19 7 q1.5 -2.5 0 -5" stroke={OUT} strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.7" />
+      <ellipse cx="15" cy="31" rx="12" ry="2.4" fill="none" stroke={OUT} strokeWidth="2" />
       <circle cx="12" cy="17" r="2.2" fill={ROSE} />
       <circle cx="18" cy="19" r="1.6" fill={ROSE} opacity="0.8" />
     </svg>
   )
 }
 
-export function Rosette({ size = 34, className = '' }) {
+export function Balloon({ size = 40, className = '' }) {
   return (
-    <svg className={className} width={size} height={size * 1.35} viewBox="0 0 34 46" aria-hidden="true">
-      <path d="M12 26 L9 44 L17 38 L25 44 L22 26 Z" fill={ROSE} stroke={DEEP} strokeWidth="1.8" strokeLinejoin="round" />
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-        <ellipse
-          key={deg}
-          cx="17"
-          cy="6.5"
-          rx="4.6"
-          ry="6.5"
-          fill={BLUSH}
-          stroke={DEEP}
-          strokeWidth="1.2"
-          transform={`rotate(${deg} 17 16)`}
-        />
+    <svg className={className} width={size} height={size * 1.6} viewBox="0 0 40 64" aria-hidden="true">
+      <path
+        d="M20 4 C31 4 37 12 37 21 C37 31 28 39 20 43 C12 39 3 31 3 21 C3 12 9 4 20 4 Z"
+        fill={ROSE}
+        stroke={DEEP}
+        strokeWidth="2.4"
+      />
+      <path d="M12 12 c2 -3 5 -4 7 -4" stroke={CREAM} strokeWidth="2.4" strokeLinecap="round" fill="none" opacity="0.8" />
+      <path d="M17 43 l3 5 l3 -5 Z" fill={DEEP} />
+      <path d="M20 48 C 16 54, 24 58, 20 64" fill="none" stroke={OUT} strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function Butterfly({ size = 34, className = '' }) {
+  return (
+    <svg className={className} width={size} height={size * 0.8} viewBox="0 0 34 27" aria-hidden="true">
+      <ellipse cx="10" cy="9" rx="9" ry="7.5" fill={BLUSH} stroke={DEEP} strokeWidth="2" />
+      <ellipse cx="24" cy="9" rx="9" ry="7.5" fill={BLUSH} stroke={DEEP} strokeWidth="2" />
+      <ellipse cx="12" cy="19" rx="6" ry="5" fill={ROSE} stroke={DEEP} strokeWidth="2" />
+      <ellipse cx="22" cy="19" rx="6" ry="5" fill={ROSE} stroke={DEEP} strokeWidth="2" />
+      <rect x="15.4" y="6" width="3.2" height="16" rx="1.6" fill={INK} />
+      <path d="M15 6 Q13 2 10 1 M19 6 Q21 2 24 1" stroke={INK} strokeWidth="1.6" strokeLinecap="round" fill="none" />
+      <circle cx="10" cy="9" r="2" fill={CREAM} />
+      <circle cx="24" cy="9" r="2" fill={CREAM} />
+    </svg>
+  )
+}
+
+export function Cupcake({ size = 34, className = '' }) {
+  return (
+    <svg className={className} width={size} height={size * 1.06} viewBox="0 0 34 36" aria-hidden="true">
+      <path d="M6 20 h22 l-3 14 h-16 Z" fill={WOOD} stroke={OUT} strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M9 21 v11 M14 21 v12 M20 21 v12 M25 21 v11" stroke={OUT} strokeWidth="1.6" opacity="0.5" />
+      <path
+        d="M5 20 C2 12 8 6 13 8 C14 3 24 3 25 8 C30 6 33 13 28 20 Z"
+        fill={BLUSH}
+        stroke={OUT}
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+      <circle cx="17" cy="4.5" r="3.4" fill={ROSE} stroke={DEEP} strokeWidth="1.8" />
+      {[[11, 14], [17, 12], [23, 14]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.2" fill={DEEP} />
       ))}
-      <circle cx="17" cy="16" r="6.5" fill={GOLD} stroke={DEEP} strokeWidth="1.6" />
+    </svg>
+  )
+}
+
+export function YarnBall({ size = 32, className = '' }) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="15" cy="16" r="12" fill={ROSE} stroke={DEEP} strokeWidth="2.2" />
+      <path
+        d="M5 12 C 12 8, 20 8, 26 13 M4 18 C 12 14, 20 14, 26 19 M7 24 C 13 20, 20 20, 25 24"
+        fill="none"
+        stroke={DEEP}
+        strokeWidth="1.6"
+        opacity="0.7"
+      />
+      <path d="M26 20 C 30 22, 31 26, 30 31" fill="none" stroke={DEEP} strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function LoveLetter({ size = 36, className = '' }) {
+  return (
+    <svg className={className} width={size} height={size * 0.72} viewBox="0 0 36 26" aria-hidden="true">
+      <rect x="2" y="2" width="32" height="22" rx="4" fill={CREAM} stroke={OUT} strokeWidth="2.2" />
+      <path d="M3 4 L18 15 L33 4" fill="none" stroke={OUT} strokeWidth="2" strokeLinejoin="round" />
+      <path
+        d="M18 22 c-2.4 -2.9 -6.6 -1 -6.6 2 c0 2.2 2.9 4.6 6.6 6.8 c3.7 -2.2 6.6 -4.6 6.6 -6.8 c0 -3 -4.2 -4.9 -6.6 -2 Z"
+        transform="translate(0 -12) scale(0.6) translate(12 10)"
+        fill={ROSE}
+        stroke={DEEP}
+        strokeWidth="2"
+      />
+    </svg>
+  )
+}
+
+export function FlowerCrown({ size = 64, className = '' }) {
+  return (
+    <svg className={className} width={size} height={size * 0.4} viewBox="0 0 64 26" aria-hidden="true">
+      <path d="M4 20 C 20 6, 44 6, 60 20" fill="none" stroke={SAGE_DEEP} strokeWidth="2.4" strokeLinecap="round" />
+      {[[10, 16, -30], [50, 16, 30]].map(([x, y, deg]) => (
+        <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="7" ry="3.4" fill={SAGE} transform={`rotate(${deg} ${x} ${y})`} />
+      ))}
+      <VineRose x={20} y={11} r={6} />
+      <VineRose x={32} y={8} r={7.5} />
+      <VineRose x={44} y={11} r={6} />
+    </svg>
+  )
+}
+
+export function Moon({ size = 44, className = '' }) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 44 44" aria-hidden="true">
+      <path
+        d="M30 4 A19 19 0 1 0 40 30 A15 15 0 0 1 30 4 Z"
+        fill={GOLD}
+        stroke="#b8933f"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+export function WateringCan({ size = 44, className = '' }) {
+  return (
+    <svg className={className} width={size} height={size * 0.8} viewBox="0 0 44 35" aria-hidden="true">
+      <rect x="12" y="12" width="20" height="18" rx="5" fill={BLUSH} stroke={OUT} strokeWidth="2.4" />
+      <path d="M12 16 L2 8 M2 8 l-1 4 m1 -4 l4 -1" stroke={OUT} strokeWidth="2.4" strokeLinecap="round" fill="none" />
+      <circle cx="3" cy="8" r="3.4" fill={ROSE} stroke={OUT} strokeWidth="1.8" />
+      <path d="M32 15 c7 -1 9 6 4 9" fill="none" stroke={OUT} strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M17 12 a7 7 0 0 1 10 0" fill="none" stroke={OUT} strokeWidth="2.4" />
+      <VineRose x={22} y={21} r={5} />
+    </svg>
+  )
+}
+
+export function Basket({ size = 44, className = '' }) {
+  return (
+    <svg className={className} width={size} height={size * 0.8} viewBox="0 0 44 35" aria-hidden="true">
+      <path d="M8 14 a14 12 0 0 1 28 0" fill="none" stroke={WOOD} strokeWidth="3.4" />
+      <path d="M4 14 h36 l-4 18 h-28 Z" fill={WOOD} stroke={OUT} strokeWidth="2.4" strokeLinejoin="round" />
+      <path d="M10 18 h24 M9 24 h26 M12 29 h20" stroke={OUT} strokeWidth="1.4" opacity="0.45" />
+      <VineRose x={14} y={12} r={5.5} />
+      <VineRose x={24} y={10} r={6.5} />
+      <VineRose x={33} y={12} r={5.5} />
     </svg>
   )
 }
@@ -347,11 +643,4 @@ export function Petal({ size = 14, className = '' }) {
       <path d="M6 0 C10.5 4.5 10.5 11 6 16.5 C1.5 11 1.5 4.5 6 0 Z" fill={ROSE} opacity="0.85" />
     </svg>
   )
-}
-
-export const projectIcons = {
-  strawberry: Strawberry,
-  bunny: (props) => <Bunny size={34} {...props} />,
-  bow: (props) => <Bow size={36} {...props} />,
-  teacup: Teacup,
 }

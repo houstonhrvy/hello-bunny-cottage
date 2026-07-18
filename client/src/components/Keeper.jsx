@@ -2,11 +2,12 @@ import { Bunny, Rose, RoseVine } from './Decor.jsx'
 
 const tags = ['Lorem', 'Ipsum', 'Dolor', 'Sit Amet', 'Consectetur']
 
-export default function About() {
+// Ang tagapangalaga ng cottage — dating "About" page.
+export default function Keeper() {
   return (
     <section className="section">
       <p className="script-line reveal">a page from the keeper's journal</p>
-      <h2 className="section-title reveal reveal-1">About Me</h2>
+      <h2 className="section-title reveal reveal-1">The Keeper</h2>
       <RoseVine className="divider reveal reveal-1" />
 
       <div className="about-card reveal reveal-2">
