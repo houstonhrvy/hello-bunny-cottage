@@ -2,20 +2,34 @@ import { useEffect, useRef, useState } from 'react'
 import { RoseVine, PottedPlant, RoseVase, HallLamp, SideTable, Chandelier } from './Decor.jsx'
 import { scenes } from './Scenes.jsx'
 import { ExitDoor, RoomWindow } from './Structures.jsx'
+import GalleryRoom from './GalleryRoom.jsx'
+import KittyRoom from './KittyRoom.jsx'
+import BunnyGarden from './BunnyGarden.jsx'
 
 // Ang pasilyo sa loob ng bahay — tunay na 3D corridor sa CSS
-// perspective. Ang mga halaman, mesa, at lampara ay nakatayo sa
-// mismong espasyo (hindi nakadikit sa pader), may mga anino sa
-// sahig at liwanag mula sa mga lampara.
+// perspective. Kapag kinlik ang isang pinto: (1) humaharap muna
+// ang camera nang tuwid sa mismong pintong iyon, (2) bumubukas
+// ang panel sa bisagra at agad na nakikita ang kwartong laging
+// naka-render sa likod nito, (3) hahakbang ang camera papasok
+// sa pintuan bago tuluyang lumipat.
 
-const WALK_TARGETS = {
-  bunnies: 'translate3d(min(32vw, 380px), 0, 780px) rotateY(56deg)',
-  kitties: 'translate3d(max(-32vw, -380px), 0, 780px) rotateY(-56deg)',
-  garden: 'translateZ(1180px)',
+// Pwesto ng camera kapag nakaharap na sa bawat pinto:
+const FACE_TARGETS = {
+  bunnies: 'rotateY(-90deg) translate3d(calc(var(--hallw) / 2 - 300px), -80px, 695px)',
+  kitties: 'rotateY(90deg) translate3d(calc(300px - var(--hallw) / 2), -80px, 695px)',
+  garden: 'translate3d(0, -60px, 950px)',
   outside: 'translateZ(-360px)',
 }
 
+// Pwesto ng camera habang humahakbang papasok sa pintuan:
+const THROUGH_TARGETS = {
+  bunnies: 'rotateY(-90deg) translate3d(calc(var(--hallw) / 2 - 60px), -80px, 695px)',
+  kitties: 'rotateY(90deg) translate3d(calc(60px - var(--hallw) / 2), -80px, 695px)',
+  garden: 'translate3d(0, -60px, 1320px)',
+}
+
 const MAX_DEPTH = 1080
+const noop = () => {}
 
 const BunnyBerry = scenes['bunny-strawberry']
 const BunnyBalloon = scenes['bunny-balloon']
@@ -29,6 +43,7 @@ export default function Hallway({ onNavigate, preview = false }) {
   const [depth, setDepth] = useState(0)
   const [entered, setEntered] = useState(preview)
   const [walk, setWalk] = useState(null)
+  const [openDoor, setOpenDoor] = useState(null)
   const raf = useRef(0)
   const depthRef = useRef(0)
   const busy = useRef(false)
@@ -51,11 +66,19 @@ export default function Hallway({ onNavigate, preview = false }) {
     raf.current = requestAnimationFrame(() => setLook({ x: nx, y: ny }))
   }
 
+  // (1) harap sa pinto → (2) buksan ang panel, kita agad ang kwarto
+  // → (3) hakbang papasok → (4) lipat
   const walkTo = (page) => {
     if (preview || busy.current) return
     busy.current = true
-    setWalk(WALK_TARGETS[page])
-    setTimeout(() => onNavigate(page), 920)
+    setWalk(FACE_TARGETS[page])
+    if (page === 'outside') {
+      setTimeout(() => onNavigate(page), 920)
+      return
+    }
+    setTimeout(() => setOpenDoor(page), 1000)
+    setTimeout(() => setWalk(THROUGH_TARGETS[page]), 1900)
+    setTimeout(() => onNavigate(page), 2450)
   }
 
   const onWheel = (e) => {
@@ -100,6 +123,8 @@ export default function Hallway({ onNavigate, preview = false }) {
             </div>
             <ExitDoor
               label="bunny gallery"
+              open={openDoor === 'bunnies'}
+              preview={preview ? null : <GalleryRoom peek onNavigate={noop} />}
               onExit={() => walkTo('bunnies')}
               className="hall-door"
             />
@@ -119,6 +144,8 @@ export default function Hallway({ onNavigate, preview = false }) {
             </div>
             <ExitDoor
               label="kitty parlor"
+              open={openDoor === 'kitties'}
+              preview={preview ? null : <KittyRoom peek onNavigate={noop} />}
               onExit={() => walkTo('kitties')}
               className="hall-door"
             />
@@ -137,6 +164,8 @@ export default function Hallway({ onNavigate, preview = false }) {
             <RoseVine className="hall-end-garland" />
             <ExitDoor
               label="the garden"
+              open={openDoor === 'garden'}
+              preview={preview ? null : <BunnyGarden peek onNavigate={noop} />}
               onExit={() => walkTo('garden')}
               className="hall-door hall-door-end"
             />

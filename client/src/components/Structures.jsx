@@ -331,31 +331,55 @@ export function Mailbox({ onOpen, className = '' }) {
   )
 }
 
-// Pinto pabalik sa labas — ginagamit sa loob ng mga kwarto.
-export function ExitDoor({ onExit, label = 'to the garden', className = '' }) {
+// Pinto na may tunay na butas: ang kabilang eksena ay naka-render
+// na sa likod nito mula sa unang frame, at ang pag-swing ng panel
+// sa bisagra ang mismong nagre-reveal — walang fade, walang swap.
+export function ExitDoor({
+  onExit,
+  label = 'to the garden',
+  className = '',
+  open = false,
+  preview = null,
+}) {
   return (
-    <svg
-      className={`exit-door ${className}`}
-      viewBox="0 0 150 260"
+    <div
+      className={`exit-door ${open ? 'exit-door-open' : ''} ${className}`}
       role="button"
       tabIndex={0}
-      aria-label="Go back outside"
+      aria-label={`Open the door: ${label}`}
       onClick={onExit}
       onKeyDown={(e) => e.key === 'Enter' && onExit(e)}
     >
-      <path d="M10 260 V80 a65 62 0 0 1 130 0 V260" fill={BLUSH} stroke={OUT} strokeWidth="3.4" />
-      <path data-portal="true" d="M22 260 V84 a53 52 0 0 1 106 0 V260 Z" fill={WOOD} stroke={OUT} strokeWidth="3" />
-      <rect x="34" y="100" width="82" height="60" rx="8" fill="none" stroke={WOOD_DEEP} strokeWidth="2.4" />
-      <rect x="34" y="172" width="82" height="70" rx="8" fill="none" stroke={WOOD_DEEP} strokeWidth="2.4" />
-      <circle cx="112" cy="168" r="5.5" fill={GOLD} stroke={OUT} strokeWidth="2" />
-      {/* little sign */}
-      <rect x="30" y="24" width="90" height="30" rx="8" fill={CREAM} stroke={OUT} strokeWidth="2.6" />
-      <text x="75" y="45" textAnchor="middle" fontFamily="'Great Vibes', cursive" fontSize="19" fill={DEEP}>
-        {label}
-      </text>
-      <ArchRose x={16} y={78} r={7} />
-      <ArchRose x={134} y={78} r={7} />
-    </svg>
+      {/* ang kabilang eksena, laging nakabukas sa likod ng panel */}
+      <div className="exit-doorway">
+        {preview && <div className="exit-doorway-inner">{preview}</div>}
+      </div>
+      <svg className="exit-door-svg" viewBox="0 0 150 260">
+        {/* frame na may butas (ring) */}
+        <path
+          d="M10 260 V80 a65 62 0 0 1 130 0 V260 Z M22 260 V84 a53 52 0 0 1 106 0 V260 Z"
+          fillRule="evenodd"
+          fill={BLUSH}
+          stroke={OUT}
+          strokeWidth="3.4"
+        />
+        <path d="M22 260 V84 a53 52 0 0 1 106 0 V260" fill="none" stroke={OUT} strokeWidth="2.4" opacity="0.5" />
+        {/* ang panel na umiikot sa bisagra */}
+        <g className="exit-door-panel">
+          <path d="M22 260 V84 a53 52 0 0 1 106 0 V260 Z" fill={WOOD} stroke={OUT} strokeWidth="3" />
+          <rect x="34" y="100" width="82" height="60" rx="8" fill="none" stroke={WOOD_DEEP} strokeWidth="2.4" />
+          <rect x="34" y="172" width="82" height="70" rx="8" fill="none" stroke={WOOD_DEEP} strokeWidth="2.4" />
+          <circle cx="112" cy="168" r="5.5" fill={GOLD} stroke={OUT} strokeWidth="2" />
+        </g>
+        {/* karatula */}
+        <rect x="30" y="24" width="90" height="30" rx="8" fill={CREAM} stroke={OUT} strokeWidth="2.6" />
+        <text x="75" y="45" textAnchor="middle" fontFamily="'Great Vibes', cursive" fontSize="19" fill={DEEP}>
+          {label}
+        </text>
+        <ArchRose x={16} y={78} r={7} />
+        <ArchRose x={134} y={78} r={7} />
+      </svg>
+    </div>
   )
 }
 

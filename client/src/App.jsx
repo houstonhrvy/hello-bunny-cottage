@@ -35,8 +35,8 @@ function App() {
         setTimeout(() => {
           setVeil(false)
           busy.current = false
-        }, 90)
-      }, 250)
+        }, 70)
+      }, 140)
     },
     [page]
   )

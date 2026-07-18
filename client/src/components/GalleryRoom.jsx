@@ -3,12 +3,24 @@ import { useCollection } from '../useCollection.js'
 import Lightbox, { HangingFrame } from './Lightbox.jsx'
 import { Bunny } from './Decor.jsx'
 import { ExitDoor, RoomWindow } from './Structures.jsx'
+import Hallway from './Hallway.jsx'
+
+const noop = () => {}
 
 // Ang art gallery sa loob ng bahay — mga painting ng bunnies
 // na nakasabit sa dingding.
-export default function GalleryRoom({ onNavigate }) {
+export default function GalleryRoom({ onNavigate, peek = false }) {
   const artworks = useCollection('bunnies')
   const [open, setOpen] = useState(null)
+  const [exiting, setExiting] = useState(false)
+
+  // bumubukas muna ang pinto at kita agad ang pasilyo sa likod
+  // bago tayo tumawid
+  const exit = () => {
+    if (peek || exiting) return
+    setExiting(true)
+    setTimeout(() => onNavigate('hallway'), 950)
+  }
 
   return (
     <div className="room room-gallery">
@@ -39,12 +51,14 @@ export default function GalleryRoom({ onNavigate }) {
 
       <ExitDoor
         label="to the hall"
-        onExit={() => onNavigate('hallway')}
+        open={exiting}
+        preview={peek ? null : <Hallway preview onNavigate={noop} />}
+        onExit={exit}
         className="room-exit"
       />
       <RoomWindow className="room-window" />
 
-      <Lightbox artwork={open} onClose={() => setOpen(null)} />
+      {!peek && <Lightbox artwork={open} onClose={() => setOpen(null)} />}
     </div>
   )
 }

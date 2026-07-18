@@ -4,12 +4,22 @@ import Lightbox, { HangingFrame } from './Lightbox.jsx'
 import { Bunny, SleepyBunny, Butterfly, Strawberry, Rose } from './Decor.jsx'
 import { PicketFence } from './Decor.jsx'
 import { ExitDoor, RoseTree } from './Structures.jsx'
+import Hallway from './Hallway.jsx'
+
+const noop = () => {}
 
 // Ang hardin sa likod ng bahay — puno ng mga kuneho, rosas,
 // at mga artwork na nakasabit sa bakod.
-export default function BunnyGarden({ onNavigate }) {
+export default function BunnyGarden({ onNavigate, peek = false }) {
   const artworks = useCollection('garden')
   const [open, setOpen] = useState(null)
+  const [exiting, setExiting] = useState(false)
+
+  const exit = () => {
+    if (peek || exiting) return
+    setExiting(true)
+    setTimeout(() => onNavigate('hallway'), 950)
+  }
 
   return (
     <div className="room garden-room">
@@ -57,12 +67,14 @@ export default function BunnyGarden({ onNavigate }) {
       <Rose size={24} className="garden-rose-2" />
 
       <ExitDoor
-        onExit={() => onNavigate('hallway')}
+        onExit={exit}
         label="to the hall"
+        open={exiting}
+        preview={peek ? null : <Hallway preview onNavigate={noop} />}
         className="room-exit"
       />
 
-      <Lightbox artwork={open} onClose={() => setOpen(null)} />
+      {!peek && <Lightbox artwork={open} onClose={() => setOpen(null)} />}
     </div>
   )
 }

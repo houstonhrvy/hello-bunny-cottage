@@ -81,7 +81,54 @@ button {
   background: radial-gradient(circle at 50% 45%, var(--paper) 0%, var(--blush) 100%);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.14s ease;
+}
+
+/* ── Ang pinto na may tunay na butas ────────────── */
+/* Ang kabilang eksena ay laging naka-render sa likod ng panel;
+   ang pag-ikot ng panel sa bisagra ang nagre-reveal nito. */
+.exit-door {
+  position: relative;
+  display: block;
+  aspect-ratio: 150 / 260;
+}
+
+.exit-door-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.exit-doorway {
+  position: absolute;
+  left: 14.6%;
+  top: 12.3%;
+  width: 70.8%;
+  height: 87.7%;
+  overflow: hidden;
+  border-radius: 50% 50% 0 0 / 23% 23% 0 0;
+  background: #3d2630;
+}
+
+.exit-doorway-inner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100vw;
+  height: 100vh;
+  transform: translate(-50%, -52%) scale(0.68);
+  pointer-events: none;
+}
+
+.exit-door-panel {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.exit-door-open .exit-door-panel {
+  transform: perspective(800px) rotateY(-98deg);
 }
 
 .veil-on {
@@ -1433,7 +1480,9 @@ button {
   .lightbox-card, .lightbox-backdrop {
     animation: none;
   }
-  .hall-camera, .hall-camera-slow, .door-panel, .veil { transition: none; }
+  .hall-camera, .hall-camera-slow, .door-panel, .exit-door-panel, .veil {
+    transition: none;
+  }
 }
 
 /* ── Responsive ─────────────────────────────────── */

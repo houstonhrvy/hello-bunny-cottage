@@ -3,12 +3,22 @@ import { useCollection } from '../useCollection.js'
 import Lightbox, { HangingFrame } from './Lightbox.jsx'
 import { Kitty, Teacup, Cupcake, YarnBall, Bow } from './Decor.jsx'
 import { ExitDoor, RoomWindow } from './Structures.jsx'
+import Hallway from './Hallway.jsx'
+
+const noop = () => {}
 
 // Ang kwarto ni Miss Kitty — pink na pink, puno ng bows
 // at ng kanyang maraming portraits.
-export default function KittyRoom({ onNavigate }) {
+export default function KittyRoom({ onNavigate, peek = false }) {
   const artworks = useCollection('kitties')
   const [open, setOpen] = useState(null)
+  const [exiting, setExiting] = useState(false)
+
+  const exit = () => {
+    if (peek || exiting) return
+    setExiting(true)
+    setTimeout(() => onNavigate('hallway'), 950)
+  }
 
   return (
     <div className="room room-kitty">
@@ -45,12 +55,14 @@ export default function KittyRoom({ onNavigate }) {
 
       <ExitDoor
         label="to the hall"
-        onExit={() => onNavigate('hallway')}
+        open={exiting}
+        preview={peek ? null : <Hallway preview onNavigate={noop} />}
+        onExit={exit}
         className="room-exit"
       />
       <RoomWindow className="room-window" />
 
-      <Lightbox artwork={open} onClose={() => setOpen(null)} />
+      {!peek && <Lightbox artwork={open} onClose={() => setOpen(null)} />}
     </div>
   )
 }
