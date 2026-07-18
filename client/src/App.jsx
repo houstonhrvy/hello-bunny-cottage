@@ -12,64 +12,109 @@ const hints = {
   garden: 'Say hello to the bunnies — their favorite paintings hang on the fence',
 }
 
+const PORTAL_MS = 950
+
 function App() {
   const [page, setPage] = useState('outside')
-  const [phase, setPhase] = useState('idle')
-  const [origin, setOrigin] = useState({ x: '50vw', y: '50vh' })
+  const [portal, setPortal] = useState(null)
+  const [skipReveal, setSkipReveal] = useState(false)
   const [letterOpen, setLetterOpen] = useState(false)
   const busy = useRef(false)
 
-  // Pagpasok sa bahay: sumisisid ang camera diretso sa pinto o
-  // bintanang kinlik habang dumidilim — tapos unti-unting liliwanag
-  // na nasa loob ka na ng kwarto.
+  // Pagpasok sa isang pinto o bintana: kita agad ang kabilang eksena
+  // sa loob ng butas, tapos ang butas mismo ang lumalaki at lumalapit
+  // sa atin hanggang mapuno ang screen — walang pagdilim, walang zoom
+  // ng buong eksena; ang pintuan mismo ang dinadaanan natin.
   const navigate = useCallback(
-    (next, event) => {
+    (next, portalInfo) => {
       if (next === page || busy.current) return
       busy.current = true
-      if (event && typeof event.clientX === 'number' && event.clientX > 0) {
-        setOrigin({ x: `${event.clientX}px`, y: `${event.clientY}px` })
-      } else {
-        setOrigin({ x: '50vw', y: '45vh' })
+
+      const vw = window.innerWidth
+      const vh = window.innerHeight
+      const rect = portalInfo?.rect ?? {
+        x: vw * 0.4,
+        y: vh * 0.3,
+        w: vw * 0.2,
+        h: vh * 0.4,
       }
-      setPhase('leaving')
+      const shape = portalInfo?.shape ?? 'arch'
+
+      // sa umpisa, malayo pa ang kabilang eksena — nakasentro sa butas
+      const s0 = Math.min(0.85, Math.max(0.5, (rect.h / vh) * 1.15))
+      const cx = rect.x + rect.w / 2
+      const cy = rect.y + rect.h / 2
+      const tx = cx - (s0 * vw) / 2
+      const ty = cy - (s0 * vh) / 2
+
+      setPortal({ next, rect, shape, s0, tx, ty, expanded: false })
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() =>
+          setPortal((p) => (p ? { ...p, expanded: true } : p))
+        )
+      )
+
       setTimeout(() => {
         setPage(next)
+        setSkipReveal(true)
+        setPortal(null)
         window.scrollTo({ top: 0, behavior: 'instant' })
-        setPhase('entering')
-      }, 760)
-      setTimeout(() => {
-        setPhase('idle')
         busy.current = false
-      }, 1650)
+      }, PORTAL_MS)
     },
     [page]
   )
 
-  let scene
-  if (page === 'outside') {
-    scene = <Outside onNavigate={navigate} onOpenLetter={() => setLetterOpen(true)} />
-  } else if (page === 'bunnies') {
-    scene = <GalleryRoom onNavigate={navigate} />
-  } else if (page === 'kitties') {
-    scene = <KittyRoom onNavigate={navigate} />
-  } else {
-    scene = <BunnyGarden onNavigate={navigate} />
-  }
+  const renderScene = useCallback(
+    (which, nav) => {
+      if (which === 'outside') {
+        return <Outside onNavigate={nav} onOpenLetter={() => setLetterOpen(true)} />
+      }
+      if (which === 'bunnies') return <GalleryRoom onNavigate={nav} />
+      if (which === 'kitties') return <KittyRoom onNavigate={nav} />
+      return <BunnyGarden onNavigate={nav} />
+    },
+    []
+  )
+
+  const noop = useCallback(() => {}, [])
+
+  const portalStyle = portal
+    ? portal.expanded
+      ? { top: 0, left: 0, width: '100vw', height: '100vh', borderRadius: '0px' }
+      : {
+          top: portal.rect.y,
+          left: portal.rect.x,
+          width: portal.rect.w,
+          height: portal.rect.h,
+          borderRadius:
+            portal.shape === 'arch'
+              ? `${portal.rect.w / 2}px ${portal.rect.w / 2}px 10px 10px`
+              : '10px',
+        }
+    : null
+
+  const portalInnerStyle = portal
+    ? portal.expanded
+      ? { transform: 'translate(0px, 0px) scale(1)' }
+      : { transform: `translate(${portal.tx}px, ${portal.ty}px) scale(${portal.s0})` }
+    : null
 
   return (
     <div className="world">
       <Petals />
 
-      <div
-        className={`stage phase-${phase}`}
-        style={{ '--zoom-x': origin.x, '--zoom-y': origin.y }}
-        key={page}
-      >
-        {scene}
+      <div className={`stage ${skipReveal ? 'no-reveal' : ''}`} key={page}>
+        {renderScene(page, navigate)}
       </div>
 
-      {/* dumidilim habang tumatawid ng pinto */}
-      <div className={`threshold ${phase !== 'idle' ? `threshold-${phase}` : ''}`} aria-hidden="true" />
+      {portal && (
+        <div className={`portal ${portal.expanded ? 'portal-expanded' : ''}`} style={portalStyle} aria-hidden="true">
+          <div className="portal-inner" style={portalInnerStyle}>
+            {renderScene(portal.next, noop)}
+          </div>
+        </div>
+      )}
 
       <p className="brand">Hello Bunny Cottage</p>
 

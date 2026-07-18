@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useCollection } from '../useCollection.js'
 import Lightbox, { HangingFrame } from './Lightbox.jsx'
 import { Bunny } from './Decor.jsx'
+import { portalFromEvent } from '../portal.js'
 import { ExitDoor, RoomWindow } from './Structures.jsx'
 
 // Ang art gallery sa loob ng bahay — mga painting ng bunnies
@@ -37,7 +38,10 @@ export default function GalleryRoom({ onNavigate }) {
         <Bunny size={72} className="sway room-resident" />
       </div>
 
-      <ExitDoor onExit={(e) => onNavigate('outside', e)} className="room-exit" />
+      <ExitDoor
+        onExit={(e) => onNavigate('outside', portalFromEvent(e, 'arch'))}
+        className="room-exit"
+      />
       <RoomWindow className="room-window" />
 
       <Lightbox artwork={open} onClose={() => setOpen(null)} />

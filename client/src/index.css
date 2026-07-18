@@ -68,61 +68,53 @@ button {
   100% { transform: translate(-2vw, 106vh) rotate(320deg); opacity: 0; }
 }
 
-/* ── Walking-through-the-door transition ────────── */
+/* ── Portal transition: ang pintuan mismo ang lumalapit ── */
 .stage {
   position: relative;
   min-height: 100vh;
-  transform-origin: var(--zoom-x, 50vw) var(--zoom-y, 45vh);
 }
 
-.phase-leaving {
-  animation: walk-in 0.8s cubic-bezier(0.55, 0, 0.85, 0.36) both;
+/* pagkatapos tumawid, huwag nang ulitin ang mga reveal animation
+   dahil nakita na natin ang kwarto habang papasok */
+.no-reveal .reveal {
+  animation: none;
 }
 
-@keyframes walk-in {
-  0%   { transform: scale(1); filter: blur(0) brightness(1); }
-  60%  { filter: blur(2px) brightness(0.92); }
-  100% { transform: scale(9); filter: blur(7px) brightness(0.7); }
-}
-
-.phase-entering {
-  animation: step-inside 0.95s cubic-bezier(0.16, 0.84, 0.3, 1) both;
-  transform-origin: 50vw 45vh;
-}
-
-@keyframes step-inside {
-  0%   { transform: scale(1.3); filter: blur(9px) brightness(0.7); opacity: 0.6; }
-  55%  { opacity: 1; }
-  100% { transform: scale(1); filter: blur(0) brightness(1); opacity: 1; }
-}
-
-/* dumidilim habang tumatawid sa pintuan */
-.threshold {
+.portal {
   position: fixed;
-  inset: 0;
-  background: var(--dark);
-  opacity: 0;
+  z-index: 40;
+  overflow: hidden;
   pointer-events: none;
-  z-index: 35;
+  background: var(--dark);
+  box-shadow:
+    0 0 0 5px var(--rose-deep),
+    0 0 0 9px var(--blush),
+    0 18px 60px rgba(30, 14, 20, 0.5);
+  transition:
+    top 0.95s cubic-bezier(0.55, 0.06, 0.28, 1),
+    left 0.95s cubic-bezier(0.55, 0.06, 0.28, 1),
+    width 0.95s cubic-bezier(0.55, 0.06, 0.28, 1),
+    height 0.95s cubic-bezier(0.55, 0.06, 0.28, 1),
+    border-radius 0.95s cubic-bezier(0.55, 0.06, 0.28, 1),
+    box-shadow 0.95s ease;
 }
 
-.threshold-leaving {
-  animation: dim-in 0.8s ease-in both;
+.portal-expanded {
+  box-shadow:
+    0 0 0 0 var(--rose-deep),
+    0 0 0 0 var(--blush),
+    0 0 0 rgba(30, 14, 20, 0);
 }
 
-@keyframes dim-in {
-  0%   { opacity: 0; }
-  45%  { opacity: 0.08; }
-  100% { opacity: 1; }
-}
-
-.threshold-entering {
-  animation: dim-out 0.8s ease-out both;
-}
-
-@keyframes dim-out {
-  0%   { opacity: 1; }
-  100% { opacity: 0; }
+.portal-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  transform-origin: top left;
+  transition: transform 0.95s cubic-bezier(0.55, 0.06, 0.28, 1);
 }
 
 .reveal {
@@ -954,12 +946,10 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .sway, .hop, .flutter, .twinkle, .petal, .reveal, .swing, .smoke,
-  .phase-leaving, .phase-entering, .threshold-leaving, .threshold-entering,
   .lightbox-card, .lightbox-backdrop {
     animation: none;
   }
-  .threshold { opacity: 0; }
-  .door-panel { transition: none; }
+  .portal, .portal-inner, .door-panel { transition: none; }
 }
 
 /* ── Responsive ─────────────────────────────────── */

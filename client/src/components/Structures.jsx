@@ -105,7 +105,7 @@ export function FrontDoor({ open = false, onEnter, className = '' }) {
         opacity="0.4"
       />
       {/* dark hallway behind the doors */}
-      <path d="M40 330 V126 a80 78 0 0 1 160 0 V330 Z" fill={DARK} />
+      <path data-portal="true" d="M40 330 V126 a80 78 0 0 1 160 0 V330 Z" fill={DARK} />
       <ellipse cx="120" cy="316" rx="52" ry="10" fill={GOLD} opacity="0.25" />
       {/* transom rose window */}
       <circle cx="120" cy="92" r="24" fill={CREAM} stroke={OUT} strokeWidth="3" />
@@ -182,7 +182,7 @@ export function FrontWindow({ onPeek, className = '' }) {
       <path d="M198 34 h14 M198 54 h14 M198 74 h14 M198 94 h14 M198 114 h14 M198 134 h14" stroke={OUT} strokeWidth="2" opacity="0.5" />
       {/* frame */}
       <rect x="30" y="6" width="160" height="154" rx="12" fill={BLUSH} stroke={OUT} strokeWidth="3.6" />
-      <rect x="42" y="18" width="136" height="130" rx="7" fill="#fbe9de" stroke={OUT} strokeWidth="2.8" />
+      <rect data-portal="true" x="42" y="18" width="136" height="130" rx="7" fill="#fbe9de" stroke={OUT} strokeWidth="2.8" />
       {/* warm room glow */}
       <rect x="44" y="20" width="132" height="126" rx="6" fill={GOLD} opacity="0.14" />
       {/* kitty peeking from the sill */}
@@ -234,7 +234,7 @@ export function GardenArchway({ onEnter, className = '' }) {
       onKeyDown={(e) => e.key === 'Enter' && onEnter(e)}
     >
       {/* opening in the wall — makikita ang hardin */}
-      <path d="M28 320 V130 a92 88 0 0 1 184 0 V320 Z" fill="#cfe0bd" />
+      <path data-portal="true" d="M28 320 V130 a92 88 0 0 1 184 0 V320 Z" fill="#cfe0bd" />
       <path d="M28 320 V130 a92 88 0 0 1 184 0 V320" fill="none" stroke={OUT} strokeWidth="4" />
       {/* glimpse of the garden inside */}
       <ellipse cx="120" cy="320" rx="92" ry="30" fill="#a8bf90" />
@@ -337,7 +337,7 @@ export function ExitDoor({ onExit, label = 'to the garden', className = '' }) {
       onKeyDown={(e) => e.key === 'Enter' && onExit(e)}
     >
       <path d="M10 260 V80 a65 62 0 0 1 130 0 V260" fill={BLUSH} stroke={OUT} strokeWidth="3.4" />
-      <path d="M22 260 V84 a53 52 0 0 1 106 0 V260 Z" fill={WOOD} stroke={OUT} strokeWidth="3" />
+      <path data-portal="true" d="M22 260 V84 a53 52 0 0 1 106 0 V260 Z" fill={WOOD} stroke={OUT} strokeWidth="3" />
       <rect x="34" y="100" width="82" height="60" rx="8" fill="none" stroke={WOOD_DEEP} strokeWidth="2.4" />
       <rect x="34" y="172" width="82" height="70" rx="8" fill="none" stroke={WOOD_DEEP} strokeWidth="2.4" />
       <circle cx="112" cy="168" r="5.5" fill={GOLD} stroke={OUT} strokeWidth="2" />
