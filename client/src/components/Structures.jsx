@@ -331,9 +331,10 @@ export function Mailbox({ onOpen, className = '' }) {
   )
 }
 
-// Pinto na may tunay na butas: ang kabilang eksena ay naka-render
-// na sa likod nito mula sa unang frame, at ang pag-swing ng panel
-// sa bisagra ang mismong nagre-reveal — walang fade, walang swap.
+// Pinto na sumusunod sa door_open_instant_reveal_demo pattern:
+// ang kabilang eksena ay naka-render na sa likod ng butas mula sa
+// unang frame, ang panel ay HTML div na umiikot sa bisagra sa loob
+// ng parent na may perspective — ang pag-swing mismo ang reveal.
 export function ExitDoor({
   onExit,
   label = 'to the garden',
@@ -350,12 +351,24 @@ export function ExitDoor({
       onClick={onExit}
       onKeyDown={(e) => e.key === 'Enter' && onExit(e)}
     >
-      {/* ang kabilang eksena, laging nakabukas sa likod ng panel */}
-      <div className="exit-doorway">
-        {preview && <div className="exit-doorway-inner">{preview}</div>}
+      {/* butas ng pintuan; may perspective para sa panel swing */}
+      <div className="exit-hole">
+        <div className="exit-doorway">
+          {preview && <div className="exit-doorway-inner">{preview}</div>}
+        </div>
+        {/* ang panel — HTML div, hindi svg group, para gumana ang
+            tunay na 3D hinge rotation sa lahat ng browser */}
+        <div className="exit-panel">
+          <svg viewBox="22 32 106 228" preserveAspectRatio="none">
+            <path d="M22 260 V84 a53 52 0 0 1 106 0 V260 Z" fill={WOOD} stroke={OUT} strokeWidth="3" />
+            <rect x="34" y="100" width="82" height="60" rx="8" fill="none" stroke={WOOD_DEEP} strokeWidth="2.4" />
+            <rect x="34" y="172" width="82" height="70" rx="8" fill="none" stroke={WOOD_DEEP} strokeWidth="2.4" />
+            <circle cx="112" cy="168" r="5.5" fill={GOLD} stroke={OUT} strokeWidth="2" />
+          </svg>
+        </div>
       </div>
+      {/* frame ring, karatula, at rosas — hindi humaharang ng click */}
       <svg className="exit-door-svg" viewBox="0 0 150 260">
-        {/* frame na may butas (ring) */}
         <path
           d="M10 260 V80 a65 62 0 0 1 130 0 V260 Z M22 260 V84 a53 52 0 0 1 106 0 V260 Z"
           fillRule="evenodd"
@@ -364,14 +377,6 @@ export function ExitDoor({
           strokeWidth="3.4"
         />
         <path d="M22 260 V84 a53 52 0 0 1 106 0 V260" fill="none" stroke={OUT} strokeWidth="2.4" opacity="0.5" />
-        {/* ang panel na umiikot sa bisagra */}
-        <g className="exit-door-panel">
-          <path d="M22 260 V84 a53 52 0 0 1 106 0 V260 Z" fill={WOOD} stroke={OUT} strokeWidth="3" />
-          <rect x="34" y="100" width="82" height="60" rx="8" fill="none" stroke={WOOD_DEEP} strokeWidth="2.4" />
-          <rect x="34" y="172" width="82" height="70" rx="8" fill="none" stroke={WOOD_DEEP} strokeWidth="2.4" />
-          <circle cx="112" cy="168" r="5.5" fill={GOLD} stroke={OUT} strokeWidth="2" />
-        </g>
-        {/* karatula */}
         <rect x="30" y="24" width="90" height="30" rx="8" fill={CREAM} stroke={OUT} strokeWidth="2.6" />
         <text x="75" y="45" textAnchor="middle" fontFamily="'Great Vibes', cursive" fontSize="19" fill={DEEP}>
           {label}

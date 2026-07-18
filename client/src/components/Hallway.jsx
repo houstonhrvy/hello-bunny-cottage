@@ -12,20 +12,39 @@ import BunnyGarden from './BunnyGarden.jsx'
 // ang panel sa bisagra at agad na nakikita ang kwartong laging
 // naka-render sa likod nito, (3) hahakbang ang camera papasok
 // sa pintuan bago tuluyang lumipat.
+ 
+// LAHAT ng camera pose ay parehong hugis (translate3d + rotateY +
+// rotateX) para per-function ang CSS interpolation — predictable
+// ang landas, hindi matrix decomposition na tumatagos sa pader.
+// Na-verify ang mga pose na ito sa headless browser screenshots.
 
-// Pwesto ng camera kapag nakaharap na sa bawat pinto:
-const FACE_TARGETS = {
-  bunnies: 'rotateY(-90deg) translate3d(calc(var(--hallw) / 2 - 300px), -80px, 695px)',
-  kitties: 'rotateY(90deg) translate3d(calc(300px - var(--hallw) / 2), -80px, 695px)',
-  garden: 'translate3d(0, -60px, 950px)',
-  outside: 'translateZ(-360px)',
+// Phase A: diretsong lakad sa GITNA ng corridor.
+const APPROACH_TARGETS = {
+  bunnies: 'translate3d(0px, -40px, 695px) rotateY(0deg) rotateX(0deg)',
+  kitties: 'translate3d(0px, -40px, 695px) rotateY(0deg) rotateX(0deg)',
+  garden: 'translate3d(0px, -50px, 950px) rotateY(0deg) rotateX(0deg)',
 }
 
-// Pwesto ng camera habang humahakbang papasok sa pintuan:
+// Phase B1: kalahating ikot (45°) — pinananatili sa gitna ng
+// corridor ang camera habang lumilingon.
+const HALF_TURN_TARGETS = {
+  bunnies: 'translate3d(-424px, -55px, 424px) rotateY(-45deg) rotateX(0deg)',
+  kitties: 'translate3d(424px, -55px, 424px) rotateY(45deg) rotateX(0deg)',
+}
+
+// Phase B2: buong harap sa pinto (na-verify: nakasentro ang pinto).
+const FACE_TARGETS = {
+  bunnies: 'translate3d(-695px, -70px, 500px) rotateY(-90deg) rotateX(0deg)',
+  kitties: 'translate3d(695px, -70px, 500px) rotateY(90deg) rotateX(0deg)',
+  garden: 'translate3d(0px, -50px, 950px) rotateY(0deg) rotateX(0deg)',
+  outside: 'translate3d(0px, 0px, -360px) rotateY(0deg) rotateX(0deg)',
+}
+
+// Phase D: hakbang papasok sa bukas na pintuan.
 const THROUGH_TARGETS = {
-  bunnies: 'rotateY(-90deg) translate3d(calc(var(--hallw) / 2 - 60px), -80px, 695px)',
-  kitties: 'rotateY(90deg) translate3d(calc(60px - var(--hallw) / 2), -80px, 695px)',
-  garden: 'translate3d(0, -60px, 1320px)',
+  bunnies: 'translate3d(-695px, -70px, 880px) rotateY(-90deg) rotateX(0deg)',
+  kitties: 'translate3d(695px, -70px, 880px) rotateY(90deg) rotateX(0deg)',
+  garden: 'translate3d(0px, -50px, 1330px) rotateY(0deg) rotateX(0deg)',
 }
 
 const MAX_DEPTH = 1080
@@ -66,19 +85,30 @@ export default function Hallway({ onNavigate, preview = false }) {
     raf.current = requestAnimationFrame(() => setLook({ x: nx, y: ny }))
   }
 
-  // (1) harap sa pinto → (2) buksan ang panel, kita agad ang kwarto
-  // → (3) hakbang papasok → (4) lipat
+  // (A) lakad sa gitna hanggang katapat ng pinto → (B) ikot sa
+  // pwesto paharap → (C) bumukas ang panel, kita agad ang kwarto
+  // → (D) hakbang papasok → lipat
   const walkTo = (page) => {
     if (preview || busy.current) return
     busy.current = true
-    setWalk(FACE_TARGETS[page])
     if (page === 'outside') {
+      setWalk(FACE_TARGETS.outside)
       setTimeout(() => onNavigate(page), 920)
       return
     }
-    setTimeout(() => setOpenDoor(page), 1000)
-    setTimeout(() => setWalk(THROUGH_TARGETS[page]), 1900)
-    setTimeout(() => onNavigate(page), 2450)
+    setWalk(APPROACH_TARGETS[page])
+    if (page === 'garden') {
+      // nakaharap na sa dulo — diretso sa pagbukas
+      setTimeout(() => setOpenDoor(page), 900)
+      setTimeout(() => setWalk(THROUGH_TARGETS[page]), 1800)
+      setTimeout(() => onNavigate(page), 2350)
+      return
+    }
+    setTimeout(() => setWalk(HALF_TURN_TARGETS[page]), 820)
+    setTimeout(() => setWalk(FACE_TARGETS[page]), 1420)
+    setTimeout(() => setOpenDoor(page), 2100)
+    setTimeout(() => setWalk(THROUGH_TARGETS[page]), 3000)
+    setTimeout(() => onNavigate(page), 3550)
   }
 
   const onWheel = (e) => {
@@ -94,12 +124,12 @@ export default function Hallway({ onNavigate, preview = false }) {
   }
 
   const camera = preview
-    ? 'translateZ(-30px)'
+    ? 'translate3d(0px, 0px, -30px) rotateY(0deg) rotateX(0deg)'
     : walk
       ? walk
       : entered
-        ? `translateZ(${depth.toFixed(1)}px) rotateY(${(look.x * 14).toFixed(2)}deg) rotateX(${(-look.y * 8).toFixed(2)}deg)`
-        : 'translateZ(-300px)'
+        ? `translate3d(0px, 0px, ${depth.toFixed(1)}px) rotateY(${(look.x * 14).toFixed(2)}deg) rotateX(${(-look.y * 8).toFixed(2)}deg)`
+        : 'translate3d(0px, 0px, -300px) rotateY(0deg) rotateX(0deg)'
 
   const slow = !preview && (walk || !entered)
 
@@ -114,6 +144,12 @@ export default function Hallway({ onNavigate, preview = false }) {
 
           {/* kisame */}
           <div className="hall-plane hall-ceiling" />
+
+          {/* pang-seal na extension ng mga pader sa likod ng camera —
+              dekorasyon lang; hiwalay sa main walls dahil sira ang
+              click hit-testing ng mga plane na tumatawid sa camera */}
+          <div className="hall-plane hall-wall hall-wall-near hall-wall-near-left" aria-hidden="true" />
+          <div className="hall-plane hall-wall hall-wall-near hall-wall-near-right" aria-hidden="true" />
 
           {/* kaliwang pader — papunta sa Bunny Gallery */}
           <div className="hall-plane hall-wall hall-wall-left">
@@ -134,6 +170,7 @@ export default function Hallway({ onNavigate, preview = false }) {
             <div className="hall-art hall-art-md hall-art-c">
               <BunnyBasket />
             </div>
+            <div className="hall-wall-shade hall-wall-shade-left" aria-hidden="true" />
           </div>
 
           {/* kanang pader — papunta sa Kitty Parlor */}
@@ -155,10 +192,12 @@ export default function Hallway({ onNavigate, preview = false }) {
             <div className="hall-art hall-art-md hall-art-c">
               <KittyTea />
             </div>
+            <div className="hall-wall-shade hall-wall-shade-right" aria-hidden="true" />
           </div>
 
           {/* dulo ng pasilyo — pinto papunta sa hardin */}
           <div className="hall-plane hall-end">
+            <div className="hall-end-arch" aria-hidden="true" />
             <RoomWindow className="hall-end-window hall-end-window-l" />
             <RoomWindow className="hall-end-window hall-end-window-r" />
             <RoseVine className="hall-end-garland" />

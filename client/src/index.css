@@ -93,19 +93,31 @@ button {
   aspect-ratio: 150 / 260;
 }
 
+/* ang frame/karatula ay dekorasyon lang — hindi humaharang
+   ng click; ang buong .exit-door ang clickable */
 .exit-door-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
 
-.exit-doorway {
+/* butas ng pintuan; dito nakatira ang perspective ng panel,
+   gaya ng door-slot sa demo */
+.exit-hole {
   position: absolute;
   left: 14.6%;
   top: 12.3%;
   width: 70.8%;
   height: 87.7%;
+  perspective: 900px;
+  pointer-events: none;
+}
+
+.exit-doorway {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   border-radius: 50% 50% 0 0 / 23% 23% 0 0;
   background: #3d2630;
@@ -121,14 +133,24 @@ button {
   pointer-events: none;
 }
 
-.exit-door-panel {
-  transform-box: fill-box;
+/* ang panel — HTML div na umiikot sa kaliwang bisagra;
+   ang pag-swing nito ang mismong nagre-reveal ng kwarto */
+.exit-panel {
+  position: absolute;
+  inset: 0;
   transform-origin: left center;
+  transform: rotateY(0deg);
   transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.exit-door-open .exit-door-panel {
-  transform: perspective(800px) rotateY(-98deg);
+.exit-panel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.exit-door-open .exit-panel {
+  transform: rotateY(-104deg);
 }
 
 .veil-on {
@@ -155,11 +177,20 @@ button {
   perspective-origin: 50% 48%;
 }
 
+/* Ang camera div ay flat plane sa z=0 — mas malapit sa viewer
+   kaysa sa buong corridor, kaya kapag hit-testable ito, kinukuha
+   nito LAHAT ng click. Patayin ang pointer-events dito at tahasang
+   buksan lang sa mga pinto. */
 .hall-camera {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
   transition: transform 0.3s ease-out;
+  pointer-events: none;
+}
+
+.hall-door {
+  pointer-events: auto;
 }
 
 /* mabagal at madulas ang galaw kapag pumapasok o naglalakad */
@@ -178,6 +209,7 @@ button {
   height: 2400px;
   transform-origin: bottom center;
   transform: translateZ(1000px) rotateX(90deg);
+  pointer-events: none;
   background:
     linear-gradient(to top, transparent 30%, rgba(63, 28, 40, 0.35) 100%),
     radial-gradient(ellipse 46% 7% at 50% 44%, rgba(255, 236, 190, 0.4), transparent),
@@ -214,6 +246,7 @@ button {
   height: 2400px;
   transform-origin: top center;
   transform: translateZ(1000px) rotateX(-90deg);
+  pointer-events: none;
   background:
     linear-gradient(to bottom, transparent 30%, rgba(63, 28, 40, 0.3) 100%),
     radial-gradient(circle at 30px 40px, rgba(232, 167, 180, 0.18) 5px, transparent 6px),
@@ -223,7 +256,7 @@ button {
 
 .hall-wall {
   top: var(--hallceil);
-  width: 2400px;
+  width: 1400px;
   height: calc(100vh - var(--hallceil) + 6vh);
   background-color: #fbeee6;
   background-image:
@@ -255,32 +288,54 @@ button {
   border-top: 6px solid var(--rose);
 }
 
+/* Main walls: buong nasa HARAP ng camera (z 0..-1400) para
+   gumana ang click hit-testing ng mga pinto sa Chromium. */
 .hall-wall-left {
   left: calc(50% - var(--hallw) / 2);
   transform-origin: left center;
-  transform: translateZ(1000px) rotateY(90deg);
-}
-
-.hall-wall-left::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, transparent 45%, rgba(122, 61, 82, 0.28) 100%);
-  pointer-events: none;
+  transform: rotateY(90deg);
 }
 
 .hall-wall-right {
   right: calc(50% - var(--hallw) / 2);
   transform-origin: right center;
+  transform: rotateY(-90deg);
+}
+
+/* Pang-seal na extension sa likod ng camera (z +1000..0) —
+   dekorasyon lang, hindi clickable. */
+.hall-wall-near {
+  width: 1000px;
+  pointer-events: none;
+}
+
+.hall-wall-near-left {
+  left: calc(50% - var(--hallw) / 2);
+  transform-origin: left center;
+  transform: translateZ(1000px) rotateY(90deg);
+}
+
+.hall-wall-near-right {
+  right: calc(50% - var(--hallw) / 2);
+  transform-origin: right center;
   transform: translateZ(1000px) rotateY(-90deg);
 }
 
-.hall-wall-right::after {
-  content: '';
+/* depth shading bilang tunay na div na may pointer-events: none
+   para HINDI humarang sa pag-click ng mga pinto (ang mga pseudo
+   ay humaharang sa clicks) */
+.hall-wall-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to left, transparent 45%, rgba(122, 61, 82, 0.28) 100%);
   pointer-events: none;
+}
+
+.hall-wall-shade-left {
+  background: linear-gradient(to right, transparent 45%, rgba(122, 61, 82, 0.28) 100%);
+}
+
+.hall-wall-shade-right {
+  background: linear-gradient(to left, transparent 45%, rgba(122, 61, 82, 0.28) 100%);
 }
 
 .hall-end {
@@ -318,9 +373,9 @@ button {
   border-top: 6px solid var(--rose);
 }
 
-/* arch molding sa likod ng garden door */
-.hall-end::after {
-  content: '';
+/* arch molding sa likod ng garden door — div na nauuna sa pinto
+   sa DOM para hindi nito matakpan ang clicks */
+.hall-end-arch {
   position: absolute;
   left: 50%;
   bottom: 0;
@@ -331,22 +386,22 @@ button {
   border-bottom: none;
   border-radius: 50% 50% 0 0 / 26% 26% 0 0;
   box-shadow: 0 0 0 3px rgba(199, 107, 132, 0.35);
+  pointer-events: none;
 }
 
-/* mga bagay sa pader: naka-offset ng +1000px dahil ang unang
-   1000px ng pader ay nasa likod na ng camera */
 .hall-garland {
   position: absolute;
   top: 22px;
-  left: 1060px;
+  left: 60px;
   width: 1300px;
   height: 44px;
+  pointer-events: none;
 }
 
 .hall-door {
   position: absolute;
   bottom: 0;
-  left: 1480px;
+  left: 480px;
   width: 430px;
   cursor: pointer;
   filter: drop-shadow(0 12px 14px rgba(95, 66, 56, 0.3));
@@ -376,17 +431,21 @@ button {
 .hall-end-window-l { left: 6%; }
 .hall-end-window-r { right: 6%; }
 
+.hall-end-window { pointer-events: none; }
+
 .hall-end-garland {
   position: absolute;
   top: 8%;
   left: 10%;
   width: 80%;
   height: 40px;
+  pointer-events: none;
 }
 
 /* mga nakasabit na painting sa pasilyo — iba-iba ang laki */
 .hall-art {
   position: absolute;
+  pointer-events: none;
   background: var(--paper-deep);
   border: 3px solid var(--rose-deep);
   border-radius: 10px;
@@ -406,9 +465,9 @@ button {
 .hall-art-md { width: 190px; }
 .hall-art-sm { width: 145px; }
 
-.hall-art-a { left: 1090px; top: 14vh; }
-.hall-art-b { left: 1975px; top: 26vh; }
-.hall-art-c { left: 2160px; top: 15vh; }
+.hall-art-a { left: 90px; top: 14vh; }
+.hall-art-b { left: 975px; top: 26vh; }
+.hall-art-c { left: 1160px; top: 15vh; }
 
 /* ── Mga bagay na nakatayo sa pasilyo (3D billboards) ──
    Naka-angkla sa sahig at naka-translateZ sa kanilang pwesto
@@ -418,6 +477,7 @@ button {
   position: absolute;
   bottom: 0;
   display: block;
+  pointer-events: none;
 }
 
 /* dalawang mukhang naka-krus = may katawan mula sa kahit
@@ -1512,7 +1572,7 @@ button {
 
   .hallway { --hallw: 92vw; --hallceil: 13vh; }
   .hall-viewport { perspective: 620px; }
-  .hall-door { width: 330px; left: 1460px; }
+  .hall-door { width: 330px; left: 460px; }
   .hall-art, .hall-prop, .hall-lamp, .hall-chandelier { display: none; }
   .hall-end-window { display: none; }
 
