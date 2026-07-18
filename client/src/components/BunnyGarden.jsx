@@ -3,7 +3,6 @@ import { useCollection } from '../useCollection.js'
 import Lightbox, { HangingFrame } from './Lightbox.jsx'
 import { Bunny, SleepyBunny, Butterfly, Strawberry, Rose } from './Decor.jsx'
 import { PicketFence } from './Decor.jsx'
-import { portalFromEvent } from '../portal.js'
 import { ExitDoor, RoseTree } from './Structures.jsx'
 
 // Ang hardin sa likod ng bahay — puno ng mga kuneho, rosas,
@@ -58,8 +57,8 @@ export default function BunnyGarden({ onNavigate }) {
       <Rose size={24} className="garden-rose-2" />
 
       <ExitDoor
-        onExit={(e) => onNavigate('outside', portalFromEvent(e, 'arch'))}
-        label="to the house"
+        onExit={() => onNavigate('hallway')}
+        label="to the hall"
         className="room-exit"
       />
 

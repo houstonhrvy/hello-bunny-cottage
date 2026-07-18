@@ -68,53 +68,258 @@ button {
   100% { transform: translate(-2vw, 106vh) rotate(320deg); opacity: 0; }
 }
 
-/* ── Portal transition: ang pintuan mismo ang lumalapit ── */
+/* ── Stage + malambot na kurap sa pagitan ng eksena ── */
 .stage {
   position: relative;
   min-height: 100vh;
 }
 
-/* pagkatapos tumawid, huwag nang ulitin ang mga reveal animation
-   dahil nakita na natin ang kwarto habang papasok */
-.no-reveal .reveal {
-  animation: none;
-}
-
-.portal {
+.veil {
   position: fixed;
-  z-index: 40;
-  overflow: hidden;
+  inset: 0;
+  z-index: 45;
+  background: radial-gradient(circle at 50% 45%, var(--paper) 0%, var(--blush) 100%);
+  opacity: 0;
   pointer-events: none;
-  background: var(--dark);
-  box-shadow:
-    0 0 0 5px var(--rose-deep),
-    0 0 0 9px var(--blush),
-    0 18px 60px rgba(30, 14, 20, 0.5);
-  transition:
-    top 0.95s cubic-bezier(0.55, 0.06, 0.28, 1),
-    left 0.95s cubic-bezier(0.55, 0.06, 0.28, 1),
-    width 0.95s cubic-bezier(0.55, 0.06, 0.28, 1),
-    height 0.95s cubic-bezier(0.55, 0.06, 0.28, 1),
-    border-radius 0.95s cubic-bezier(0.55, 0.06, 0.28, 1),
-    box-shadow 0.95s ease;
+  transition: opacity 0.25s ease;
 }
 
-.portal-expanded {
-  box-shadow:
-    0 0 0 0 var(--rose-deep),
-    0 0 0 0 var(--blush),
-    0 0 0 rgba(30, 14, 20, 0);
+.veil-on {
+  opacity: 1;
 }
 
-.portal-inner {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
+/* ── THE HALLWAY: tunay na 3D corridor ──────────── */
+.hallway {
+  position: relative;
   height: 100vh;
   overflow: hidden;
-  transform-origin: top left;
-  transition: transform 0.95s cubic-bezier(0.55, 0.06, 0.28, 1);
+  background: var(--blush);
+}
+
+.hall-viewport {
+  position: absolute;
+  inset: 0;
+  perspective: 820px;
+  perspective-origin: 50% 48%;
+}
+
+.hall-camera {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease-out;
+}
+
+/* mabagal at madulas ang galaw kapag pumapasok o naglalakad */
+.hall-camera-slow {
+  transition: transform 1.05s cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+
+.hall-plane {
+  position: absolute;
+}
+
+.hall-floor {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1400px;
+  transform-origin: bottom center;
+  transform: rotateX(90deg);
+  background:
+    linear-gradient(to top, transparent 0%, rgba(63, 28, 40, 0.35) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(95, 66, 56, 0.16) 0 3px,
+      transparent 3px 110px
+    ),
+    linear-gradient(#dcb39f 0%, #cfa088 60%, #c08b70 100%);
+}
+
+.hall-runner {
+  position: absolute;
+  left: 32%;
+  width: 36%;
+  top: 0;
+  bottom: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(232, 167, 180, 0.4) 0 26px,
+      rgba(253, 244, 237, 0.55) 26px 52px
+    ),
+    var(--rose);
+  border-left: 6px solid var(--rose-deep);
+  border-right: 6px solid var(--rose-deep);
+}
+
+.hall-ceiling {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1400px;
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+  background:
+    linear-gradient(to bottom, transparent 0%, rgba(63, 28, 40, 0.3) 100%),
+    radial-gradient(circle at 30px 40px, rgba(232, 167, 180, 0.18) 5px, transparent 6px),
+    #fdf1e8;
+  background-size: 100% 100%, 120px 120px, 100% 100%;
+}
+
+.hall-wall {
+  top: 0;
+  width: 1400px;
+  height: 100%;
+  background-color: #fbeee6;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(232, 167, 180, 0.18) 0 46px,
+      transparent 46px 92px
+    ),
+    radial-gradient(circle at 23px 30px, rgba(199, 107, 132, 0.14) 4px, transparent 5px);
+  background-size: 92px 100%, 92px 84px;
+  border-bottom: 14px solid var(--rose);
+}
+
+.hall-wall-left {
+  left: 0;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+}
+
+.hall-wall-left::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent 30%, rgba(122, 61, 82, 0.28) 100%);
+  pointer-events: none;
+}
+
+.hall-wall-right {
+  right: 0;
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+}
+
+.hall-wall-right::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, transparent 30%, rgba(122, 61, 82, 0.28) 100%);
+  pointer-events: none;
+}
+
+.hall-end {
+  inset: 0;
+  transform: translateZ(-1400px);
+  background-color: #fbe3ea;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(232, 167, 180, 0.24) 0 40px,
+      transparent 40px 80px
+    ),
+    radial-gradient(circle at 20px 24px, rgba(199, 107, 132, 0.16) 5px, transparent 6px);
+  background-size: 80px 100%, 80px 80px;
+  border-bottom: 14px solid var(--rose);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4vw;
+}
+
+.hall-garland {
+  position: absolute;
+  top: 26px;
+  left: 40px;
+  right: 40px;
+  width: calc(100% - 80px);
+  height: 44px;
+}
+
+.hall-door {
+  position: absolute;
+  bottom: 0;
+  left: 560px;
+  width: 250px;
+  cursor: pointer;
+  transition: filter 0.25s ease;
+}
+
+.hall-door:hover,
+.hall-door:focus-visible {
+  filter: drop-shadow(0 0 16px rgba(217, 178, 95, 0.75));
+  outline: none;
+}
+
+.hall-door-end {
+  position: static;
+  width: clamp(190px, 24vw, 270px);
+  flex-shrink: 0;
+}
+
+.hall-end-window {
+  width: clamp(130px, 16vw, 190px);
+  margin-bottom: 10vh;
+  flex-shrink: 0;
+}
+
+.hall-art {
+  position: absolute;
+  top: 22vh;
+  display: grid;
+  place-items: center;
+  width: 130px;
+  height: 130px;
+  background: var(--paper-deep);
+  border: 3px solid var(--rose-deep);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 4px var(--blush),
+    0 0 0 6px var(--rose),
+    0 8px 14px rgba(122, 61, 82, 0.25);
+}
+
+.hall-art-1 { left: 240px; }
+.hall-art-2 { left: 1010px; }
+
+.hall-back {
+  position: absolute;
+  left: 50%;
+  bottom: 76px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--paper);
+  border: 1.8px solid var(--rose-deep);
+  border-radius: 14px;
+  padding: 6px 22px 10px;
+  box-shadow: 0 4px 0 rgba(199, 107, 132, 0.35);
+  transition: all 0.22s ease;
+}
+
+.hall-back:hover {
+  background: var(--blush);
+  transform: translateX(-50%) translateY(-3px);
+  box-shadow: 0 7px 0 rgba(199, 107, 132, 0.35);
+}
+
+.hall-back-script {
+  font-size: 1.15rem;
+  line-height: 1.1;
+}
+
+.hall-back-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-deep);
 }
 
 .reveal {
@@ -949,7 +1154,7 @@ button {
   .lightbox-card, .lightbox-backdrop {
     animation: none;
   }
-  .portal, .portal-inner, .door-panel { transition: none; }
+  .hall-camera, .hall-camera-slow, .door-panel, .veil { transition: none; }
 }
 
 /* ── Responsive ─────────────────────────────────── */
@@ -976,6 +1181,11 @@ button {
   .room-exit { width: 96px; bottom: 18vh; }
   .room-resident { right: 4vw; }
   .kitty-shelf { display: none; }
+
+  .hall-viewport { perspective: 620px; }
+  .hall-door { width: 210px; left: 520px; }
+  .hall-art { display: none; }
+  .hall-end-window { display: none; }
 
   .brand { font-size: 1.3rem; }
   .hint-bar { padding: 6px 22px; }

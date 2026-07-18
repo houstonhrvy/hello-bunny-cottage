@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useCollection } from '../useCollection.js'
 import Lightbox, { HangingFrame } from './Lightbox.jsx'
 import { Kitty, Teacup, Cupcake, YarnBall, Bow } from './Decor.jsx'
-import { portalFromEvent } from '../portal.js'
 import { ExitDoor, RoomWindow } from './Structures.jsx'
 
 // Ang kwarto ni Miss Kitty — pink na pink, puno ng bows
@@ -45,7 +44,8 @@ export default function KittyRoom({ onNavigate }) {
       </div>
 
       <ExitDoor
-        onExit={(e) => onNavigate('outside', portalFromEvent(e, 'arch'))}
+        label="to the hall"
+        onExit={() => onNavigate('hallway')}
         className="room-exit"
       />
       <RoomWindow className="room-window" />

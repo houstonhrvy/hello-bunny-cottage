@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Bunny, Kitty, Butterfly, Sparkle } from './Decor.jsx'
-import { portalFromEvent } from '../portal.js'
 import {
   RoofTrim,
   HangingSign,
@@ -11,19 +10,17 @@ import {
   RoseTree,
 } from './Structures.jsx'
 
-// Ang buong screen ay ang harapan ng cottage. I-click ang pinto
-// (bubukas muna ang mga panel bago tayo tumuloy), ang bintana,
-// ang archway, o ang mailbox.
+// Ang buong screen ay ang harapan ng cottage. Ang front door ay
+// papasok sa hallway; ang bintana ay silip sa Kitty Parlor; ang
+// archway ay diretso sa hardin.
 export default function Outside({ onNavigate, onOpenLetter }) {
   const [doorOpen, setDoorOpen] = useState(false)
 
-  const enterDoor = (e) => {
+  const enterDoor = () => {
     if (doorOpen) return
     setDoorOpen(true)
-    // kunin agad ang pwesto ng butas habang buhay pa ang event
-    const portal = portalFromEvent(e, 'arch')
-    // hayaang bumukas muna ang pinto bago tayo tumuloy papasok
-    setTimeout(() => onNavigate('bunnies', portal), 420)
+    // hayaang bumukas muna ang mga panel bago tayo humakbang papasok
+    setTimeout(() => onNavigate('hallway'), 430)
   }
 
   return (
@@ -33,14 +30,8 @@ export default function Outside({ onNavigate, onOpenLetter }) {
       <HangingSign className="outside-sign swing" />
 
       <FrontDoor open={doorOpen} onEnter={enterDoor} className="outside-door" />
-      <FrontWindow
-        onPeek={(e) => onNavigate('kitties', portalFromEvent(e, 'rect'))}
-        className="outside-window"
-      />
-      <GardenArchway
-        onEnter={(e) => onNavigate('garden', portalFromEvent(e, 'arch'))}
-        className="outside-arch"
-      />
+      <FrontWindow onPeek={() => onNavigate('kitties')} className="outside-window" />
+      <GardenArchway onEnter={() => onNavigate('garden')} className="outside-arch" />
       <Mailbox onOpen={onOpenLetter} className="outside-mailbox" />
       <RoseTree className="outside-tree" />
 
