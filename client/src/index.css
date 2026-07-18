@@ -89,11 +89,15 @@ button {
 }
 
 /* ── THE HALLWAY: tunay na 3D corridor ──────────── */
+/* Ang mga plane ay lumalampas sa screen at umaabot palapit sa
+   camera (z +600) para saklaw lagi ang buong screen — walang
+   makikitang background kahit saan lumingon o umusad. */
 .hallway {
+  --hallw: min(68vw, 740px);
   position: relative;
   height: 100vh;
   overflow: hidden;
-  background: var(--blush);
+  background: #cfa088;
 }
 
 .hall-viewport {
@@ -120,14 +124,14 @@ button {
 }
 
 .hall-floor {
-  left: 0;
-  right: 0;
+  left: calc(50% - var(--hallw) / 2);
+  width: var(--hallw);
   bottom: 0;
-  height: 1400px;
+  height: 2000px;
   transform-origin: bottom center;
-  transform: rotateX(90deg);
+  transform: translateZ(600px) rotateX(90deg);
   background:
-    linear-gradient(to top, transparent 0%, rgba(63, 28, 40, 0.35) 100%),
+    linear-gradient(to top, transparent 30%, rgba(63, 28, 40, 0.35) 100%),
     repeating-linear-gradient(
       90deg,
       rgba(95, 66, 56, 0.16) 0 3px,
@@ -138,8 +142,8 @@ button {
 
 .hall-runner {
   position: absolute;
-  left: 32%;
-  width: 36%;
+  left: 30%;
+  width: 40%;
   top: 0;
   bottom: 0;
   background:
@@ -154,23 +158,23 @@ button {
 }
 
 .hall-ceiling {
-  left: 0;
-  right: 0;
+  left: calc(50% - var(--hallw) / 2);
+  width: var(--hallw);
   top: 0;
-  height: 1400px;
+  height: 2000px;
   transform-origin: top center;
-  transform: rotateX(-90deg);
+  transform: translateZ(600px) rotateX(-90deg);
   background:
-    linear-gradient(to bottom, transparent 0%, rgba(63, 28, 40, 0.3) 100%),
+    linear-gradient(to bottom, transparent 30%, rgba(63, 28, 40, 0.3) 100%),
     radial-gradient(circle at 30px 40px, rgba(232, 167, 180, 0.18) 5px, transparent 6px),
     #fdf1e8;
   background-size: 100% 100%, 120px 120px, 100% 100%;
 }
 
 .hall-wall {
-  top: 0;
-  width: 1400px;
-  height: 100%;
+  top: -6vh;
+  width: 2000px;
+  height: 112vh;
   background-color: #fbeee6;
   background-image:
     repeating-linear-gradient(
@@ -184,35 +188,38 @@ button {
 }
 
 .hall-wall-left {
-  left: 0;
+  left: calc(50% - var(--hallw) / 2);
   transform-origin: left center;
-  transform: rotateY(90deg);
+  transform: translateZ(600px) rotateY(90deg);
 }
 
 .hall-wall-left::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, transparent 30%, rgba(122, 61, 82, 0.28) 100%);
+  background: linear-gradient(to right, transparent 45%, rgba(122, 61, 82, 0.28) 100%);
   pointer-events: none;
 }
 
 .hall-wall-right {
-  right: 0;
+  right: calc(50% - var(--hallw) / 2);
   transform-origin: right center;
-  transform: rotateY(-90deg);
+  transform: translateZ(600px) rotateY(-90deg);
 }
 
 .hall-wall-right::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to left, transparent 30%, rgba(122, 61, 82, 0.28) 100%);
+  background: linear-gradient(to left, transparent 45%, rgba(122, 61, 82, 0.28) 100%);
   pointer-events: none;
 }
 
 .hall-end {
-  inset: 0;
+  left: calc(50% - var(--hallw) / 2);
+  width: var(--hallw);
+  top: -6vh;
+  height: 112vh;
   transform: translateZ(-1400px);
   background-color: #fbe3ea;
   background-image:
@@ -227,22 +234,24 @@ button {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 4vw;
+  gap: 3vw;
+  padding-bottom: 6vh;
 }
 
+/* mga bagay sa pader: naka-offset ng +600px dahil ang unang
+   600px ng pader ay nasa likod na ng camera */
 .hall-garland {
   position: absolute;
-  top: 26px;
-  left: 40px;
-  right: 40px;
-  width: calc(100% - 80px);
+  top: calc(6vh + 26px);
+  left: 660px;
+  width: 1200px;
   height: 44px;
 }
 
 .hall-door {
   position: absolute;
   bottom: 0;
-  left: 560px;
+  left: 1160px;
   width: 250px;
   cursor: pointer;
   transition: filter 0.25s ease;
@@ -256,19 +265,19 @@ button {
 
 .hall-door-end {
   position: static;
-  width: clamp(190px, 24vw, 270px);
+  width: clamp(170px, 22vw, 250px);
   flex-shrink: 0;
 }
 
 .hall-end-window {
-  width: clamp(130px, 16vw, 190px);
-  margin-bottom: 10vh;
+  width: clamp(120px, 14vw, 170px);
+  margin-bottom: 8vh;
   flex-shrink: 0;
 }
 
 .hall-art {
   position: absolute;
-  top: 22vh;
+  top: calc(6vh + 22vh);
   display: grid;
   place-items: center;
   width: 130px;
@@ -282,13 +291,60 @@ button {
     0 8px 14px rgba(122, 61, 82, 0.25);
 }
 
-.hall-art-1 { left: 240px; }
-.hall-art-2 { left: 1010px; }
+.hall-art-1 { left: 850px; }
+.hall-art-2 { left: 1620px; }
+
+/* live preview ng hallway sa loob ng bukas na pinto */
+.outside-door-wrap {
+  position: absolute;
+  bottom: 13.5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(320px, 42vw);
+  z-index: 3;
+}
+
+.outside-door-wrap .outside-door {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  width: 100%;
+  display: block;
+}
+
+.door-preview {
+  position: absolute;
+  left: 16.6%;
+  top: 14.5%;
+  width: 66.8%;
+  height: 85.5%;
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  animation: fade-in 0.35s ease both;
+}
+
+.door-preview-inner {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 100vw;
+  height: 100vh;
+  transform: translate(-50%, -50%) scale(0.42);
+  transform-origin: center center;
+}
+
+.outside-door-wrap svg {
+  position: relative;
+  z-index: 1;
+}
 
 .hall-back {
   position: absolute;
   left: 50%;
-  bottom: 76px;
+  bottom: 120px;
   transform: translateX(-50%);
   z-index: 5;
   display: flex;
@@ -1182,8 +1238,9 @@ button {
   .room-resident { right: 4vw; }
   .kitty-shelf { display: none; }
 
+  .hallway { --hallw: 86vw; }
   .hall-viewport { perspective: 620px; }
-  .hall-door { width: 210px; left: 520px; }
+  .hall-door { width: 210px; left: 1120px; }
   .hall-art { display: none; }
   .hall-end-window { display: none; }
 

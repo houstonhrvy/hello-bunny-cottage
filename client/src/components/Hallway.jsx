@@ -2,21 +2,24 @@ import { useEffect, useRef, useState } from 'react'
 import { Rose, Bow, RoseVine } from './Decor.jsx'
 import { ExitDoor, RoomWindow } from './Structures.jsx'
 
-// Ang pasilyo sa loob ng bahay — isang tunay na 3D corridor na
-// ginawa sa CSS perspective. Gumagalaw ang tingin kasabay ng mouse,
-// at kapag kinlik ang isang pinto, lumalakad ang camera papunta rito.
+// Ang pasilyo sa loob ng bahay — tunay na 3D corridor sa CSS
+// perspective. Mouse ang panlingon, scroll wheel ang panlakad
+// pasulong at paatras, at kapag kinlik ang pinto ay lumalakad
+// ang camera papunta mismo rito.
 
-// Saan pupunta ang camera bago pumasok sa bawat pinto:
 const WALK_TARGETS = {
-  bunnies: 'translate3d(34vw, 0, 780px) rotateY(56deg)',
-  kitties: 'translate3d(-34vw, 0, 780px) rotateY(-56deg)',
+  bunnies: 'translate3d(min(28vw, 300px), 0, 780px) rotateY(56deg)',
+  kitties: 'translate3d(max(-28vw, -300px), 0, 780px) rotateY(-56deg)',
   garden: 'translateZ(1180px)',
-  outside: 'translateZ(-340px)',
+  outside: 'translateZ(-360px)',
 }
 
-export default function Hallway({ onNavigate }) {
+const MAX_DEPTH = 1080
+
+export default function Hallway({ onNavigate, preview = false }) {
   const [look, setLook] = useState({ x: 0, y: 0 })
-  const [entered, setEntered] = useState(false)
+  const [depth, setDepth] = useState(0)
+  const [entered, setEntered] = useState(preview)
   const [walk, setWalk] = useState(null)
   const raf = useRef(0)
   const busy = useRef(false)
@@ -24,39 +27,48 @@ export default function Hallway({ onNavigate }) {
   // pagpasok: nagsisimula ang camera sa may pintuan at
   // naglalakad papasok sa pasilyo
   useEffect(() => {
+    if (preview) return
     const id = requestAnimationFrame(() =>
       requestAnimationFrame(() => setEntered(true))
     )
     return () => cancelAnimationFrame(id)
-  }, [])
+  }, [preview])
 
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
 
   const onMove = (e) => {
-    if (walk || busy.current) return
+    if (preview || walk || busy.current) return
     const nx = e.clientX / window.innerWidth - 0.5
     const ny = e.clientY / window.innerHeight - 0.5
     cancelAnimationFrame(raf.current)
     raf.current = requestAnimationFrame(() => setLook({ x: nx, y: ny }))
   }
 
+  // scroll pasulong / paatras sa pasilyo
+  const onWheel = (e) => {
+    if (preview || walk || busy.current) return
+    setDepth((d) => Math.min(MAX_DEPTH, Math.max(0, d + e.deltaY * 0.85)))
+  }
+
   const walkTo = (page) => {
-    if (busy.current) return
+    if (preview || busy.current) return
     busy.current = true
     setWalk(WALK_TARGETS[page])
     setTimeout(() => onNavigate(page), 920)
   }
 
-  const camera = walk
-    ? walk
-    : entered
-      ? `translateZ(0px) rotateY(${(look.x * 14).toFixed(2)}deg) rotateX(${(-look.y * 8).toFixed(2)}deg)`
-      : 'translateZ(-280px)'
+  const camera = preview
+    ? 'translateZ(-30px)'
+    : walk
+      ? walk
+      : entered
+        ? `translateZ(${depth.toFixed(1)}px) rotateY(${(look.x * 14).toFixed(2)}deg) rotateX(${(-look.y * 8).toFixed(2)}deg)`
+        : 'translateZ(-300px)'
 
-  const slow = walk || !entered
+  const slow = !preview && (walk || !entered)
 
   return (
-    <div className="hallway" onMouseMove={onMove}>
+    <div className={`hallway ${preview ? 'hallway-preview' : ''}`} onMouseMove={onMove} onWheel={onWheel}>
       <div className="hall-viewport">
         <div className={`hall-camera ${slow ? 'hall-camera-slow' : ''}`} style={{ transform: camera }}>
           {/* sahig */}
@@ -101,21 +113,23 @@ export default function Hallway({ onNavigate }) {
 
           {/* dulo ng pasilyo — pinto papunta sa hardin */}
           <div className="hall-plane hall-end">
-            <RoomWindow className="hall-end-window hall-end-window-l" />
+            <RoomWindow className="hall-end-window" />
             <ExitDoor
               label="the garden"
               onExit={() => walkTo('garden')}
               className="hall-door hall-door-end"
             />
-            <RoomWindow className="hall-end-window hall-end-window-r" />
+            <RoomWindow className="hall-end-window" />
           </div>
         </div>
       </div>
 
-      <button type="button" className="hall-back" onClick={() => walkTo('outside')}>
-        <span className="script-line hall-back-script">turn around</span>
-        <span className="hall-back-label">Step Back Outside</span>
-      </button>
+      {!preview && (
+        <button type="button" className="hall-back" onClick={() => walkTo('outside')}>
+          <span className="script-line hall-back-script">turn around</span>
+          <span className="hall-back-label">Step Back Outside</span>
+        </button>
+      )}
     </div>
   )
 }

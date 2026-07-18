@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Bunny, Kitty, Butterfly, Sparkle } from './Decor.jsx'
+import Hallway from './Hallway.jsx'
 import {
   RoofTrim,
   HangingSign,
@@ -19,8 +20,9 @@ export default function Outside({ onNavigate, onOpenLetter }) {
   const enterDoor = () => {
     if (doorOpen) return
     setDoorOpen(true)
-    // hayaang bumukas muna ang mga panel bago tayo humakbang papasok
-    setTimeout(() => onNavigate('hallway'), 430)
+    // bumubukas ang mga panel at agad nang makikita ang pasilyo sa
+    // loob ng pintuan bago tayo humakbang papasok
+    setTimeout(() => onNavigate('hallway'), 950)
   }
 
   return (
@@ -29,7 +31,16 @@ export default function Outside({ onNavigate, onOpenLetter }) {
       <RoofTrim className="outside-roof" />
       <HangingSign className="outside-sign swing" />
 
-      <FrontDoor open={doorOpen} onEnter={enterDoor} className="outside-door" />
+      <div className="outside-door-wrap">
+        {doorOpen && (
+          <div className="door-preview" aria-hidden="true">
+            <div className="door-preview-inner">
+              <Hallway preview onNavigate={() => {}} />
+            </div>
+          </div>
+        )}
+        <FrontDoor open={doorOpen} onEnter={enterDoor} className="outside-door" />
+      </div>
       <FrontWindow onPeek={() => onNavigate('kitties')} className="outside-window" />
       <GardenArchway onEnter={() => onNavigate('garden')} className="outside-arch" />
       <Mailbox onOpen={onOpenLetter} className="outside-mailbox" />

@@ -104,9 +104,16 @@ export function FrontDoor({ open = false, onEnter, className = '' }) {
         strokeWidth="2"
         opacity="0.4"
       />
-      {/* dark hallway behind the doors */}
-      <path data-portal="true" d="M40 330 V126 a80 78 0 0 1 160 0 V330 Z" fill={DARK} />
-      <ellipse cx="120" cy="316" rx="52" ry="10" fill={GOLD} opacity="0.25" />
+      {/* dark hallway behind the doors — nawawala kapag bukas
+          para makita ang tunay na pasilyo sa likod */}
+      <path
+        data-portal="true"
+        d="M40 330 V126 a80 78 0 0 1 160 0 V330 Z"
+        fill={DARK}
+        fillOpacity={open ? 0 : 1}
+        style={{ transition: 'fill-opacity 0.3s ease' }}
+      />
+      {!open && <ellipse cx="120" cy="316" rx="52" ry="10" fill={GOLD} opacity="0.25" />}
       {/* transom rose window */}
       <circle cx="120" cy="92" r="24" fill={CREAM} stroke={OUT} strokeWidth="3" />
       <ArchRose x={120} y={92} r={13} />
