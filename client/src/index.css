@@ -93,7 +93,7 @@ button {
    camera (z +600) para saklaw lagi ang buong screen — walang
    makikitang background kahit saan lumingon o umusad. */
 .hallway {
-  --hallw: min(68vw, 740px);
+  --hallw: min(80vw, 920px);
   --hallceil: 17vh; /* taas ng kisame mula sa itaas ng screen */
   position: relative;
   height: 100vh;
@@ -133,6 +133,8 @@ button {
   transform: translateZ(1000px) rotateX(90deg);
   background:
     linear-gradient(to top, transparent 30%, rgba(63, 28, 40, 0.35) 100%),
+    radial-gradient(ellipse 46% 7% at 50% 44%, rgba(255, 236, 190, 0.4), transparent),
+    radial-gradient(ellipse 46% 7% at 50% 25%, rgba(255, 236, 190, 0.34), transparent),
     repeating-linear-gradient(
       90deg,
       rgba(95, 66, 56, 0.16) 0 3px,
@@ -250,11 +252,6 @@ button {
     radial-gradient(circle at 20px 24px, rgba(199, 107, 132, 0.16) 5px, transparent 6px);
   background-size: 80px 100%, 80px 80px;
   border-bottom: 14px solid var(--rose);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 2vw;
-  padding-bottom: 6vh;
 }
 
 .hall-end::before {
@@ -274,6 +271,21 @@ button {
   border-top: 6px solid var(--rose);
 }
 
+/* arch molding sa likod ng garden door */
+.hall-end::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: clamp(300px, 38vw, 410px);
+  height: 82%;
+  border: 9px solid var(--blush);
+  border-bottom: none;
+  border-radius: 50% 50% 0 0 / 26% 26% 0 0;
+  box-shadow: 0 0 0 3px rgba(199, 107, 132, 0.35);
+}
+
 /* mga bagay sa pader: naka-offset ng +1000px dahil ang unang
    1000px ng pader ay nasa likod na ng camera */
 .hall-garland {
@@ -288,27 +300,41 @@ button {
   position: absolute;
   bottom: 0;
   left: 1500px;
-  width: 360px;
+  width: 380px;
   cursor: pointer;
+  filter: drop-shadow(0 12px 14px rgba(95, 66, 56, 0.3));
   transition: filter 0.25s ease;
 }
 
 .hall-door:hover,
 .hall-door:focus-visible {
-  filter: drop-shadow(0 0 16px rgba(217, 178, 95, 0.75));
+  filter: drop-shadow(0 12px 14px rgba(95, 66, 56, 0.3))
+    drop-shadow(0 0 16px rgba(217, 178, 95, 0.8));
   outline: none;
 }
 
+/* nakalapat sa sahig ang garden door, hindi lumulutang */
 .hall-door-end {
-  position: static;
-  width: clamp(220px, 27vw, 310px);
-  flex-shrink: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(250px, 32vw, 350px);
 }
 
 .hall-end-window {
-  width: clamp(120px, 14vw, 170px);
-  margin-bottom: 8vh;
-  flex-shrink: 0;
+  position: absolute;
+  top: 20%;
+  width: clamp(130px, 15vw, 180px);
+}
+
+.hall-end-window-l { left: 6%; }
+.hall-end-window-r { right: 6%; }
+
+.hall-end-garland {
+  position: absolute;
+  top: 8%;
+  left: 10%;
+  width: 80%;
+  height: 40px;
 }
 
 /* mga nakasabit na painting sa pasilyo — iba-iba ang laki */
@@ -337,25 +363,112 @@ button {
 .hall-art-b { left: 1975px; top: 26vh; }
 .hall-art-c { left: 2160px; top: 15vh; }
 
-/* mga halaman at vase sa gilid ng pasilyo */
-.hall-vase {
+/* ── Mga bagay na nakatayo sa pasilyo (3D billboards) ──
+   Naka-angkla sa sahig at naka-translateZ sa kanilang pwesto
+   sa corridor, kaya nakatayo sila sa espasyo — hindi drawing
+   sa pader — at may anino sa sahig. */
+.hall-prop {
   position: absolute;
-  bottom: 8px;
-  left: 1385px;
+  bottom: 0;
+  display: block;
+}
+
+.prop-img {
+  display: block;
+  width: 100%;
+}
+
+.prop-shadow {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 115%;
+  height: 24px;
+  background: radial-gradient(ellipse, rgba(95, 66, 56, 0.35), transparent 68%);
+}
+
+.hall-prop-plant-left {
+  left: calc(50% - var(--hallw) / 2 + 22px);
+  width: 170px;
+  transform: translateZ(-300px);
+}
+
+.hall-prop-plant-right {
+  right: calc(50% - var(--hallw) / 2 + 22px);
+  width: 170px;
+  transform: translateZ(-560px);
+}
+
+.hall-prop-table-left {
+  left: calc(50% - var(--hallw) / 2 + 30px);
+  width: 190px;
+  height: 260px;
+  transform: translateZ(-880px);
+}
+
+.hall-prop-table-right {
+  right: calc(50% - var(--hallw) / 2 + 30px);
+  width: 190px;
+  height: 260px;
+  transform: translateZ(-260px);
+}
+
+.prop-table {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+.prop-vase {
+  position: absolute;
+  bottom: 132px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 88px;
+}
+
+.hall-prop-plant-end-l {
+  left: calc(50% - clamp(250px, 32vw, 350px) / 2 - 130px);
+  width: 140px;
+  transform: translateZ(-1330px);
+}
+
+.hall-prop-plant-end-r {
+  left: calc(50% + clamp(250px, 32vw, 350px) / 2 - 10px);
+  width: 140px;
+  transform: translateZ(-1330px);
+}
+
+/* mga lampara na nakasabit mula sa kisame */
+.hall-lamp {
+  position: absolute;
+  top: var(--hallceil);
+  left: 50%;
   width: 84px;
+  transform: translateX(-50%) translateZ(-380px);
+  pointer-events: none;
 }
 
-.hall-plant {
+.hall-lamp-2 {
+  transform: translateX(-50%) translateZ(-880px);
+}
+
+.hall-lamp svg {
+  display: block;
+  width: 100%;
+}
+
+.hall-vignette {
   position: absolute;
-  bottom: 8px;
-  left: 1880px;
-  width: 118px;
-}
-
-.hall-end-plant {
-  width: clamp(70px, 8vw, 104px);
-  margin-bottom: 5vh;
-  flex-shrink: 0;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 46%,
+    transparent 52%,
+    rgba(169, 92, 114, 0.16) 100%
+  );
 }
 
 /* live preview ng hallway sa loob ng bukas na pinto */
@@ -1302,10 +1415,10 @@ button {
   .room-resident { right: 4vw; }
   .kitty-shelf { display: none; }
 
-  .hallway { --hallw: 86vw; --hallceil: 13vh; }
+  .hallway { --hallw: 92vw; --hallceil: 13vh; }
   .hall-viewport { perspective: 620px; }
-  .hall-door { width: 280px; left: 1470px; }
-  .hall-art, .hall-vase, .hall-plant, .hall-end-plant { display: none; }
+  .hall-door { width: 300px; left: 1470px; }
+  .hall-art, .hall-prop, .hall-lamp { display: none; }
   .hall-end-window { display: none; }
 
   .brand { font-size: 1.3rem; }

@@ -705,6 +705,63 @@ export function PottedPlant({ className = '' }) {
   )
 }
 
+// Nakasabit na lampara mula sa kisame ng pasilyo.
+export function HallLamp({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 70 120" aria-hidden="true">
+      <line x1="35" y1="0" x2="35" y2="34" stroke={OUT} strokeWidth="3" />
+      <circle cx="35" cy="36" r="4" fill={GOLD} stroke={OUT} strokeWidth="2" />
+      {/* scalloped shade */}
+      <path
+        d="M13 66 C 13 46 22 38 35 38 C 48 38 57 46 57 66 Z"
+        fill={BLUSH}
+        stroke={OUT}
+        strokeWidth="2.8"
+      />
+      <path
+        d="M13 66 a5.5 5 0 0 0 11 0 a5.5 5 0 0 0 11 0 a5.5 5 0 0 0 11 0 a5.5 5 0 0 0 11 0"
+        fill={BLUSH}
+        stroke={OUT}
+        strokeWidth="2.4"
+      />
+      {/* glow */}
+      <ellipse cx="35" cy="78" rx="17" ry="10" fill="#f7e9b8" opacity="0.8" />
+      <ellipse cx="35" cy="86" rx="24" ry="14" fill="#f7e9b8" opacity="0.35" />
+      <circle cx="35" cy="74" r="7" fill={GOLD} stroke="#b8933f" strokeWidth="2" />
+      <g transform="translate(27 42) scale(0.65)">
+        <circle cx="12" cy="12" r="9" fill={ROSE} stroke={DEEP} strokeWidth="1.8" />
+        <path d="M12 12 m-5 0 a5 5 0 1 1 9 3 a3.4 3.4 0 1 0 -6 -3" fill="none" stroke={DEEP} strokeWidth="1.5" strokeLinecap="round" />
+      </g>
+    </svg>
+  )
+}
+
+// Munting kahoy na mesa sa gilid ng pasilyo.
+export function SideTable({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 150 120" aria-hidden="true">
+      <rect x="6" y="8" width="138" height="18" rx="9" fill={WOOD} stroke={OUT} strokeWidth="3" />
+      <path d="M16 12 q55 7 118 2" fill="none" stroke={WOOD_DEEP} strokeWidth="2" opacity="0.55" />
+      {/* scalloped apron */}
+      <path
+        d="M18 26 a12 10 0 0 0 24 0 a12 10 0 0 0 24 0 a12 10 0 0 0 24 0 a12 10 0 0 0 24 0 a12 10 0 0 0 18 0"
+        fill={BLUSH}
+        stroke={OUT}
+        strokeWidth="2.4"
+      />
+      <path d="M26 30 L20 112 M124 30 L130 112" stroke={WOOD} strokeWidth="11" strokeLinecap="round" />
+      <path d="M26 30 L20 112 M124 30 L130 112" stroke={OUT} strokeWidth="2.4" strokeLinecap="round" fill="none" opacity="0.6" />
+      <rect x="30" y="70" width="90" height="9" rx="4.5" fill={WOOD} stroke={OUT} strokeWidth="2.2" />
+      <path
+        d="M75 42 c-4 -4.8 -10.6 -1.6 -10.6 3.4 c0 3.6 4.8 7.4 10.6 11 c5.8 -3.6 10.6 -7.4 10.6 -11 c0 -5 -6.6 -8.2 -10.6 -3.4 Z"
+        fill={ROSE}
+        stroke={OUT}
+        strokeWidth="2.2"
+      />
+    </svg>
+  )
+}
+
 // Pinong vase na may bouquet ng mga rosas.
 export function RoseVase({ className = '' }) {
   return (

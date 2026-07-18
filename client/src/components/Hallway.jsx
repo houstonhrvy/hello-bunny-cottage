@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { RoseVine, PottedPlant, RoseVase } from './Decor.jsx'
+import { RoseVine, PottedPlant, RoseVase, HallLamp, SideTable } from './Decor.jsx'
 import { scenes } from './Scenes.jsx'
 import { ExitDoor, RoomWindow } from './Structures.jsx'
 
 // Ang pasilyo sa loob ng bahay — tunay na 3D corridor sa CSS
-// perspective. Mouse ang panlingon, scroll wheel ang panlakad
-// pasulong at paatras, at kapag kinlik ang pinto ay lumalakad
-// ang camera papunta mismo rito.
+// perspective. Ang mga halaman, mesa, at lampara ay nakatayo sa
+// mismong espasyo (hindi nakadikit sa pader), may mga anino sa
+// sahig at liwanag mula sa mga lampara.
 
 const WALK_TARGETS = {
-  bunnies: 'translate3d(min(28vw, 300px), 0, 780px) rotateY(56deg)',
-  kitties: 'translate3d(max(-28vw, -300px), 0, 780px) rotateY(-56deg)',
+  bunnies: 'translate3d(min(32vw, 380px), 0, 780px) rotateY(56deg)',
+  kitties: 'translate3d(max(-32vw, -380px), 0, 780px) rotateY(-56deg)',
   garden: 'translateZ(1180px)',
   outside: 'translateZ(-360px)',
 }
@@ -33,8 +33,6 @@ export default function Hallway({ onNavigate, preview = false }) {
   const depthRef = useRef(0)
   const busy = useRef(false)
 
-  // pagpasok: nagsisimula ang camera sa may pintuan at
-  // naglalakad papasok sa pasilyo
   useEffect(() => {
     if (preview) return
     const id = requestAnimationFrame(() =>
@@ -60,8 +58,6 @@ export default function Hallway({ onNavigate, preview = false }) {
     setTimeout(() => onNavigate(page), 920)
   }
 
-  // scroll pasulong / paatras sa pasilyo; kapag umatras pa
-  // sa may pasukan, lalabas ka ng bahay
   const onWheel = (e) => {
     if (preview || walk || busy.current) return
     const next = depthRef.current + e.deltaY * 0.85
@@ -88,7 +84,7 @@ export default function Hallway({ onNavigate, preview = false }) {
     <div className={`hallway ${preview ? 'hallway-preview' : ''}`} onMouseMove={onMove} onWheel={onWheel}>
       <div className="hall-viewport">
         <div className={`hall-camera ${slow ? 'hall-camera-slow' : ''}`} style={{ transform: camera }}>
-          {/* sahig */}
+          {/* sahig na may mga tumamang liwanag ng lampara */}
           <div className="hall-plane hall-floor">
             <div className="hall-runner" />
           </div>
@@ -102,13 +98,11 @@ export default function Hallway({ onNavigate, preview = false }) {
             <div className="hall-art hall-art-lg hall-art-a">
               <BunnyBerry />
             </div>
-            <RoseVase className="hall-vase hall-vase-1" />
             <ExitDoor
               label="bunny gallery"
               onExit={() => walkTo('bunnies')}
               className="hall-door"
             />
-            <PottedPlant className="hall-plant hall-plant-1" />
             <div className="hall-art hall-art-sm hall-art-b">
               <BunnyBalloon />
             </div>
@@ -123,13 +117,11 @@ export default function Hallway({ onNavigate, preview = false }) {
             <div className="hall-art hall-art-lg hall-art-a">
               <KittyPortrait />
             </div>
-            <RoseVase className="hall-vase hall-vase-1" />
             <ExitDoor
               label="kitty parlor"
               onExit={() => walkTo('kitties')}
               className="hall-door"
             />
-            <PottedPlant className="hall-plant hall-plant-1" />
             <div className="hall-art hall-art-sm hall-art-b">
               <KittyCupcake />
             </div>
@@ -140,18 +132,56 @@ export default function Hallway({ onNavigate, preview = false }) {
 
           {/* dulo ng pasilyo — pinto papunta sa hardin */}
           <div className="hall-plane hall-end">
-            <PottedPlant className="hall-end-plant" />
-            <RoomWindow className="hall-end-window" />
+            <RoomWindow className="hall-end-window hall-end-window-l" />
+            <RoomWindow className="hall-end-window hall-end-window-r" />
+            <RoseVine className="hall-end-garland" />
             <ExitDoor
               label="the garden"
               onExit={() => walkTo('garden')}
               className="hall-door hall-door-end"
             />
-            <RoomWindow className="hall-end-window" />
-            <PottedPlant className="hall-end-plant" />
+          </div>
+
+          {/* mga bagay na NAKATAYO sa pasilyo (hindi nakadikit sa pader) */}
+          <div className="hall-prop hall-prop-plant-left">
+            <PottedPlant className="prop-img" />
+            <span className="prop-shadow" />
+          </div>
+          <div className="hall-prop hall-prop-table-right">
+            <RoseVase className="prop-vase" />
+            <SideTable className="prop-table" />
+            <span className="prop-shadow" />
+          </div>
+          <div className="hall-prop hall-prop-table-left">
+            <RoseVase className="prop-vase" />
+            <SideTable className="prop-table" />
+            <span className="prop-shadow" />
+          </div>
+          <div className="hall-prop hall-prop-plant-right">
+            <PottedPlant className="prop-img" />
+            <span className="prop-shadow" />
+          </div>
+          <div className="hall-prop hall-prop-plant-end-l">
+            <PottedPlant className="prop-img" />
+            <span className="prop-shadow" />
+          </div>
+          <div className="hall-prop hall-prop-plant-end-r">
+            <PottedPlant className="prop-img" />
+            <span className="prop-shadow" />
+          </div>
+
+          {/* mga nakasabit na lampara mula sa kisame */}
+          <div className="hall-lamp hall-lamp-1">
+            <HallLamp />
+          </div>
+          <div className="hall-lamp hall-lamp-2">
+            <HallLamp />
           </div>
         </div>
       </div>
+
+      {/* banayad na vignette para sa lalim */}
+      <div className="hall-vignette" aria-hidden="true" />
 
       {!preview && (
         <button type="button" className="hall-back" onClick={() => walkTo('outside')}>
