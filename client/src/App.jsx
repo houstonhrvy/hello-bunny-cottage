@@ -7,27 +7,41 @@ import BunnyGarden from './components/BunnyGarden.jsx'
 import Petals from './components/Petals.jsx'
 
 const hints = {
-  outside: 'Knock on the front door to step inside — or peek through the window and the rose archway',
+  outside: 'Climb the marble steps and through the great doors to enter the museum — every gallery opens off the grand hall inside. Follow the cat for a peek at the kitty salon',
   hallway:
-    'Move your mouse to look around and scroll to walk — bunny gallery on the left, kitty parlor on the right, the garden ahead. Scroll back at the entrance to step outside',
-  bunnies: 'Click a painting to look closer — the door leads back to the hallway',
-  kitties: 'Miss Kitty insists you admire every portrait — the door leads back to the hallway',
-  garden: 'Say hello to the bunnies — their favorite paintings hang on the fence',
+    'Drag or move the mouse to look around, drag up or scroll to walk — tap any painting to step up and view it up close. Bunny gallery left, kitty salon right, sculpture garden ahead; on a phone, tap a room below to go straight there.',
+  bunnies: 'Click a canvas to view it up close — the door returns you to the hall',
+  kitties: 'Every portrait in the salon deserves a closer look — the door returns you to the hall',
+  garden: 'Wander the sculpture garden — works on paper hang along the far wall',
 }
 
 function App() {
-  const [page, setPage] = useState('outside')
+  const [page, setPage] = useState('hallway')
   const [veil, setVeil] = useState(false)
+  const [noReveal, setNoReveal] = useState(false)
   const [letterOpen, setLetterOpen] = useState(false)
   const busy = useRef(false)
 
-  // Ang paglalakad ay ginagawa ng bawat eksena mismo (bumubukas ang
-  // pinto, lumalakad ang camera); mabilis na malambot na kurap lang
-  // ang pagitan ng mga eksena — walang pagdilim.
+  // Ang paglalakad ay ginagawa ng bawat eksena mismo. Kapag ang
+  // pagpasok ay dumaan sa bukas na pinto (instant), DIRETSO ang
+  // swap — ang butas ng pinto na puno ng kabilang eksena ang
+  // nagiging buong screen, walang fade na sisira sa ilusyon.
   const navigate = useCallback(
-    (next) => {
+    (next, opts = {}) => {
       if (next === page || busy.current) return
       busy.current = true
+      if (opts.instant) {
+        // nakita na ang kwarto sa preview habang papasok — huwag nang
+        // ulitin ang mga reveal animation pagdating
+        setNoReveal(true)
+        setPage(next)
+        window.scrollTo({ top: 0, behavior: 'instant' })
+        setTimeout(() => {
+          busy.current = false
+        }, 80)
+        return
+      }
+      setNoReveal(false)
       setVeil(true)
       setTimeout(() => {
         setPage(next)
@@ -58,13 +72,13 @@ function App() {
     <div className="world">
       <Petals />
 
-      <div className="stage" key={page}>
+      <div className={`stage ${noReveal ? 'no-reveal' : ''}`} key={page}>
         {scene}
       </div>
 
       <div className={`veil ${veil ? 'veil-on' : ''}`} aria-hidden="true" />
 
-      <p className="brand">Hello Bunny Cottage</p>
+      <p className="brand">Le Petit Musée</p>
 
       <div className="hint-bar" role="status">
         <span className="hint-bar-label">Explorer</span>
@@ -72,23 +86,22 @@ function App() {
       </div>
 
       {letterOpen && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label="A letter from the keeper">
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label="A note from the curator">
           <div className="lightbox-backdrop" onClick={() => setLetterOpen(false)} />
           <div className="lightbox-card letter-card">
-            <p className="script-line">a letter from the keeper</p>
+            <p className="script-line">a note from the curator</p>
             <p className="letter-text">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-              tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-              veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-              commodo consequat.
+              Welcome to Le Petit Musée. Our collection gathers the finest portraits
+              of bunnies and cats ever set to canvas — take your time in each wing,
+              lean in close, and let the little residents show you around.
             </p>
             <p className="letter-text">
-              Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
-              dolore eu fugiat nulla pariatur.
+              The sculpture garden lies beyond the grand hall, open-air and
+              weather permitting. Please do feed the models.
             </p>
-            <p className="script-caption">with love, the keeper</p>
+            <p className="script-caption">— the curator</p>
             <button type="button" className="btn" onClick={() => setLetterOpen(false)}>
-              Tuck it back
+              Close
             </button>
           </div>
         </div>

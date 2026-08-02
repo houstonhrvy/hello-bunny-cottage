@@ -20,13 +20,22 @@
   box-sizing: border-box;
 }
 
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
 body {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 18px;
   color: var(--ink);
   line-height: 1.7;
   background: var(--paper);
-  overflow-x: hidden;
+  /* buong-screen na eksena — hindi dapat mag-scroll ang pahina */
+  height: 100%;
+  overflow: hidden;
+  /* cute na heart cursor sa buong site */
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 22'%3E%3Cpath d='M12 21 C4 15 1 10 1 6.5 C1 3.4 3.4 1 6.5 1 C8.7 1 10.9 2.3 12 4.3 C13.1 2.3 15.3 1 17.5 1 C20.6 1 23 3.4 23 6.5 C23 10 20 15 12 21 Z' fill='%23e8a7b4' stroke='%23c76b84' stroke-width='2'/%3E%3C/svg%3E") 11 11, auto;
 }
 
 h1, h2, h3 {
@@ -123,13 +132,15 @@ button {
   background: #3d2630;
 }
 
+/* Ang preview sa likod ng pinto ay malapit sa 1:1 na sukat para
+   pagdating ng instant swap ay halos walang lundag ang laki. */
 .exit-doorway-inner {
   position: absolute;
   left: 50%;
   top: 50%;
   width: 100vw;
   height: 100vh;
-  transform: translate(-50%, -52%) scale(0.68);
+  transform: translate(-50%, -54%) scale(0.82);
   pointer-events: none;
 }
 
@@ -157,23 +168,34 @@ button {
   opacity: 1;
 }
 
+/* pagkapasok sa pinto, huwag nang i-replay ang mga reveal —
+   nakita na ang kwarto sa preview habang papasok */
+.no-reveal .reveal {
+  animation: none;
+}
+
 /* ── THE HALLWAY: tunay na 3D corridor ──────────── */
 /* Ang mga plane ay lumalampas sa screen at umaabot palapit sa
    camera (z +600) para saklaw lagi ang buong screen — walang
    makikitang background kahit saan lumingon o umusad. */
+/* LAHAT sa vw para proportional ang corridor kahit anong zoom.
+   Reference: 1280px lapad → 1px ≈ 0.078vw. */
 .hallway {
-  --hallw: min(80vw, 920px);
+  --hallw: 86vw;
   --hallceil: 17vh; /* taas ng kisame mula sa itaas ng screen */
   position: relative;
   height: 100vh;
   overflow: hidden;
   background: #cfa088;
+  /* hawakan mismo ang touch-drag (lingon/lakad) — huwag hayaang
+     mag-scroll/zoom ang browser sa loob ng eksena */
+  touch-action: none;
 }
 
 .hall-viewport {
   position: absolute;
   inset: 0;
-  perspective: 820px;
+  perspective: 64vw;
   perspective-origin: 50% 48%;
 }
 
@@ -206,14 +228,22 @@ button {
   left: calc(50% - var(--hallw) / 2);
   width: var(--hallw);
   bottom: 0;
-  height: 2400px;
+  height: 188vw;
   transform-origin: bottom center;
-  transform: translateZ(1000px) rotateX(90deg);
+  transform: translateZ(78vw) rotateX(90deg);
   pointer-events: none;
   background:
-    linear-gradient(to top, transparent 30%, rgba(63, 28, 40, 0.35) 100%),
-    radial-gradient(ellipse 46% 7% at 50% 44%, rgba(255, 236, 190, 0.4), transparent),
-    radial-gradient(ellipse 46% 7% at 50% 25%, rgba(255, 236, 190, 0.34), transparent),
+    linear-gradient(to top, transparent 26%, rgba(63, 28, 40, 0.4) 100%),
+    /* light pools sa ilalim ng bawat spotlight (gilid, malapit sa
+       pader) — echo ng ilaw sa itaas ng bawat kwadro */
+    radial-gradient(ellipse 16% 4.5% at 24% 54%, rgba(255, 236, 192, 0.46), transparent 72%),
+    radial-gradient(ellipse 16% 4.5% at 76% 54%, rgba(255, 236, 192, 0.46), transparent 72%),
+    radial-gradient(ellipse 13% 4% at 27% 38%, rgba(255, 234, 188, 0.42), transparent 72%),
+    radial-gradient(ellipse 13% 4% at 73% 38%, rgba(255, 234, 188, 0.42), transparent 72%),
+    radial-gradient(ellipse 10% 3.2% at 30% 24%, rgba(255, 232, 184, 0.36), transparent 74%),
+    radial-gradient(ellipse 10% 3.2% at 70% 24%, rgba(255, 232, 184, 0.36), transparent 74%),
+    /* banayad na gitnang glow sa runner */
+    radial-gradient(ellipse 30% 6% at 50% 40%, rgba(255, 236, 190, 0.32), transparent 74%),
     repeating-linear-gradient(
       90deg,
       rgba(95, 66, 56, 0.16) 0 3px,
@@ -229,45 +259,57 @@ button {
   top: 0;
   bottom: 0;
   background:
+    radial-gradient(circle, rgba(199, 107, 132, 0.45) 0.28vw, transparent 0.34vw),
     repeating-linear-gradient(
       0deg,
-      rgba(232, 167, 180, 0.4) 0 26px,
-      rgba(253, 244, 237, 0.55) 26px 52px
+      rgba(232, 167, 180, 0.4) 0 2vw,
+      rgba(253, 244, 237, 0.55) 2vw 4vw
     ),
     var(--rose);
-  border-left: 6px solid var(--rose-deep);
-  border-right: 6px solid var(--rose-deep);
+  background-size: 4vw 4vw, auto, auto;
+  background-position: 2vw 3vw, 0 0, 0 0;
+  border-left: 0.45vw solid var(--rose-deep);
+  border-right: 0.45vw solid var(--rose-deep);
 }
 
 .hall-ceiling {
   left: calc(50% - var(--hallw) / 2);
   width: var(--hallw);
   top: var(--hallceil);
-  height: 2400px;
+  height: 188vw;
   transform-origin: top center;
-  transform: translateZ(1000px) rotateX(-90deg);
+  transform: translateZ(78vw) rotateX(-90deg);
   pointer-events: none;
   background:
-    linear-gradient(to bottom, transparent 30%, rgba(63, 28, 40, 0.3) 100%),
-    radial-gradient(circle at 30px 40px, rgba(232, 167, 180, 0.18) 5px, transparent 6px),
+    /* malambot at malabo na mainit na glow ng ilaw — WALANG hard na
+       linya; nasa gitna kung saan nakabitin ang chandelier */
+    radial-gradient(ellipse 34% 54% at 50% 42%, rgba(255, 242, 212, 0.5), transparent 72%),
+    radial-gradient(ellipse 24% 36% at 50% 15%, rgba(255, 240, 206, 0.4), transparent 74%),
+    linear-gradient(to bottom, transparent 32%, rgba(63, 28, 40, 0.24) 100%),
+    radial-gradient(circle at 30px 40px, rgba(232, 167, 180, 0.16) 5px, transparent 6px),
     #fdf1e8;
-  background-size: 100% 100%, 120px 120px, 100% 100%;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 120px 120px, 100% 100%;
 }
 
 .hall-wall {
   top: var(--hallceil);
-  width: 1400px;
+  width: 110vw;
   height: calc(100vh - var(--hallceil) + 6vh);
   background-color: #fbeee6;
+  /* solid pink na wallpaper — walang stripes, banayad na dot texture
+     lang at ang liwanag-mula-sa-kisame na depth wash */
   background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(232, 167, 180, 0.18) 0 46px,
-      transparent 46px 92px
+    /* liwanag mula sa kisame → dilim sa sahig: nagbibigay-hugis sa pader */
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0) 24%,
+      rgba(122, 61, 82, 0) 64%,
+      rgba(122, 61, 82, 0.16) 100%
     ),
     radial-gradient(circle at 23px 30px, rgba(199, 107, 132, 0.14) 4px, transparent 5px);
-  background-size: 92px 100%, 92px 84px;
-  border-bottom: 14px solid var(--rose);
+  background-size: 100% 100%, 7.2vw 6.6vw;
+  border-bottom: 1.1vw solid var(--rose);
 }
 
 /* wainscoting sa ibabang bahagi ng mga pader */
@@ -281,11 +323,11 @@ button {
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(199, 107, 132, 0.16) 0 4px,
-      transparent 4px 110px
+      rgba(199, 107, 132, 0.16) 0 0.3vw,
+      transparent 0.3vw 8.6vw
     ),
     #fdf1e8;
-  border-top: 6px solid var(--rose);
+  border-top: 0.45vw solid var(--rose);
 }
 
 /* Main walls: buong nasa HARAP ng camera (z 0..-1400) para
@@ -305,20 +347,20 @@ button {
 /* Pang-seal na extension sa likod ng camera (z +1000..0) —
    dekorasyon lang, hindi clickable. */
 .hall-wall-near {
-  width: 1000px;
+  width: 78vw;
   pointer-events: none;
 }
 
 .hall-wall-near-left {
   left: calc(50% - var(--hallw) / 2);
   transform-origin: left center;
-  transform: translateZ(1000px) rotateY(90deg);
+  transform: translateZ(78vw) rotateY(90deg);
 }
 
 .hall-wall-near-right {
   right: calc(50% - var(--hallw) / 2);
   transform-origin: right center;
-  transform: translateZ(1000px) rotateY(-90deg);
+  transform: translateZ(78vw) rotateY(-90deg);
 }
 
 /* depth shading bilang tunay na div na may pointer-events: none
@@ -343,17 +385,13 @@ button {
   width: var(--hallw);
   top: var(--hallceil);
   height: calc(100vh - var(--hallceil));
-  transform: translateZ(-1400px);
+  transform: translateZ(-110vw);
+  /* solid pink, walang stripes — parehong desisyon gaya ng .hall-wall */
   background-color: #fbe3ea;
   background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(232, 167, 180, 0.24) 0 40px,
-      transparent 40px 80px
-    ),
     radial-gradient(circle at 20px 24px, rgba(199, 107, 132, 0.16) 5px, transparent 6px);
-  background-size: 80px 100%, 80px 80px;
-  border-bottom: 14px solid var(--rose);
+  background-size: 6.3vw 6.3vw;
+  border-bottom: 1.1vw solid var(--rose);
 }
 
 .hall-end::before {
@@ -380,31 +418,49 @@ button {
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  width: clamp(340px, 42vw, 470px);
+  width: min(34vw, 49vh);
   height: 88%;
-  border: 9px solid var(--blush);
+  border: 0.7vw solid var(--blush);
   border-bottom: none;
   border-radius: 50% 50% 0 0 / 26% 26% 0 0;
-  box-shadow: 0 0 0 3px rgba(199, 107, 132, 0.35);
+  box-shadow: 0 0 0 0.23vw rgba(199, 107, 132, 0.35);
   pointer-events: none;
 }
 
 .hall-garland {
   position: absolute;
-  top: 22px;
-  left: 60px;
-  width: 1300px;
-  height: 44px;
+  top: 1.6vw;
+  left: 3.1vw;
+  width: 103vw;
+  height: 4.4vw;
   pointer-events: none;
+  filter: drop-shadow(0 0.55vw 0.4vw rgba(122, 61, 82, 0.3));
 }
 
+/* nakabiting vine tendril mula sa itaas ng pader */
+.hall-tendril {
+  position: absolute;
+  top: 3.8vw;
+  left: 3.6vw;
+  width: 5.8vw;
+  pointer-events: none;
+  filter: drop-shadow(0.3vw 0.5vw 0.3vw rgba(122, 61, 82, 0.28));
+}
+
+/* Naka-angkla sa GITNA (44.5vw) ang pinto at may vh cap ang lapad
+   para kasya lagi ang buong pinto PATI ang karatula sa taas,
+   kahit anong aspect ratio o zoom. */
 .hall-door {
+  --doorw: min(36vw, 50vh);
   position: absolute;
   bottom: 0;
-  left: 480px;
-  width: 430px;
+  left: calc(44.5vw - var(--doorw) / 2);
+  width: var(--doorw);
   cursor: pointer;
-  filter: drop-shadow(0 12px 14px rgba(95, 66, 56, 0.3));
+  /* mas malalim na anino — nakausli/nakalubog na pinto, hindi patag */
+  filter:
+    drop-shadow(0.28vw 1vw 1.3vw rgba(95, 66, 56, 0.45))
+    drop-shadow(0 0.2vw 0.3vw rgba(95, 66, 56, 0.35));
   transition: filter 0.25s ease;
 }
 
@@ -417,15 +473,15 @@ button {
 
 /* nakalapat sa sahig ang garden door, hindi lumulutang */
 .hall-door-end {
-  left: 50%;
-  transform: translateX(-50%);
-  width: clamp(280px, 36vw, 400px);
+  --doorw: min(29vw, 42vh);
+  left: calc(50% - var(--doorw) / 2);
+  width: var(--doorw);
 }
 
 .hall-end-window {
   position: absolute;
   top: 20%;
-  width: clamp(130px, 15vw, 180px);
+  width: 13vw;
 }
 
 .hall-end-window-l { left: 6%; }
@@ -433,41 +489,292 @@ button {
 
 .hall-end-window { pointer-events: none; }
 
+/* Dating fixed 46px ang taas laban sa %-based na lapad — ibang-iba
+   ang ratio kaysa sa 1000x60 viewBox ng RoseVine, kaya nag-letterbox
+   ito pababa sa mas mababa pa sa 20px sa maliit na screen (halos
+   scribble ang mga rosas). Ngayon: (1) clamp() ang taas para may px
+   floor, (2) object-fit:cover + overflow:hidden para PUNUIN nito ang
+   box nang walang letterbox — mas malaki bawat rosas, hindi na naka-
+   compress, kahit sa 375-430px. */
 .hall-end-garland {
   position: absolute;
-  top: 8%;
-  left: 10%;
-  width: 80%;
-  height: 40px;
+  top: 6%;
+  left: 13%;
+  width: 74%;
+  height: clamp(30px, 7vw, 60px);
+  overflow: hidden;
+  object-fit: cover;
+  object-position: center;
   pointer-events: none;
+  filter: drop-shadow(0 6px 5px rgba(122, 61, 82, 0.3));
 }
 
-/* mga nakasabit na painting sa pasilyo — iba-iba ang laki */
+/* mga wall sconce na kandila sa magkabilang gilid ng pinto */
+.hall-sconce {
+  position: absolute;
+  top: 28vh;
+  width: 3.4vw;
+  pointer-events: none;
+  filter: drop-shadow(0.25vw 0.4vw 0.35vw rgba(122, 61, 82, 0.3));
+}
+
+.hall-sconce-1 { left: 22.6vw; }
+.hall-sconce-2 { left: calc(27.7vw + min(36vw, 50vh)); }
+
+/* rose medallion sa kisame sa paligid ng chandelier */
+.hall-ceiling::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 46.9vw;
+  transform: translate(-50%, -50%);
+  width: 13vw;
+  height: 13vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 167, 180, 0.35) 0 28%, transparent 29% 38%, rgba(232, 167, 180, 0.3) 39% 44%, transparent 45% 58%, rgba(199, 107, 132, 0.25) 59% 62%, transparent 63%);
+}
+
+/* mga nakasabit na painting sa pasilyo — iba-iba ang laki.
+   Apat na cue nang SABAY para tunay na nakausli, hindi sticker:
+   (a) drop shadow, (b) bevel, (c) spotlight, (d) haze sa malayo. */
 .hall-art {
   position: absolute;
-  pointer-events: none;
-  background: var(--paper-deep);
-  border: 3px solid var(--rose-deep);
-  border-radius: 10px;
-  padding: 7px;
+  pointer-events: auto;
+  cursor: pointer;
+  /* IMPORTANTE: ang mga kwadrong ito ay nasa loob ng isang 3D
+     perspective corridor (rotateY(90deg) na pader + translateZ).
+     Na-verify sa Playwright (getBoundingClientRect vs offsetWidth)
+     na ang ONSCREEN render nila ay ~8%-32% LANG ng kanilang AUTHORED
+     CSS size — ibig sabihin, ANUMANG box-shadow/border/filter value
+     na isusulat dito ay LALABAS na 3-12x na mas MALIIT sa screen kaysa
+     sa nakasulat na px. Ang scale factor na ito ay HALOS PAREHO sa
+     390px at 1440px na viewport (invariant sa vw dahil lahat ng 3D
+     geometry ay naka-vw rin) — kaya HINDI ito simpleng "gawing mas
+     malaki sa vw" na kaso; kailangang i-AUTHOR ang mga value nang
+     MALAKING-MALAKI (~3-4x ng dati) para may matirang ilang px
+     kahit ma-compress ng transform. Pinili ang mga floor/ceiling
+     dito batay sa ACTUAL na na-measure na 0.28-0.32 scale ng
+     pinaka-malapit/prominent na frame (hall-art-lg), kaya BOLD at
+     malinaw ito doon; ang mas malalayong/maliliit na frame (0.08-0.11
+     scale) ay talagang mananatiling mas banayad — sinadya, bahagi ng
+     "atmospheric haze" depth cue, hindi bug. */
+  --castx: clamp(22px, 3.2vw, 34px);
+  /* Mas malaking molding (item 3) — halos 2x pa mula sa naunang
+     pass, para talagang lumabas na makapal/nakausli ang gilid ng
+     kwadro sa screen, hindi lang manipis na linya. */
+  --border-w: clamp(10px, 1.8vw, 16px);
+  --radius: clamp(5px, 1vw, 11px);
+  --pad: clamp(4px, 0.9vw, 10px);
+  --bevel: clamp(10px, 1.8vw, 17px);
+  --bevel-blur: clamp(8px, 1.4vw, 15px);
+  --mat1: clamp(3px, 0.6vw, 6px);
+  --mat2: clamp(5px, 1vw, 9px);
+  --sh1y: clamp(18px, 2.6vw, 30px);
+  --sh1blur: clamp(24px, 3.6vw, 44px);
+  --sh2y: clamp(32px, 5vw, 56px);
+  --sh2blur: clamp(42px, 6.5vw, 76px);
+  /* WALANG isolation:isolate dito (dating meron) — hindi na kailangan
+     dahil plain alpha compositing na lang ang glowpool/beam (walang
+     mix-blend-mode). Ligtas pa ring naka-contain ang z-index ng mga
+     anak nito dahil ang .hall-wall-left/right mismo ay may sarili
+     nang stacking context (dahil sa transform:rotateY). */
+  /* frame material na may liwanag mula sa itaas */
+  background: linear-gradient(150deg, #fff8f2 0%, #f7dde4 55%, #eccdd6 100%);
+  border: var(--border-w) solid var(--rose-deep);
+  border-radius: var(--radius);
+  padding: var(--pad);
   box-shadow:
-    0 0 0 4px var(--blush),
-    0 0 0 6px var(--rose),
-    0 8px 14px rgba(122, 61, 82, 0.25);
+    /* (b) BEVEL: maliwanag sa taas-kaliwa, madilim sa baba-kanan */
+    inset var(--bevel) var(--bevel) 0 rgba(255, 255, 255, 0.95),
+    inset calc(var(--bevel) * -1) calc(var(--bevel) * -1.08) var(--bevel-blur) rgba(120, 58, 80, 0.55),
+    /* manipis na mat ring */
+    0 0 0 var(--mat1) var(--blush),
+    0 0 0 var(--mat2) var(--rose),
+    /* (a) DROP SHADOW: pababa at bahagyang patabi (plum, malinaw) */
+    var(--castx) var(--sh1y) var(--sh1blur) rgba(70, 38, 52, 0.45),
+    calc(var(--castx) * 1.5) var(--sh2y) var(--sh2blur) rgba(70, 38, 52, 0.28);
+  transition: filter 0.2s ease;
 }
+
+/* (c) spotlight-direction/consistency: iisang ilaw sa kisame-gitna —
+   kaliwang pader → anino pakanan, kanang pader → anino pakaliwa.
+   Directional clamp: ang MIN sa clamp() ay ang MAS NEGATIVE na value
+   dahil numeric ang pagkukumpara ni clamp(), hindi magnitude. */
+.hall-wall-left .hall-art { --castx: clamp(22px, 3.2vw, 34px); }
+.hall-wall-right .hall-art { --castx: clamp(-34px, -3.2vw, -22px); }
+
+/* (c) top-light wash: pinakamaliwanag sa TAAS ng kwadro, kumukupas
+   pababa — parang tinatamaan ng spotlight mula sa itaas */
+.hall-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 248, 226, 0.45) 0%,
+    rgba(255, 248, 226, 0.16) 32%,
+    transparent 58%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* (d) atmospheric haze: mas malayo = mas madilim/kupas para lumalim */
+.hall-art-mona,
+.hall-art-d { filter: brightness(0.96) saturate(0.92); }
+.hall-art-b,
+.hall-art-c { filter: brightness(0.92) saturate(0.85); }
+
+.hall-art:hover,
+.hall-art:focus-visible {
+  filter: brightness(1.07);
+  outline: none;
+}
+.hall-art:focus-visible {
+  outline: 0.24vw solid var(--gold);
+  outline-offset: 0.2vw;
+}
+
+/* (1) WALL LIGHT POOL — banayad na warm cream na glow sa likod ng
+   kwadro. WALANG clip-path — ang paglaho ng radial-gradient papuntang
+   transparent MISMO ang soft edge; walang matigas na geometric na
+   gilid kahit saan. Naka-% ang laki (relative sa frame mismo, hindi
+   px/vh), kaya proportional itong lumiliit/lumalaki kasabay ng
+   pintura sa anumang laki ng screen — hindi ito kailanman lalaki nang
+   higit sa larawan. Naka-cap ang opacity sa 0.45 pinakamataas. */
+.hall-art-glowpool {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 178%;
+  height: 188%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  pointer-events: none;
+  /* Ang frame mismo ay sumasakop sa gitnang ~56%/53% ng box na ito —
+     kailangang umabot ang malakas na bahagi ng gradient NANG
+     LAMPAS doon (hindi kumukupas na agad sa 40-70%) para may
+     kapansin-pansing halo sa LABAS ng frame, hindi lang sa likod
+     nito kung saan hindi ito nakikita. */
+  background: radial-gradient(
+    ellipse 90% 92% at center,
+    rgba(255, 248, 230, 0.45) 0%,
+    rgba(255, 244, 220, 0.3) 35%,
+    rgba(255, 244, 220, 0.14) 65%,
+    rgba(255, 244, 220, 0) 100%
+  );
+  /* maliit lang na blur bilang panghuling touch — hindi ito ang
+     gumagawa ng softness (ang gradient fade mismo ang gumagawa niyan) */
+  filter: blur(4px);
+}
+/* ikiling ang pool papuntang gitna ng pasilyo, gaya ng ilaw mula sa
+   isang chandelier/track na nasa gitna ng corridor */
+.hall-wall-left .hall-art-glowpool { left: 56%; }
+.hall-wall-right .hall-art-glowpool { left: 44%; }
+
+/* (2) LIGHT BEAM — WALANG clip-path (iyon ang dahilan ng matigas na
+   gilid dati). Sa halip, isang natural na malambot na oval/radial-
+   gradient na ini-stretch nang patayo gamit ang transform:scaleY() —
+   ang paglabo ng gradient mismo ang bumubuo ng tapered na hugis,
+   walang polygon na anumang oras. Naka-% ang lapad/taas (relative sa
+   frame), naka-scaleY lang ang "haba" — kaya proportional pa rin sa
+   laki ng pintura sa lahat ng screen size, hindi fixed vh/px. */
+.hall-art-beam {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 40%;
+  height: 70%;
+  transform: translateX(-50%) scaleY(2.2);
+  transform-origin: bottom center;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 250, 235, 0.28) 0%,
+    rgba(255, 250, 235, 0.1) 50%,
+    transparent 100%
+  );
+  filter: blur(3px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* cute na bow sa taas ng bawat kwadro at ng lightbox */
+.lightbox-card::before {
+  content: '';
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 38px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 32'%3E%3Cpath d='M18 12 C8 2 -4 4 1 14 C4 21 12 21 18 17 Z' fill='%23e8a7b4' stroke='%23c76b84' stroke-width='2.4'/%3E%3Cpath d='M26 12 C36 2 48 4 43 14 C40 21 32 21 26 17 Z' fill='%23e8a7b4' stroke='%23c76b84' stroke-width='2.4'/%3E%3Ccircle cx='22' cy='14.5' r='5' fill='%23f3cdd3' stroke='%23c76b84' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat center / contain;
+  z-index: 2;
+}
+
+.hall-art::before,
+.hanging-frame-body::before {
+  content: '';
+  position: absolute;
+  top: -1.6vw;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2.9vw;
+  height: 2.1vw;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 32'%3E%3Cpath d='M18 12 C8 2 -4 4 1 14 C4 21 12 21 18 17 Z' fill='%23e8a7b4' stroke='%23c76b84' stroke-width='2.4'/%3E%3Cpath d='M26 12 C36 2 48 4 43 14 C40 21 32 21 26 17 Z' fill='%23e8a7b4' stroke='%23c76b84' stroke-width='2.4'/%3E%3Ccircle cx='22' cy='14.5' r='5' fill='%23f3cdd3' stroke='%23c76b84' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat center / contain;
+  z-index: 2;
+}
+
+.hanging-frame-body { position: relative; }
 
 .hall-art .scene {
   border-radius: 6px;
   border: 1.5px solid var(--rose);
 }
 
-.hall-art-lg { width: 250px; }
-.hall-art-md { width: 190px; }
-.hall-art-sm { width: 145px; }
+.hall-art-lg { width: 23.5vw; }
+.hall-art-md { width: 16.5vw; }
+.hall-art-sm { width: 13.7vw; }
 
-.hall-art-a { left: 90px; top: 14vh; }
-.hall-art-b { left: 975px; top: 26vh; }
-.hall-art-c { left: 1160px; top: 15vh; }
+/* ginintuang renaissance frame para sa Mona piece.
+   Na-measure sa Playwright: mas malalim ang pwesto nito sa pader
+   (left:64.5vw) kaysa sa hall-art-lg, kaya MAS MASAMA ang onscreen
+   scale factor nito (~0.11 kumpara sa ~0.30 ng malapit na frame).
+   Kailangan ng MAS MALAKING authored value dito, hindi mas maliit,
+   para magkapareho ang FINAL onscreen na lakas ng anino. */
+.hall-wall-left .hall-art-gold { --castx: clamp(46px, 6vw, 66px); }
+.hall-art-gold {
+  width: 19.5vw;
+  --border-w: clamp(11px, 1.8vw, 16px);
+  --bevel: clamp(11px, 1.8vw, 17px);
+  --bevel-blur: clamp(9px, 1.5vw, 15px);
+  --sh1y: clamp(38px, 5vw, 58px);
+  --sh1blur: clamp(50px, 6.6vw, 78px);
+  --sh2y: clamp(62px, 8.6vw, 96px);
+  --sh2blur: clamp(80px, 11vw, 130px);
+  background: linear-gradient(150deg, #faf0d6, #e2c793);
+  border: var(--border-w) solid #a9832f;
+  box-shadow:
+    inset var(--bevel) var(--bevel) 0 rgba(255, 250, 224, 0.92),
+    inset calc(var(--bevel) * -1) calc(var(--bevel) * -1.08) var(--bevel-blur) rgba(66, 46, 16, 0.55),
+    0 0 0 clamp(7px, 1.2vw, 12px) #d9b25f,
+    0 0 0 clamp(11px, 1.9vw, 19px) #8a6a24,
+    var(--castx) var(--sh1y) var(--sh1blur) rgba(52, 36, 14, 0.48),
+    calc(var(--castx) * 1.5) var(--sh2y) var(--sh2blur) rgba(52, 36, 14, 0.3);
+}
+
+.hall-art-gold svg {
+  display: block;
+  width: 100%;
+  border: 1.6px solid #a9832f;
+  border-radius: 4px;
+}
+
+.hall-art-a { left: 1.2vw; top: 12vh; }
+.hall-art-mona { left: 64.5vw; top: 13vh; }
+.hall-art-b { left: 86.5vw; top: 10vh; }
+.hall-art-c { left: 90.5vw; top: 42vh; }
+.hall-art-d { left: 65.2vw; top: 52vh; }
 
 /* ── Mga bagay na nakatayo sa pasilyo (3D billboards) ──
    Naka-angkla sa sahig at naka-translateZ sa kanilang pwesto
@@ -516,82 +823,27 @@ button {
 }
 
 .hall-prop-plant-left {
-  left: calc(50% - var(--hallw) / 2 + 22px);
-  width: 170px;
-  transform: translateZ(-300px);
+  left: calc(50% - var(--hallw) / 2 + 1.7vw);
+  width: 13.3vw;
+  transform: translateZ(-23.4vw);
 }
 
 .hall-prop-plant-right {
-  right: calc(50% - var(--hallw) / 2 + 22px);
-  width: 170px;
-  transform: translateZ(-560px);
-}
-
-.hall-prop-table-left {
-  left: calc(50% - var(--hallw) / 2 + 30px);
-  width: 190px;
-  height: 260px;
-  transform: translateZ(-880px);
-}
-
-.hall-prop-table-right {
-  right: calc(50% - var(--hallw) / 2 + 30px);
-  width: 190px;
-  height: 260px;
-  transform: translateZ(-260px);
-}
-
-.prop-table {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-}
-
-.prop-vase {
-  position: absolute;
-  bottom: 132px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 88px;
+  right: calc(50% - var(--hallw) / 2 + 1.7vw);
+  width: 13.3vw;
+  transform: translateZ(-43.8vw);
 }
 
 .hall-prop-plant-end-l {
-  left: calc(50% - clamp(250px, 32vw, 350px) / 2 - 130px);
-  width: 140px;
-  transform: translateZ(-1330px);
+  left: calc(50% - 22vw);
+  width: 11vw;
+  transform: translateZ(-104vw);
 }
 
 .hall-prop-plant-end-r {
-  left: calc(50% + clamp(250px, 32vw, 350px) / 2 - 10px);
-  width: 140px;
-  transform: translateZ(-1330px);
-}
-
-/* chandelier sa gitna ng pasilyo */
-.hall-chandelier {
-  position: absolute;
-  top: calc(var(--hallceil) - 6px);
-  left: 50%;
-  width: 250px;
-  aspect-ratio: 240 / 210;
-  transform: translateX(-50%) translateZ(-600px);
-  pointer-events: none;
-}
-
-.chan-face {
-  position: absolute;
-  inset: 0;
-  display: block;
-}
-
-.chan-face svg {
-  display: block;
-  width: 100%;
-}
-
-.chan-face-cross {
-  transform: rotateY(90deg);
+  left: calc(50% + 11vw);
+  width: 11vw;
+  transform: translateZ(-104vw);
 }
 
 /* mga lampara na nakasabit mula sa kisame */
@@ -599,13 +851,13 @@ button {
   position: absolute;
   top: var(--hallceil);
   left: 50%;
-  width: 84px;
-  transform: translateX(-50%) translateZ(-220px);
+  width: 6.6vw;
+  transform: translateX(-50%) translateZ(-17.2vw);
   pointer-events: none;
 }
 
 .hall-lamp-2 {
-  transform: translateX(-50%) translateZ(-1020px);
+  transform: translateX(-50%) translateZ(-79.7vw);
 }
 
 .hall-lamp svg {
@@ -624,21 +876,19 @@ button {
   );
 }
 
-/* live preview ng hallway sa loob ng bukas na pinto */
+/* live preview ng hallway sa loob ng bukas na pinto.
+   Tamang-laki na pinto: ~31% ng lapad ng bahay (human scale). */
 .outside-door-wrap {
   position: absolute;
-  bottom: 13.5vh;
+  bottom: 12%;
   left: 50%;
   transform: translateX(-50%);
-  width: min(320px, 42vw);
+  width: 15%;
   z-index: 3;
 }
 
 .outside-door-wrap .outside-door {
   position: relative;
-  bottom: auto;
-  left: auto;
-  transform: none;
   width: 100%;
   display: block;
 }
@@ -659,10 +909,10 @@ button {
 .door-preview-inner {
   position: absolute;
   left: 50%;
-  top: 54%;
+  top: 52%;
   width: 100vw;
   height: 100vh;
-  transform: translate(-50%, -50%) scale(0.42);
+  transform: translate(-50%, -50%) scale(0.46);
   transform-origin: center center;
 }
 
@@ -674,7 +924,7 @@ button {
 .hall-back {
   position: absolute;
   left: 50%;
-  bottom: 120px;
+  bottom: 17vh;
   transform: translateX(-50%);
   z-index: 5;
   display: flex;
@@ -682,9 +932,9 @@ button {
   align-items: center;
   background: var(--paper);
   border: 1.8px solid var(--rose-deep);
-  border-radius: 14px;
-  padding: 6px 22px 10px;
-  box-shadow: 0 4px 0 rgba(199, 107, 132, 0.35);
+  border-radius: 1.1vw;
+  padding: 0.45vw 1.7vw 0.8vw;
+  box-shadow: 0 0.3vw 0 rgba(199, 107, 132, 0.35);
   transition: all 0.22s ease;
 }
 
@@ -695,18 +945,189 @@ button {
 }
 
 .hall-back-script {
-  font-size: 1.15rem;
+  font-size: 1.45vw;
   line-height: 1.1;
 }
 
 .hall-back-label {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 1.15vw;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-deep);
 }
+
+/* ── Tuwirang nav para sa touch/mobile (nakatago sa desktop) ── */
+.hall-nav {
+  /* width:100vw = TUNAY na lapad ng screen (ang .hallway ay mas
+     malapad dahil sa 3D corridor at may transform ancestor, kaya
+     hindi umaasa sa left/right:0) */
+  position: fixed;
+  left: 0;
+  bottom: 12vh;
+  width: 100vw;
+  z-index: 33;
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 3vw;
+}
+
+.hall-nav-btn {
+  /* laki sa vw (viewport), hindi porsyento ng container — para
+     tiyak na 2 kada hanay at hindi lumalampas sa gilid */
+  flex: 0 0 42vw;
+  min-width: 0;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 3.3vw;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--berry);
+  background: var(--paper);
+  border: 1.8px solid var(--rose-deep);
+  border-radius: 1.4vw;
+  padding: 2.6vw 1.4vw;
+  box-shadow: 0 0.7vw 0 rgba(199, 107, 132, 0.35);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.hall-nav-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0.2vw 0 rgba(199, 107, 132, 0.35);
+  background: var(--blush);
+}
+
+.hall-nav-out {
+  color: var(--ink-deep);
+}
+
+/* ipakita ang mga button sa touch device o maliit na screen; itago
+   ang solong "Step Back Outside" dahil kasama na ito sa nav */
+@media (hover: none) and (pointer: coarse), (max-width: 900px) {
+  .hall-nav { display: flex; }
+  .hall-back { display: none; }
+}
+
+/* ── Zoom-to-painting: paglapit sa isang kwadro ──────────────── */
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.art-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* itago ang corridor nav habang nakabukas ang zoom */
+.hall-art-open .hall-nav,
+.hall-art-open .hall-back { display: none; }
+
+.art-zoom-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(74, 42, 56, 0.44);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: fade-in 0.4s ease both;
+}
+.art-zoom-closing .art-zoom-backdrop {
+  animation: fade-out 0.48s ease both;
+}
+
+.art-zoom-stage {
+  position: relative;
+  z-index: 1;
+  width: min(78vw, 84vh);
+  max-width: 560px;
+  transform-origin: center center;
+  transition:
+    transform 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.art-zoom-frame {
+  background: linear-gradient(145deg, #fff7f0, #efd4db);
+  border: 0.5vw solid var(--rose-deep);
+  border-radius: 1.2vw;
+  padding: 1.3vw;
+  box-shadow:
+    inset 0.2vw 0.2vw 0 rgba(255, 255, 255, 0.9),
+    inset -0.2vw -0.22vw 0.2vw rgba(122, 61, 82, 0.4),
+    0 0 0 0.5vw var(--blush),
+    0 0 0 0.8vw var(--rose),
+    0 2vw 4.5vw rgba(50, 26, 36, 0.55);
+}
+
+.art-zoom-art {
+  border: 2px solid var(--rose);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 0.3vw 0.8vw rgba(122, 61, 82, 0.35);
+}
+.art-zoom-art .scene {
+  display: block;
+  width: 100%;
+}
+
+.art-zoom-plaque {
+  margin-top: 0.9vw;
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(20px, 2.6vw, 38px);
+  color: var(--rose-deep);
+  line-height: 1.1;
+}
+
+.art-zoom-close {
+  position: absolute;
+  bottom: 5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: clamp(12px, 1.2vw, 17px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--berry);
+  background: var(--paper);
+  border: 1.8px solid var(--rose-deep);
+  border-radius: 999px;
+  padding: 0.7vw 2.2vw;
+  box-shadow: 0 0.4vw 0 rgba(199, 107, 132, 0.4);
+  cursor: pointer;
+  animation: fade-in 0.5s ease both;
+}
+.art-zoom-close:hover { background: var(--blush); }
+.art-zoom-closing .art-zoom-close { animation: fade-out 0.4s ease both; }
+
+@media (max-width: 640px) {
+  .art-zoom-stage { width: min(87vw, 62vh); }
+  .art-zoom-frame {
+    border-width: 1.4vw;
+    border-radius: 3vw;
+    padding: 3.4vw;
+  }
+  .art-zoom-close {
+    bottom: 4vh;
+    font-size: 3.4vw;
+    padding: 2.2vw 6vw;
+  }
+}
+
 
 .reveal {
   animation: rise-in 0.65s ease both;
@@ -720,13 +1141,14 @@ button {
 }
 
 /* ── Brand + hint bar overlays ──────────────────── */
+/* UI chrome sa vw para kasama sa proportional scaling sa zoom */
 .brand {
   position: fixed;
-  top: 14px;
-  left: 22px;
+  top: 1.4vh;
+  left: 1.7vw;
   z-index: 32;
   font-family: 'Great Vibes', cursive;
-  font-size: 1.7rem;
+  font-size: 2.1vw;
   color: var(--berry);
   text-shadow: 0 1px 0 rgba(255, 253, 250, 0.8);
   pointer-events: none;
@@ -735,7 +1157,7 @@ button {
 .hint-bar {
   position: fixed;
   left: 50%;
-  bottom: 18px;
+  bottom: 2vh;
   transform: translateX(-50%);
   z-index: 32;
   display: flex;
@@ -744,26 +1166,26 @@ button {
   gap: 1px;
   background: var(--paper);
   border: 2px solid var(--rose-deep);
-  box-shadow: 0 4px 0 rgba(199, 107, 132, 0.35);
-  padding: 8px 30px;
-  max-width: min(640px, 92vw);
+  box-shadow: 0 0.3vw 0 rgba(199, 107, 132, 0.35);
+  padding: 0.6vw 2.4vw;
+  max-width: 52vw;
   text-align: center;
   clip-path: polygon(
-    12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%,
-    12px 100%, 0 50%
+    0.95vw 0, calc(100% - 0.95vw) 0, 100% 50%, calc(100% - 0.95vw) 100%,
+    0.95vw 100%, 0 50%
   );
 }
 
 .hint-bar-label {
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 1vw;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--ink-deep);
 }
 
 .hint-bar-text {
-  font-size: 0.98rem;
+  font-size: 1.2vw;
   font-style: italic;
   color: var(--ink);
   line-height: 1.4;
@@ -773,7 +1195,7 @@ button {
 .script-line {
   display: block;
   font-family: 'Great Vibes', cursive;
-  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  font-size: 2.2vw;
   font-weight: 400;
   color: var(--rose-deep);
   text-align: center;
@@ -781,7 +1203,7 @@ button {
 
 .script-caption {
   font-family: 'Great Vibes', cursive;
-  font-size: 1.35rem;
+  font-size: 1.7vw;
   color: var(--rose-deep);
   text-align: center;
 }
@@ -808,47 +1230,154 @@ button {
   box-shadow: 0 5px 0 rgba(199, 107, 132, 0.4);
 }
 
-/* ── OUTSIDE: the cottage front, full screen ────── */
+/* ── OUTSIDE: klasikong bahay sa sariling bakuran ── */
 .outside {
   position: relative;
   height: 100vh;
-  min-height: 640px;
   overflow: hidden;
 }
 
-/* pader ng bahay na sakop ang buong screen */
-.outside-wall {
+.outside-sky {
   position: absolute;
-  inset: 0 0 15vh 0;
-  background-color: #fdf1e8;
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      rgba(232, 167, 180, 0.22) 0 3px,
-      transparent 3px 64px
-    ),
-    radial-gradient(circle at 26px 30px, rgba(232, 167, 180, 0.12) 5px, transparent 6px),
-    radial-gradient(circle at 80px 90px, rgba(217, 178, 95, 0.09) 4px, transparent 5px);
-  background-size: 100% 64px, 130px 130px, 170px 170px;
+  inset: 0 0 22vh 0;
+  background:
+    radial-gradient(ellipse 40% 30% at 84% 10%, rgba(247, 233, 184, 0.55), transparent),
+    linear-gradient(#fbe7ee 0%, #f9dde7 60%, #f3d3c9 100%);
 }
 
-.outside-roof {
+/* kawaii na araw na may mukha */
+.outside-sun {
   position: absolute;
-  top: 0;
+  top: 5vh;
+  right: 6.5vw;
+  width: 7.5vw;
+  height: 7.5vw;
+  filter: drop-shadow(0 0 2.5vw rgba(236, 210, 143, 0.8));
+  animation: sun-bob 6s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes sun-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-0.6vw) rotate(3deg); }
+}
+
+/* mga ulap na dahan-dahang gumagalaw */
+.outside-cloud {
+  position: absolute;
+  z-index: 0;
+  animation: cloud-drift 34s ease-in-out infinite alternate;
+}
+
+.outside-cloud-1 { top: 7vh; left: 10vw; width: 12vw; }
+.outside-cloud-2 { top: 18vh; left: 44vw; width: 9vw; animation-delay: -12s; }
+.outside-cloud-3 { top: 5vh; left: 64vw; width: 14vw; animation-delay: -22s; }
+
+@keyframes cloud-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(6vw); }
+}
+
+/* mga ibong lumilipad sa langit */
+.outside-bird {
+  position: absolute;
+  z-index: 1;
+  width: 3.2vw;
+  pointer-events: none;
+}
+
+.outside-bird svg { width: 100%; height: auto; }
+
+.outside-bird-1 {
+  top: 12vh;
+  animation: bird-fly-lr 26s linear infinite;
+}
+
+.outside-bird-2 {
+  top: 22vh;
+  width: 2.3vw;
+  animation: bird-fly-lr 34s linear infinite;
+  animation-delay: -14s;
+}
+
+@keyframes bird-fly-lr {
+  0% { transform: translateX(-8vw) translateY(0); }
+  25% { transform: translateX(24vw) translateY(-2vh); }
+  50% { transform: translateX(56vw) translateY(1vh); }
+  75% { transform: translateX(82vw) translateY(-1.5vh); }
+  100% { transform: translateX(108vw) translateY(0.5vh); }
+}
+
+/* marahang pag-ugoy ng puno */
+.tree-sway {
+  animation: tree-sway 7s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes tree-sway {
+  0%, 100% { rotate: -1.2deg; }
+  50% { rotate: 1.2deg; }
+}
+
+/* malalayong burol sa horizon para may lalim */
+.outside-hills {
+  position: absolute;
   left: 0;
   right: 0;
-  height: 9vh;
-  min-height: 56px;
+  bottom: 19vh;
+  height: 13vh;
+  z-index: 0;
+  background:
+    radial-gradient(58% 100% at 18% 100%, #ccdcb6 0 62%, transparent 63%),
+    radial-gradient(46% 88% at 55% 100%, #c3d5ab 0 62%, transparent 63%),
+    radial-gradient(52% 95% at 88% 100%, #cfdeba 0 62%, transparent 63%);
+  opacity: 0.85;
+}
+
+/* bakod sa likod ng bakuran, tumatakbo sa buong lote */
+.outside-fence {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  bottom: calc(19vh - 0.4vw);
+  height: 4vw;
+  z-index: 1;
+}
+
+/* ang bahay mismo — proportional sa viewport para pare-pareho
+   ang kompositsyon kahit anong zoom */
+.outside-house {
+  position: absolute;
+  bottom: 8.5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68vw;
   z-index: 2;
 }
 
-.outside-sign {
+.house-body {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 18px 22px rgba(95, 66, 56, 0.28));
+}
+
+/* nakasabit sa eave sa kanang bahagi ng pader */
+.house-sign {
   position: absolute;
-  top: 7vh;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(400px, 46vw);
-  z-index: 3;
+  top: 44%;
+  left: 63%;
+  width: 34%;
+  z-index: 2;
+}
+
+.house-sign.swing {
+  transform: none;
+  animation: sign-swing 5s ease-in-out infinite;
+}
+
+@keyframes sign-swing {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
 }
 
 @keyframes swing {
@@ -862,12 +1391,8 @@ button {
 }
 
 .outside-door {
-  position: absolute;
-  bottom: 13.5vh;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(320px, 42vw);
-  z-index: 3;
+  display: block;
+  width: 100%;
   cursor: pointer;
   transition: filter 0.25s ease;
 }
@@ -895,14 +1420,16 @@ button {
   transform: perspective(900px) rotateY(84deg);
 }
 
+/* bintana sa kaliwang pakpak ng galerya — may sumisilip na bunny sa hover */
 .outside-window {
   position: absolute;
-  bottom: 36vh;
-  left: 7vw;
-  width: min(260px, 23vw);
+  bottom: 22%;
+  left: 9%;
+  width: 17.5%;
   z-index: 3;
   cursor: pointer;
   transition: filter 0.25s ease;
+  overflow: visible;
 }
 
 .outside-window:hover,
@@ -911,27 +1438,48 @@ button {
   outline: none;
 }
 
-.outside-arch {
+/* ang bunny na sumisilip mula sa kaliwang gilid ng bintana */
+.window-peek {
+  transform: translate(-52px, 26px);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.25s ease;
+}
+
+.outside-window:hover .window-peek,
+.outside-window:focus-visible .window-peek {
+  transform: translate(-14px, 0);
+  opacity: 1;
+}
+
+/* garden gate — KATABI ng bahay sa damuhan, hindi sa pader */
+.outside-gate-wrap {
   position: absolute;
-  bottom: 13.5vh;
-  right: 5vw;
-  width: min(250px, 22vw);
-  z-index: 3;
+  bottom: 12vh;
+  right: 6vw;
+  width: 16vw;
+  z-index: 2;
+}
+
+.outside-arch {
+  display: block;
+  width: 100%;
   cursor: pointer;
+  filter: drop-shadow(0 12px 16px rgba(95, 66, 56, 0.3));
   transition: filter 0.25s ease;
 }
 
 .outside-arch:hover,
 .outside-arch:focus-visible {
-  filter: drop-shadow(0 0 14px rgba(217, 178, 95, 0.65));
+  filter: drop-shadow(0 12px 16px rgba(95, 66, 56, 0.3))
+    drop-shadow(0 0 14px rgba(217, 178, 95, 0.7));
   outline: none;
 }
 
 .outside-mailbox {
   position: absolute;
   bottom: 13vh;
-  left: calc(50% - min(320px, 42vw) / 2 - 110px);
-  width: 88px;
+  left: 61vw;
+  width: 5.5vw;
   z-index: 3;
   cursor: pointer;
   transition: filter 0.25s ease;
@@ -945,83 +1493,1095 @@ button {
 
 .outside-tree {
   position: absolute;
-  bottom: 11vh;
-  left: -44px;
-  width: min(250px, 22vw);
+  bottom: 13vh;
+  left: 52vw;
+  width: 15vw;
   z-index: 2;
   pointer-events: none;
 }
 
+/* mga bulaklak na bush sa paligid ng bakuran */
+.outside-bush {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 8px rgba(95, 66, 56, 0.22));
+}
+
+.outside-bush-1 {
+  bottom: 12vh;
+  left: 2vw;
+  width: 12vw;
+}
+
+.outside-bush-2 {
+  bottom: 12.5vh;
+  left: 66vw;
+  width: 11vw;
+}
+
+.outside-bush-3 {
+  bottom: 11.5vh;
+  right: 20.5vw;
+  width: 12.5vw;
+}
+
+.outside-bush-4 {
+  bottom: 11vh;
+  right: 0.5vw;
+  width: 10vw;
+}
+
 .outside-spark { position: absolute; z-index: 2; }
-.outside-spark-1 { top: 22vh; right: 30vw; }
-.outside-spark-2 { top: 30vh; left: 30vw; }
+.outside-spark-1 { top: 14vh; right: 30vw; }
+.outside-spark-2 { top: 24vh; left: 40vw; }
+.outside-spark-3 { top: 33vh; left: 57vw; }
+
+/* basket at wateringcan sa damuhan — karagdagang dekorasyon */
+.outside-basket {
+  position: absolute;
+  left: 9vw;
+  bottom: 2vh;
+  width: 5.2vw;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgba(95, 66, 56, 0.22));
+}
+
+.outside-can {
+  position: absolute;
+  right: 13vw;
+  bottom: 4vh;
+  width: 5vw;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgba(95, 66, 56, 0.22));
+}
 
 .outside-butterfly {
   position: absolute;
-  top: 34vh;
-  right: 26vw;
+  top: 30vh;
+  right: 28vw;
+  z-index: 3;
+}
+
+.outside-butterfly-2 {
+  position: absolute;
+  top: 16vh;
+  left: 30vw;
   z-index: 3;
 }
 
 /* damuhan sa ibaba */
+/* ── malago at mabulaklak na damuhan sa harap ng templo ── */
 .outside-ground {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 15vh;
-  min-height: 88px;
-  background: linear-gradient(#b9cba3 0%, #a3b98c 40%, #8fa878 100%);
-  z-index: 2;
+  height: 22vh;
+  min-height: 130px;
+  background: linear-gradient(#cbdcb0 0%, #b4d08f 45%, #9fc07c 100%);
+  z-index: 1;
 }
 
+/* scalloped na damo sa itaas na gilid */
 .outside-ground::before {
   content: '';
   position: absolute;
-  top: -7px;
+  top: -1.1vw;
   left: 0;
   right: 0;
-  height: 14px;
-  background-image: radial-gradient(circle at 8px 0px, #b9cba3 7px, transparent 8px);
-  background-size: 16px 14px;
+  height: 1.6vw;
+  background-image: radial-gradient(circle at 0.9vw 100%, #cbdcb0 0.9vw, transparent 0.98vw);
+  background-size: 1.8vw 1.6vw;
   background-repeat: repeat-x;
 }
 
+/* ── Greek na eskultura at plaka sa plaza ── */
+.outside-urn {
+  position: absolute;
+  bottom: 6vh;
+  width: 7.5vw;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 10px rgba(95, 66, 56, 0.22));
+}
+.outside-urn svg { width: 100%; height: auto; display: block; }
+.outside-urn-l { left: 8vw; }
+.outside-urn-r { right: 8vw; }
+
+.outside-stele {
+  position: absolute;
+  bottom: 6vh;
+  left: 22vw;
+  width: 5.4vw;
+  z-index: 3;
+  cursor: pointer;
+  transition: filter 0.25s ease;
+  filter: drop-shadow(0 8px 8px rgba(95, 66, 56, 0.2));
+}
+.outside-stele:hover,
+.outside-stele:focus-visible {
+  filter: drop-shadow(0 0 12px rgba(217, 178, 95, 0.7));
+  outline: none;
+}
+
+.outside-catpeek {
+  position: absolute;
+  bottom: 11.5vh;
+  left: 27vw;
+  width: 6vw;
+  padding: 0;
+  border: none;
+  background: none;
+  z-index: 4;
+  cursor: pointer;
+  transition: filter 0.25s ease;
+}
+.outside-catpeek svg { width: 100%; height: auto; display: block; }
+.outside-catpeek:hover,
+.outside-catpeek:focus-visible {
+  filter: drop-shadow(0 0 12px rgba(217, 178, 95, 0.7));
+  outline: none;
+}
+
+.outside-visitor-bunny {
+  position: absolute;
+  bottom: 10.5vh;
+  right: 28vw;
+  width: 4vw;
+  z-index: 4;
+  pointer-events: none;
+}
+.outside-visitor-bunny svg { width: 100%; height: auto; display: block; }
+
+/* ── Cottagecore deco: shared sizing + galaw ── */
+.deco { position: absolute; pointer-events: none; }
+.deco svg { width: 100%; height: auto; display: block; }
+
+@keyframes balloon-bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-1.6vh) rotate(3deg); }
+}
+.balloon-bob { animation: balloon-bob 7s ease-in-out infinite; }
+
+@keyframes heart-drift {
+  0% { transform: translateY(0) rotate(-8deg); opacity: 0; }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.85; }
+  100% { transform: translateY(-7vh) rotate(8deg); opacity: 0; }
+}
+.heart-drift { animation: heart-drift 9s ease-in-out infinite; }
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1vh); }
+}
+.float-soft { animation: float-soft 8s ease-in-out infinite; }
+
+@keyframes bunting-sway {
+  0%, 100% { transform: translateY(0) rotate(-0.4deg); }
+  50% { transform: translateY(0.4vh) rotate(0.4deg); }
+}
+.bunting-sway { animation: bunting-sway 6s ease-in-out infinite; transform-origin: top center; }
+
+@keyframes bee-buzz {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(2vw, -1.5vh) rotate(6deg); }
+  50% { transform: translate(4vw, 0.5vh) rotate(-4deg); }
+  75% { transform: translate(1.5vw, 1.5vh) rotate(5deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+.bee-buzz { animation: bee-buzz 9s ease-in-out infinite; }
+
+/* langit */
+.outside-bunting { top: 0; left: -2vw; width: 104vw; z-index: 5; }
+/* buong-lapad na bahaghari — umaabot sa magkabilang gilid ng screen */
+.outside-rainbow { top: 3vh; left: 50%; transform: translateX(-50%); width: 108vw; z-index: 0; }
+
+.outside-cloud-4 { top: 30vh; left: 6vw; width: 11vw; animation-delay: -6s; }
+.outside-cloud-5 { top: 25vh; right: 8vw; width: 12vw; animation-delay: -18s; }
+
+.outside-balloon { z-index: 1; }
+.outside-balloon-1 { top: 15vh; left: 20vw; width: 4vw; }
+.outside-balloon-2 { top: 9vh; right: 16vw; width: 3.2vw; animation-delay: -3s; }
+.outside-balloon-3 { top: 27vh; right: 27vw; width: 2.8vw; animation-delay: -5s; }
+
+.outside-bird-3 { top: 17vh; width: 2.6vw; animation: bird-fly-lr 30s linear infinite; animation-delay: -8s; }
+
+.outside-spark-4 { top: 20vh; right: 20vw; }
+.outside-spark-5 { top: 40vh; right: 12vw; }
+
+.outside-heart { z-index: 3; }
+.outside-heart-1 { top: 31vh; left: 16vw; width: 1.8vw; }
+.outside-heart-2 { top: 22vh; right: 23vw; width: 1.4vw; animation-delay: -3s; }
+.outside-heart-3 { top: 44vh; left: 24vw; width: 1.5vw; animation-delay: -5s; }
+.outside-heart-4 { top: 15vh; left: 40vw; width: 1.3vw; animation-delay: -7s; }
+
+.outside-butterfly-3 { position: absolute; top: 42vh; left: 20vw; z-index: 3; }
+
+/* nakadikit sa gusali (relative sa .outside-house) */
+.outside-facade-garland { top: 30.5%; left: 5%; width: 90%; z-index: 4; }
+.outside-vine { bottom: 5%; width: 22%; z-index: 4; }
+.outside-vine-l { left: -3%; }
+.outside-vine-r { right: -3%; transform: scaleX(-1); }
+.outside-pot { bottom: 12%; width: 8.5%; z-index: 4; }
+.outside-pot-l { left: 31%; }
+.outside-pot-r { right: 31%; }
+
+/* plaza */
+.outside-bush { bottom: 2vh; width: 14vw; z-index: 2; filter: drop-shadow(0 8px 8px rgba(95, 66, 56, 0.2)); }
+.outside-bush-l { left: 0.5vw; }
+.outside-bush-r { right: 0.5vw; }
+
+.outside-flower { z-index: 3; }
+.outside-flower-1 { bottom: 9vh; left: 12vw; width: 2vw; }
+.outside-flower-2 { bottom: 5vh; left: 18vw; width: 2.2vw; }
+.outside-flower-3 { bottom: 11vh; right: 13vw; width: 1.8vw; }
+.outside-flower-4 { bottom: 4vh; right: 19vw; width: 2.2vw; }
+.outside-flower-5 { bottom: 3vh; left: 30vw; width: 1.6vw; }
+.outside-flower-6 { bottom: 3.5vh; right: 30vw; width: 2vw; }
+
+.outside-mushroom { z-index: 3; }
+.outside-mushroom-1 { bottom: 6vh; left: 21vw; width: 2.6vw; }
+.outside-mushroom-2 { bottom: 8vh; right: 16vw; width: 2.2vw; }
+.outside-mushroom-3 { bottom: 3vh; left: 8vw; width: 3vw; }
+
+.outside-basket { bottom: 4vh; right: 9vw; width: 5vw; z-index: 3; filter: drop-shadow(0 6px 6px rgba(95, 66, 56, 0.2)); }
+
+.outside-sleepy-bunny { bottom: 3vh; left: 15vw; width: 6vw; z-index: 3; }
+.outside-ground-bird { bottom: 7vh; right: 24vw; width: 3vw; z-index: 3; }
+.outside-bee { bottom: 17vh; left: 31vw; width: 3vw; z-index: 4; }
+
+/* dagdag na masayang langit */
+.outside-happycloud { z-index: 1; }
+.outside-happycloud-1 { top: 9vh; left: 9vw; width: 13vw; }
+.outside-happycloud-2 { top: 31vh; right: 6vw; width: 12vw; animation-delay: -4s; }
+
+.outside-balloon-4 { top: 21vh; left: 33vw; width: 3vw; animation-delay: -6s; }
+
+.outside-star { z-index: 2; }
+.outside-star-1 { top: 12vh; left: 47vw; width: 2vw; }
+.outside-star-2 { top: 33vh; right: 31vw; width: 1.7vw; animation-delay: -2s; }
+.outside-star-3 { top: 25vh; left: 11vw; width: 1.6vw; animation-delay: -4s; }
+
+.outside-heart-5 { top: 37vh; right: 40vw; width: 1.4vw; animation-delay: -6s; }
+
+/* hanay ng damo sa buong harapan */
+.outside-tuft { bottom: 0.5vh; width: 6vw; z-index: 3; }
+.outside-tuft-1 { left: 2vw; }
+.outside-tuft-2 { left: 13vw; width: 5vw; }
+.outside-tuft-3 { left: 24vw; }
+.outside-tuft-4 { left: 46vw; width: 5.5vw; }
+.outside-tuft-5 { right: 24vw; }
+.outside-tuft-6 { right: 13vw; width: 5vw; }
+.outside-tuft-7 { right: 2vw; }
+
+/* dagdag na pampuno ng gitnang langit */
+.outside-hab { top: 19vh; right: 25vw; width: 7vw; z-index: 1; }
+.outside-cloud-6 { top: 13vh; left: 44vw; width: 9vw; }
+.outside-happycloud-3 { top: 24vh; left: 29vw; width: 10vw; animation-delay: -6s; }
+.outside-bird-4 { top: 21vh; width: 2.4vw; animation: bird-fly-lr 32s linear infinite; animation-delay: -4s; }
+.outside-bird-5 { top: 26vh; width: 2vw; animation: bird-fly-lr 27s linear infinite; animation-delay: -15s; }
+.outside-spark-6 { top: 16vh; left: 32vw; }
+.outside-star-4 { top: 18vh; right: 40vw; width: 1.8vw; animation-delay: -3s; }
+.outside-heart-6 { top: 34vh; left: 44vw; width: 1.5vw; animation-delay: -4s; }
+
+/* dagdag na halaman/hayop sa damuhan */
+.outside-mushroom-4 { bottom: 9vh; right: 21vw; width: 2.3vw; }
+.outside-tulip { z-index: 3; }
+.outside-tulip-1 { bottom: 4vh; left: 23vw; width: 2.5vw; }
+.outside-tulip-2 { bottom: 6vh; right: 22vw; width: 2.3vw; }
+.outside-tulip-3 { bottom: 3vh; left: 33vw; width: 2vw; }
+.outside-flower-7 { bottom: 7vh; right: 27vw; width: 1.8vw; }
+.outside-ladybug { bottom: 5vh; left: 19vw; width: 1.8vw; z-index: 3; }
+.outside-hop-bunny { bottom: 8vh; right: 31vw; width: 3.6vw; z-index: 3; }
+
 .outside-path {
   position: absolute;
-  bottom: 0;
-  left: 50%;
+  bottom: 2vh;
+  left: 31vw;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
-  gap: 5px;
-  padding-bottom: 6px;
+  gap: 0.35vw;
 }
+
+/* batong daanan pahalang papunta sa garden gate */
+.outside-path2 {
+  position: absolute;
+  bottom: 6.5vh;
+  left: 38vw;
+  right: 14vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.path2-stone {
+  width: 2.7vw;
+  height: 0.95vw;
+  background: #e5d8c8;
+  border: 2px solid #bfa98f;
+  border-radius: 50%;
+}
+
+.path2-stone:nth-child(odd) { transform: translateY(-0.4vw) rotate(-4deg); }
+.path2-stone:nth-child(even) { transform: translateY(0.3vw) rotate(5deg); }
+
+/* mga bulaklak na nakakalat sa damuhan */
+.grass-flower {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  height: auto;
+}
+
+.grass-flower-1 { bottom: 9vh; left: 22vw; width: 1.7vw; }
+.grass-flower-2 { bottom: 4vh; left: 44vw; width: 1.4vw; }
+.grass-flower-3 { bottom: 12vh; left: 58vw; width: 1.3vw; }
+.grass-flower-4 { bottom: 3.5vh; left: 84vw; width: 1.5vw; }
+.grass-flower-5 { bottom: 10vh; left: 70vw; width: 1.2vw; }
 
 .path-stone {
   background: #e5d8c8;
   border: 2px solid #bfa98f;
   border-radius: 50%;
-  height: 17px;
 }
 
-.path-stone:nth-child(1) { width: 130px; height: 24px; }
-.path-stone:nth-child(2) { width: 104px; height: 21px; }
-.path-stone:nth-child(3) { width: 84px; height: 18px; }
-.path-stone:nth-child(4) { width: 66px; height: 15px; }
-.path-stone:nth-child(5) { width: 50px; height: 13px; }
+.path-stone:nth-child(1) { width: 8vw; height: 1.5vw; }
+.path-stone:nth-child(2) { width: 6.5vw; height: 1.3vw; }
+.path-stone:nth-child(3) { width: 5.2vw; height: 1.15vw; }
+.path-stone:nth-child(4) { width: 4.1vw; height: 0.95vw; }
+.path-stone:nth-child(5) { width: 3.1vw; height: 0.8vw; }
 
 .outside-kitty {
   position: absolute;
-  bottom: 7vh;
-  left: calc(50% + min(180px, 24vw));
+  bottom: 10vh;
+  left: 37vw;
+  width: 6vw;
+  height: auto;
+  z-index: 3;
 }
 
-.outside-bunny { position: absolute; }
-.outside-bunny-1 { bottom: 6vh; left: 16vw; }
-.outside-bunny-2 { bottom: 3vh; left: 36vw; }
-.outside-bunny-3 { bottom: 8vh; right: 30vw; }
+.outside-bunny { position: absolute; z-index: 3; height: auto; }
+.outside-bunny-1 { bottom: 7vh; left: 76vw; width: 4.4vw; }
+.outside-bunny-2 { bottom: 3vh; left: 30vw; width: 3vw; }
+
+/* mga kunehong TUMATAKBO sa damuhan */
+.bunny-runner {
+  position: absolute;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.bunny-runner svg {
+  height: auto;
+}
+
+.bunny-runner-1 svg { width: 6vw; }
+.bunny-runner-2 svg { width: 4.2vw; }
+
+.bunny-runner-1 {
+  bottom: 4.5vh;
+  animation: run-lr 17s linear infinite;
+}
+
+.bunny-runner-2 {
+  bottom: 11vh;
+  animation: run-rl 12s linear infinite;
+}
+
+.bunny-runner-2 svg {
+  transform: scaleX(-1);
+}
+
+@keyframes run-lr {
+  0% { transform: translateX(-16vw); }
+  100% { transform: translateX(112vw); }
+}
+
+@keyframes run-rl {
+  0% { transform: translateX(112vw); }
+  100% { transform: translateX(-16vw); }
+}
+
+/* pagbagsak-angat ng katawan habang tumatakbo */
+.run-bob {
+  animation: run-bob 0.45s ease-in-out infinite alternate;
+}
+
+.run-bob-late {
+  animation-delay: 0.2s;
+}
+
+@keyframes run-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+.bunny-runner-2 .run-bob {
+  animation-name: run-bob-flip;
+}
+
+@keyframes run-bob-flip {
+  from { transform: scaleX(-1) translateY(0); }
+  to { transform: scaleX(-1) translateY(-10px); }
+}
+
+/* ── ROOM3D: tunay na 3D na kwarto, kapareho ng hallway ──
+   Isang saradong kahon (box) sa halip na mahabang pasilyo: may
+   sahig, kisame, at tatlong pader (likod, kaliwa, kanan) na
+   umaabot ng kaunti PALAMPAS sa z=0 (--room-buf) at hanggang sa
+   likod na pader (--room-depth) — nagbibigay ito ng buffer para
+   hindi kumikita ang background kahit lumingon nang husto ang
+   mouse-look camera (parehong pattern na na-verify sa hallway). */
+.room3d {
+  --roomw: 92vw;
+  --roomd: 55vw;
+  --roombuf: 78vw;
+  --roomceil: 15vh;
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: #cfa088;
+  touch-action: none;
+}
+
+.room3d-viewport {
+  position: absolute;
+  inset: 0;
+  perspective: 58vw;
+  perspective-origin: 50% 46%;
+}
+
+.room3d-camera {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease-out;
+  pointer-events: none;
+}
+
+.room3d-plane {
+  position: absolute;
+}
+
+.room3d-floor {
+  left: calc(50% - var(--roomw) / 2);
+  width: var(--roomw);
+  bottom: 0;
+  height: calc(var(--roombuf) + var(--roomd));
+  transform-origin: bottom center;
+  transform: translateZ(var(--roombuf)) rotateX(90deg);
+  pointer-events: none;
+}
+
+.room3d-ceiling {
+  left: calc(50% - var(--roomw) / 2);
+  width: var(--roomw);
+  top: var(--roomceil);
+  height: calc(var(--roombuf) + var(--roomd));
+  transform-origin: top center;
+  transform: translateZ(var(--roombuf)) rotateX(-90deg);
+  pointer-events: none;
+}
+
+.room3d-wall {
+  top: var(--roomceil);
+  height: calc(100vh - var(--roomceil) + 4vh);
+}
+
+.room3d-wall-back {
+  left: calc(50% - var(--roomw) / 2);
+  width: var(--roomw);
+  transform: translateZ(calc(-1 * var(--roomd)));
+}
+
+.room3d-wall-left {
+  left: calc(50% - var(--roomw) / 2);
+  width: calc(var(--roombuf) + var(--roomd));
+  transform-origin: left center;
+  transform: translateZ(var(--roombuf)) rotateY(90deg);
+}
+
+.room3d-wall-right {
+  right: calc(50% - var(--roomw) / 2);
+  width: calc(var(--roombuf) + var(--roomd));
+  transform-origin: right center;
+  transform: translateZ(var(--roombuf)) rotateY(-90deg);
+}
+
+/* mga interactive na elemento sa loob ng room3d-camera —
+   pointer-events:none ang camera mismo, kaya tahasang buksan
+   dito ang mga pinto at frame */
+.room3d .exit-door,
+.room3d .hanging-frame {
+  pointer-events: auto;
+}
+
+/* wallpaper + sahig + kisame na dating gamit — inilipat lang
+   dito para magamit ng room3d-wall-back/left/right */
+.room3d-wallpaper-gallery {
+  background-color: #fbeee6;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(232, 167, 180, 0.16) 0 46px, transparent 46px 92px),
+    radial-gradient(circle at 23px 30px, rgba(199, 107, 132, 0.14) 4px, transparent 5px);
+  background-size: 92px 100%, 92px 84px;
+}
+
+.room3d-wallpaper-kitty {
+  background-color: #fbe3ea;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(232, 167, 180, 0.28) 0 40px, transparent 40px 80px),
+    radial-gradient(circle at 20px 24px, rgba(199, 107, 132, 0.2) 5px, transparent 6px),
+    radial-gradient(circle at 60px 64px, rgba(217, 178, 95, 0.16) 3.6px, transparent 4.6px);
+  background-size: 80px 100%, 80px 80px, 80px 80px;
+}
+
+.room3d-baseboard {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 15%;
+  background:
+    repeating-linear-gradient(90deg, rgba(199, 107, 132, 0.16) 0 4px, transparent 4px 90px),
+    #fdf1e8;
+  border-top: 0.45vw solid var(--rose);
+  pointer-events: none;
+}
+
+.room3d-floor-wood {
+  background:
+    repeating-linear-gradient(90deg, rgba(95, 66, 56, 0.16) 0 3px, transparent 3px 8.6vw),
+    linear-gradient(#dcb39f 0%, #cfa088 55%, #c08b70 100%);
+}
+
+.room3d-ceiling-plain {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 253, 250, 0.5), transparent 60%), #f3e3da;
+}
+
+/* rug na nakalatag sa sahig (relative sa sarili nitong 3D box) */
+.room3d-rug {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46%;
+  height: 60%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at center, var(--blush) 0 38%, var(--paper-deep) 38% 58%, var(--rose) 58% 78%, var(--paper-deep) 78%);
+  border: 0.2vw solid var(--rose-deep);
+  opacity: 0.95;
+}
+
+/* ── Back-wall na laman (title, frames, sconces) ─── */
+.room3d-title {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 2.6vw;
+  font-style: italic;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.room3d-garland {
+  position: absolute;
+  top: 1%;
+  left: 8%;
+  width: 84%;
+  height: 4vw;
+  pointer-events: none;
+  filter: drop-shadow(0 0.4vw 0.3vw rgba(122, 61, 82, 0.25));
+}
+
+.room3d-back-frames {
+  position: absolute;
+  top: 24%;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.room3d-frame-spot { display: block; }
+.room3d-back-frames .hanging-frame { width: 15vw; }
+
+.room3d-sconce {
+  position: absolute;
+  top: 20%;
+  width: 3vw;
+  pointer-events: none;
+  filter: drop-shadow(0.2vw 0.35vw 0.3vw rgba(122, 61, 82, 0.28));
+}
+
+.room3d-sconce-back-l { left: 3%; }
+.room3d-sconce-back-r { right: 3%; }
+
+/* ── Side-wall na laman (pinto, bintana, halaman) ── */
+.room3d-exit {
+  position: absolute;
+  bottom: 0;
+  width: 14vw;
+  cursor: pointer;
+  transition: filter 0.25s ease;
+}
+
+.room3d-exit:hover,
+.room3d-exit:focus-visible {
+  filter: drop-shadow(0 0 0.6vw rgba(217, 178, 95, 0.7));
+  outline: none;
+}
+
+.room3d-exit-left { left: 93vw; }
+
+.room3d-window {
+  position: absolute;
+  top: 22%;
+  width: 13vw;
+  pointer-events: none;
+}
+
+.room3d-window-right { left: 40vw; }
+
+.room3d-plant {
+  position: absolute;
+  bottom: 0;
+  width: 8vw;
+  aspect-ratio: 110 / 150;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  filter: drop-shadow(0 0.5vw 0.4vw rgba(95, 66, 56, 0.28));
+}
+
+.room3d-plant .prop-face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.room3d-plant-left-near { left: 86vw; }
+.room3d-plant-right-far { left: 8vw; }
+
+.room3d-frame-spot-left,
+.room3d-frame-spot-right {
+  position: absolute;
+  top: 26%;
+}
+
+.room3d-frame-spot-left { left: 113vw; }
+.room3d-frame-spot-right { left: 18vw; }
+
+.room3d-wall-left .hanging-frame,
+.room3d-wall-right .hanging-frame {
+  width: 13vw;
+}
+
+/* kuneho/pusa na nakatira sa kwarto — billboard sa gitna */
+.room3d-resident-spot {
+  position: absolute;
+  bottom: 0;
+  left: 62%;
+  transform: translateZ(-22vw);
+}
+
+.room3d-resident-spot svg {
+  display: block;
+  width: 7vw;
+  height: auto;
+}
+
+.room3d-resident-kitty {
+  left: 58%;
+  transform: translateZ(-18vw);
+}
+
+.room3d-resident-kitty svg {
+  width: 8.5vw;
+}
+
+/* ── Kitty Parlor extras ────────────────────────── */
+/* mas maliit at bilog na hugis — ang lumang 16%x3.4vw na sukat ay
+   gawa noong flat 2D pa ang kwarto; sa 3D perspective ngayon,
+   sobrang haba/manipis ang dating nito, kaya pinaliit at pinabilog */
+.kitty-cushion {
+  position: absolute;
+  left: 60%;
+  bottom: 66%;
+  width: 9%;
+  height: 4vw;
+  background: var(--rose);
+  border: 2.6px solid var(--rose-deep);
+  border-radius: 50%;
+}
+
+.kitty-shelf {
+  position: absolute;
+  top: 8%;
+  right: 4%;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 8px 14px 6px;
+  background: var(--wood);
+  border: 2.6px solid var(--rose-deep);
+  border-radius: 8px;
+  box-shadow: 0 5px 0 rgba(199, 107, 132, 0.35);
+  z-index: 2;
+}
+
+.kitty-shelf svg {
+  width: 2vw;
+  height: auto;
+}
+
+.room3d-yarn {
+  position: absolute;
+  bottom: 0;
+  width: 2.6vw;
+  pointer-events: none;
+}
+
+.room3d-yarn-1 { left: 70vw; }
+.room3d-yarn-2 { left: 15vw; }
+
+.room3d-flower-crown {
+  position: absolute;
+  top: 58%;
+  left: 60vw;
+  width: 6vw;
+  pointer-events: none;
+}
+
+/* ── Karagdagang dekorasyon: corner vine, mesa ──
+   Direktang anak ng room3d-camera (kapareho ng resident-spot),
+   kaya sariling translateZ ang nagtatakda ng lalim nila. */
+.room3d-corner-vine {
+  position: absolute;
+  top: -1%;
+  width: 6.6vw;
+  pointer-events: none;
+  opacity: 0.92;
+  z-index: 1;
+}
+
+.room3d-corner-vine-l { left: -0.5%; }
+.room3d-corner-vine-r { right: -0.5%; transform: scaleX(-1); }
+
+.room3d-hanging-vine {
+  position: absolute;
+  top: 0;
+  width: 4.4vw;
+  pointer-events: none;
+}
+
+/* vw units (hindi %) — ang left/right wall ay 133vw ang lapad,
+   at ang eksaktong lalim (translateZ) nito ay depende sa vw
+   position, kaya dapat nasa "ligtas" na saklaw (~60-90vw) para
+   hindi ito masyadong malapit sa camera (nagiging baluktot at
+   sobrang laki/nakalabas sa screen kapag lampas sa saklaw) */
+.room3d-hanging-vine-l { left: 68vw; }
+.room3d-hanging-vine-r { left: 65vw; }
+
+/* mesa + vase — nakatayo sa sahig bilang sariling 3D billboard */
+.room3d-side-table {
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 9.5vw;
+  height: 13.4vw;
+  transform: translateZ(-9vw);
+  pointer-events: none;
+}
+
+.room3d-side-table-img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+.room3d-side-vase {
+  position: absolute;
+  bottom: 7.4vw;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4.6vw;
+  height: auto;
+}
+
+/* basket na nakalatag sa tabi ng rug — ang floor ay rotateX(90deg)
+   na plane, kaya ang "bottom%" nito ay lalim (hindi literal na
+   pwesto sa ibaba), kailangan nasa 60-80% saklaw para makita
+   (tulad ng mga room3d-ground-* sa hardin) */
+.room3d-basket {
+  position: absolute;
+  bottom: 70%;
+  left: 74%;
+  width: 6vw;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0.4vw 0.4vw rgba(95, 66, 56, 0.25));
+}
+
+/* ── BUNNY GARDEN: bukas na 3D outdoor space ─────── */
+/* mas mataas na roomceil = mas maliit na bahagi ng kisame ang
+   nakikita — hindi na sya parang "takip ng kahon" sa ulo mo,
+   dahil ang mga side "pader" ay langit-hanggang-damuhan naman */
+/* mas maliit na lalim (--roomd) para hindi masyadong "malawak" —
+   mas malapit na ang likod na bakod kaysa dati */
+.room3d-garden .room3d { --roomceil: 21vh; --roomd: 40vw; }
+.room3d-garden .room3d-viewport { z-index: 1; }
+
+.room3d-floor-grass {
+  background:
+    repeating-linear-gradient(90deg, rgba(122, 146, 104, 0.14) 0 3px, transparent 3px 7vw),
+    linear-gradient(#b9cba3 0%, #a3b98c 55%, #8fa878 100%);
+}
+
+.room3d-ceiling-sky {
+  background: linear-gradient(#fbe7ee 0%, #f6d9e3 55%, #e9d3bd 100%);
+}
+
+/* mga bagay na nakalatag sa damuhan — bawat isa ay nasa sariling
+   pwesto sa loob ng floor's local box */
+.room3d-ground-prop {
+  position: absolute;
+  bottom: 6%;
+  height: auto;
+  pointer-events: none;
+}
+
+.room3d-ground-1 { left: 30%; width: 6vw; bottom: 70%; }
+.room3d-ground-2 { left: 45%; width: 4.4vw; bottom: 77%; }
+.room3d-ground-3 { left: 60%; width: 3.6vw; bottom: 66%; }
+.room3d-ground-4 { left: 22%; width: 2.6vw; bottom: 74%; }
+.room3d-ground-5 { left: 68%; width: 1.6vw; bottom: 81%; }
+.room3d-ground-6 { left: 38%; width: 1.4vw; bottom: 65%; }
+.room3d-ground-7 { left: 76%; width: 3vw; bottom: 72%; }
+.room3d-ground-8 { left: 10%; width: 1.8vw; bottom: 68%; }
+.room3d-ground-9 { left: 52%; width: 2.2vw; bottom: 62%; }
+
+/* daanang bato mula sa pintuan patungo sa gitna — nagpapatunay
+   na tunay na labas ito, hindi sahig ng silid */
+.garden3d-path {
+  position: absolute;
+  left: 66%;
+  bottom: 58%;
+  width: 30%;
+  height: 26%;
+  pointer-events: none;
+}
+
+.garden3d-stone {
+  position: absolute;
+  width: 3.6vw;
+  height: 1.2vw;
+  background: #e5d8c8;
+  border: 0.14vw solid #bfa98f;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+.garden3d-stone-1 { left: 82%; bottom: 78%; width: 3vw; }
+.garden3d-stone-2 { left: 58%; bottom: 56%; width: 3.4vw; }
+.garden3d-stone-3 { left: 34%; bottom: 34%; width: 3.9vw; }
+.garden3d-stone-4 { left: 12%; bottom: 12%; width: 4.4vw; }
+.garden3d-stone-5 { left: 46%; bottom: 0%; width: 4.8vw; }
+
+.garden3d-sun {
+  position: absolute;
+  bottom: 12%;
+  right: 10%;
+  width: 5.5vw;
+  height: 5.5vw;
+  filter: drop-shadow(0 0 1.6vw rgba(236, 210, 143, 0.8));
+}
+
+.garden3d-cloud {
+  position: absolute;
+  pointer-events: none;
+}
+
+.garden3d-cloud-1 { bottom: 30%; left: 12%; width: 9vw; }
+.garden3d-cloud-2 { bottom: 45%; left: 55%; width: 7vw; }
+.garden3d-cloud-3 { bottom: 18%; left: 78%; width: 6vw; }
+
+.garden3d-bird {
+  position: absolute;
+  width: 3vw;
+  pointer-events: none;
+}
+
+.garden3d-bird-1 { bottom: 55%; left: 30%; }
+.garden3d-bird-2 { bottom: 40%; left: 68%; width: 2.2vw; }
+
+/* bakod sa likod na may mga painting, at malalayong burol sa
+   itaas nito para lumalim pa ang tanawin sa likod ng bakod */
+.room3d-wall-fence {
+  background: linear-gradient(#f6d9e3 0%, #e7d6c2 45%, #b9cba3 100%);
+  display: flex;
+  align-items: flex-end;
+  overflow: visible;
+}
+
+.garden3d-fence {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8%;
+  width: 100%;
+  height: 5.4vw;
+}
+
+.garden3d-frames {
+  position: absolute;
+  bottom: 16%;
+  top: auto;
+  left: 10%;
+  right: 10%;
+}
+
+.garden3d-frames .hanging-frame {
+  width: 12vw;
+}
+
+/* dalawang mukhang naka-krus (90°) = may tunay na katawan ang puno
+   mula sa kahit anong anggulo, hindi flat na "cardboard cutout" */
+.garden3d-tree {
+  position: absolute;
+  bottom: 6%;
+  width: 11vw;
+  aspect-ratio: 220 / 340;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.garden3d-tree .prop-face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.garden3d-tree-back-l { left: 1%; }
+.garden3d-tree-back-r { right: 1%; transform: scaleX(-1); }
+
+/* malalayong burol — parehong ginagamit sa likod na bakod at sa
+   itaas ng mga gilid na "pader", para hindi tuwid/matigas ang
+   linya sa pagitan ng langit at lupa (parang totoong horizon) */
+.garden3d-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 42%;
+  height: 22%;
+  pointer-events: none;
+  opacity: 0.8;
+  background:
+    radial-gradient(50% 100% at 16% 100%, #b9cba3 0 60%, transparent 61%),
+    radial-gradient(42% 88% at 46% 100%, #aec298 0 60%, transparent 61%),
+    radial-gradient(48% 96% at 78% 100%, #b5c89e 0 60%, transparent 61%);
+}
+
+.garden3d-horizon-side {
+  bottom: 46%;
+  height: 18%;
+}
+
+/* kaliwa/kanan na "pader" — sky-to-grass gradient para tuloy-tuloy
+   sa langit at damuhan, hindi parang solid na pader */
+.room3d-wall-sky {
+  background: linear-gradient(#fbe7ee 0%, #f2ddd7 45%, #a3b98c 100%);
+}
+
+.garden3d-bush {
+  position: absolute;
+  bottom: 0;
+  width: 13vw;
+  aspect-ratio: 170 / 100;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  filter: drop-shadow(0 0.5vw 0.5vw rgba(95, 66, 56, 0.2));
+}
+
+.garden3d-bush .prop-face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.garden3d-bush-left { left: 65vw; }
+.garden3d-bush-right { left: 15vw; }
+.garden3d-bush-left-far { left: 100vw; width: 10vw; }
+.garden3d-bush-right-far { left: 45vw; width: 10vw; }
+
+/* pinto pabalik sa bahay — pinalapit at pinalaki para sa hardin
+   (hindi na katulad ng malalim na 93vw sa loob ng mga kwarto),
+   dahil dito naging malaki ang damuhan sa unahan at natatabunan
+   dati ang pinto — ngayon, malapit sa camera kaya laging kitang-
+   kita at malaki ang exit door */
+.room3d-exit-garden {
+  left: 75vw;
+  width: 16vw;
+}
+
+.garden3d-butterfly {
+  position: absolute;
+  top: 35%;
+  left: 30vw;
+}
+
+.garden3d-butterfly-2 {
+  position: absolute;
+  top: 55%;
+  left: 62vw;
+}
+
+.garden3d-rose {
+  position: absolute;
+  bottom: 4vh;
+  pointer-events: none;
+}
+
+.garden3d-rose-1 { left: 20vw; }
+.garden3d-rose-2 { right: 18vw; }
+
+/* mahinang liwanag sa itaas ng screen — flat overlay (hindi
+   umiikot sa 3D camera) na pumapatong sa hard na sulok ng
+   kisame/pader para maging mas malabo at hangin ang dating,
+   hindi litaw na "sulok ng kahon" */
+.garden3d-sky-glow {
+  position: absolute;
+  inset: 0 0 62% 0;
+  background: radial-gradient(ellipse 65% 70% at 50% 0%, rgba(255, 253, 250, 0.4), transparent 72%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* title bilang flat overlay sa itaas (hindi kabilang sa 3D world,
+   dahil bukas/walang tunay na "likod na pader" ang hardin) */
+.room3d-title-garden {
+  position: absolute;
+  top: 4vh;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 2.4vw;
+  font-style: italic;
+  z-index: 5;
+  pointer-events: none;
+  white-space: nowrap;
+}
 
 /* ── ROOMS (shared interior bones) ──────────────── */
 .room {
@@ -1031,76 +2591,13 @@ button {
   padding-bottom: 12vh;
 }
 
-.room-wall {
-  position: absolute;
-  inset: 0 0 16vh 0;
-}
-
-.room-wall-gallery {
-  background-color: #fbeee6;
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(232, 167, 180, 0.16) 0 46px,
-      transparent 46px 92px
-    ),
-    radial-gradient(circle at 23px 30px, rgba(199, 107, 132, 0.14) 4px, transparent 5px);
-  background-size: 92px 100%, 92px 84px;
-}
-
-.room-wall-kitty {
-  background-color: #fbe3ea;
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(232, 167, 180, 0.28) 0 40px,
-      transparent 40px 80px
-    ),
-    radial-gradient(circle at 20px 24px, rgba(199, 107, 132, 0.2) 5px, transparent 6px),
-    radial-gradient(circle at 60px 64px, rgba(217, 178, 95, 0.16) 3.6px, transparent 4.6px);
-  background-size: 80px 100%, 80px 80px, 80px 80px;
-}
-
-.room-rail {
-  position: absolute;
-  top: 15vh;
-  left: 0;
-  right: 0;
-  height: 7px;
-  background: var(--rose);
-  border-top: 2px solid var(--rose-deep);
-  border-bottom: 2px solid var(--rose-deep);
-  opacity: 0.65;
-}
-
-.room-title {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding-top: 4.5vh;
-  font-size: clamp(1.9rem, 4vw, 2.7rem);
-  font-style: italic;
-}
-
-.room-frames {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4vh 3vw;
-  padding: 4vh 6vw 6vh;
-  max-width: 1150px;
-  margin: 0 auto;
-}
-
 /* nakasabit na frame na may string at pako */
 .hanging-frame {
   position: relative;
-  width: clamp(180px, 21vw, 250px);
+  width: 19vw;
   background: none;
   border: none;
-  padding: 36px 0 0;
+  padding: 2.8vw 0 0;
   transform: rotate(var(--tilt, 0deg));
   transition: transform 0.28s ease;
 }
@@ -1115,21 +2612,21 @@ button {
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 11px;
-  height: 11px;
+  width: 0.85vw;
+  height: 0.85vw;
   background: var(--gold);
-  border: 2px solid var(--rose-deep);
+  border: 0.16vw solid var(--rose-deep);
   border-radius: 50%;
   z-index: 2;
 }
 
 .frame-string {
   position: absolute;
-  top: 5px;
+  top: 0.4vw;
   left: 50%;
   transform: translateX(-50%);
   width: 72%;
-  height: 32px;
+  height: 2.5vw;
   background:
     linear-gradient(to bottom left, transparent 48.8%, var(--rose-deep) 48.8% 51.2%, transparent 51.2%) left / 50% 100% no-repeat,
     linear-gradient(to bottom right, transparent 48.8%, var(--rose-deep) 48.8% 51.2%, transparent 51.2%) right / 50% 100% no-repeat;
@@ -1137,14 +2634,17 @@ button {
 
 .hanging-frame-body {
   display: block;
-  background: var(--paper-deep);
-  border: 3px solid var(--rose-deep);
-  border-radius: 12px;
-  padding: 8px 8px 5px;
+  background: linear-gradient(145deg, #fff7f0, #efd4db);
+  border: 0.23vw solid var(--rose-deep);
+  border-radius: 0.9vw;
+  padding: 0.6vw 0.6vw 0.4vw;
   box-shadow:
-    0 0 0 4px var(--blush),
-    0 0 0 6px var(--rose),
-    0 10px 18px rgba(122, 61, 82, 0.25);
+    inset 0.16vw 0.16vw 0 rgba(255, 255, 255, 0.9),
+    inset -0.16vw -0.18vw 0.12vw rgba(122, 61, 82, 0.4),
+    0 0 0 0.3vw var(--blush),
+    0 0 0 0.47vw var(--rose),
+    0.35vw 0.7vw 0.9vw rgba(122, 61, 82, 0.42),
+    0.7vw 1.4vw 1.9vw rgba(122, 61, 82, 0.28);
 }
 
 .hanging-frame-art {
@@ -1156,198 +2656,14 @@ button {
 
 .hanging-frame-plaque {
   display: block;
-  padding-top: 6px;
+  padding-top: 0.45vw;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.08rem;
+  font-size: 1.35vw;
   font-weight: 700;
   font-style: italic;
   color: var(--berry);
   text-align: center;
 }
-
-.room-floor {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 16vh;
-  min-height: 96px;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(95, 66, 56, 0.16) 0 3px,
-      transparent 3px 120px
-    ),
-    linear-gradient(#dcb39f 0%, #cfa088 60%, #c08b70 100%);
-  border-top: 3px solid var(--rose-deep);
-}
-
-.room-rug {
-  position: absolute;
-  top: 18%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(460px, 52vw);
-  height: 58%;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse at center, var(--blush) 0 38%, var(--paper-deep) 38% 58%, var(--rose) 58% 78%, var(--paper-deep) 78%);
-  border: 2.6px solid var(--rose-deep);
-  opacity: 0.95;
-}
-
-.room-resident {
-  position: absolute;
-  bottom: 32%;
-  right: 12vw;
-}
-
-.room-exit {
-  position: absolute;
-  left: 2vw;
-  bottom: 16vh;
-  width: clamp(110px, 12vw, 150px);
-  z-index: 3;
-  cursor: pointer;
-  transition: filter 0.25s ease;
-}
-
-.room-exit:hover,
-.room-exit:focus-visible {
-  filter: drop-shadow(0 0 12px rgba(217, 178, 95, 0.7));
-  outline: none;
-}
-
-.room-window {
-  position: absolute;
-  right: 2.4vw;
-  top: 17vh;
-  width: clamp(150px, 15vw, 200px);
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* Kitty parlor extras */
-.kitty-shelf {
-  position: absolute;
-  left: 8vw;
-  bottom: 110%;
-  display: flex;
-  align-items: flex-end;
-  gap: 16px;
-  padding: 8px 18px 6px;
-  background: var(--wood);
-  border: 2.6px solid var(--rose-deep);
-  border-radius: 8px;
-  box-shadow: 0 5px 0 rgba(199, 107, 132, 0.35);
-}
-
-.room-floor-kitty { position: absolute; }
-
-.kitty-cushion {
-  position: absolute;
-  right: 9vw;
-  bottom: 24%;
-  width: min(200px, 22vw);
-  height: 44px;
-  background: var(--rose);
-  border: 2.6px solid var(--rose-deep);
-  border-radius: 50%;
-}
-
-.room-resident-kitty {
-  right: 11vw;
-  bottom: 42%;
-}
-
-/* ── BUNNY GARDEN ───────────────────────────────── */
-.garden-room {
-  padding-bottom: 10vh;
-}
-
-.garden-sky {
-  position: absolute;
-  inset: 0 0 52vh 0;
-  background: linear-gradient(#fbe7ee 0%, #f9dde7 70%, #ecd9c9 100%);
-}
-
-.garden-sun {
-  position: absolute;
-  top: 5vh;
-  right: 9vw;
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #f7e9b8 0 55%, var(--gold) 100%);
-  box-shadow: 0 0 44px 18px rgba(217, 178, 95, 0.45);
-}
-
-.garden-meadow {
-  position: absolute;
-  inset: 48vh 0 0 0;
-  background: linear-gradient(#cfdcbc 0%, #b9cba3 45%, #97ad80 100%);
-}
-
-.room-title-garden {
-  padding-top: 4vh;
-}
-
-.garden-tree {
-  position: absolute;
-  top: 16vh;
-  width: min(220px, 18vw);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.garden-tree-left { left: -30px; }
-.garden-tree-right { right: -30px; transform: scaleX(-1); }
-
-.garden-fence-strip {
-  position: relative;
-  z-index: 2;
-  margin-top: 2vh;
-}
-
-.garden-fence {
-  position: absolute;
-  top: 46px;
-  left: 0;
-  width: 100%;
-  height: 74px;
-}
-
-.garden-fence-frames {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 3vh 2.6vw;
-  padding: 0 6vw;
-  max-width: 1150px;
-  margin: 0 auto;
-}
-
-.garden-fence-frames .hanging-frame {
-  width: clamp(165px, 17vw, 215px);
-}
-
-.garden-field {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  align-items: flex-end;
-  gap: 2vh 3vw;
-  padding: 5vh 8vw 4vh;
-}
-
-.garden-butterfly-1 { position: absolute; top: 22vh; left: 22vw; z-index: 2; }
-.garden-butterfly-2 { position: absolute; top: 32vh; right: 20vw; z-index: 2; }
-.garden-berry { position: absolute; bottom: 8vh; left: 8vw; z-index: 2; }
-.garden-rose-1 { position: absolute; bottom: 12vh; right: 7vw; z-index: 2; }
-.garden-rose-2 { position: absolute; bottom: 6vh; left: 30vw; z-index: 2; }
 
 /* ── Lightbox ───────────────────────────────────── */
 .lightbox {
@@ -1375,6 +2691,7 @@ button {
 .lightbox-card {
   position: relative;
   width: min(520px, 94vw);
+  overflow: visible;
   background: var(--paper);
   border: 3px solid var(--rose-deep);
   border-radius: 18px;
@@ -1455,12 +2772,16 @@ button {
   background-size: 90px 90px, 70px 70px, 60px 60px, 100% 100%;
 }
 
+/* bawat elemento sa scene ay porsyento ng lapad ng frame */
 .scene-spot {
   position: absolute;
 }
 
-.scene-house { width: 210px; display: block; }
-.scene-gate { width: 150px; display: block; }
+.scene-spot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 .scene-blanket {
   position: absolute;
@@ -1547,35 +2868,217 @@ button {
 
 /* ── Responsive ─────────────────────────────────── */
 @media (max-width: 900px) {
-  .outside-tree { display: none; }
-  .outside-window { bottom: 42vh; left: 3vw; width: 26vw; }
-  .outside-arch { width: 24vw; right: 2vw; }
-  .outside-mailbox { left: 4vw; bottom: 16vh; width: 64px; }
-  .outside-kitty { left: auto; right: 6vw; }
-  .room-window { display: none; }
-  .garden-tree { display: none; }
+  /* panatilihing NAKASENTRO ang templo — mas malaki habang lumiliit
+     ang screen; huwag kalimutang i-reset ang translateX centering */
+  .outside-house { width: 86vw; left: 50%; transform: translateX(-50%); bottom: 13vh; }
+  .outside-urn { width: 8.5vw; }
+  .outside-urn-l { left: 1vw; }
+  .outside-urn-r { right: 1vw; }
+  .outside-stele { left: 3vw; bottom: 5vh; width: 9vw; }
+  .outside-catpeek { left: 24vw; bottom: 13vh; width: 9vw; }
+  .outside-visitor-bunny { right: 25vw; bottom: 12vh; width: 6vw; }
 }
 
 @media (max-width: 640px) {
   body { font-size: 16px; }
 
-  .outside-sign { width: 74vw; top: 6vh; }
-  .outside-door { width: 58vw; }
-  .outside-window { width: 34vw; bottom: 46vh; }
-  .outside-arch { width: 30vw; }
-  .outside-bunny-2 { display: none; }
+  /* portrait: malaking NAKASENTRONG templo, mas malaking foreground */
+  .outside-sky { inset: 0 0 32vh 0; }
+  .outside-ground { height: 32vh; }
+  .outside-house { width: 96vw; left: 50%; transform: translateX(-50%); bottom: 22vh; }
+  .outside-catpeek { left: 22vw; bottom: 24vh; width: 12vw; }
+  .outside-stele { left: 3vw; bottom: 5vh; width: 13vw; }
+
+  /* buong-lapad na bahaghari + masayang langit sa telepono */
+  .outside-rainbow { top: 3vh; width: 116vw; }
+  .outside-happycloud-1 { top: 10vh; left: 3vw; width: 32vw; }
+  .outside-happycloud-2 { top: 22vh; right: 2vw; width: 30vw; }
+  .outside-balloon-1 { left: 6vw; width: 12vw; top: 30vh; }
+  .outside-balloon-2 { right: 5vw; width: 10vw; top: 25vh; }
+  .outside-balloon-3 { display: none; }
+  .outside-balloon-4 { display: none; }
+  .outside-star-1 { left: 45vw; width: 5.5vw; top: 8vh; }
+  .outside-star-2 { right: 8vw; width: 5vw; top: 35vh; }
+  .outside-star-3 { display: none; }
+  .outside-heart-1 { left: 8vw; width: 4.5vw; }
+  .outside-heart-2 { right: 10vw; width: 3.6vw; }
+  .outside-heart-3, .outside-heart-4, .outside-heart-5 { display: none; }
+  .outside-butterfly-3 { top: 40vh; left: 8vw; }
+
+  /* linisin ang gilid; iwan ang malagong damo at ilang bulaklak */
+  .outside-urn, .outside-visitor-bunny, .outside-bush, .outside-basket,
+  .outside-sleepy-bunny, .outside-ground-bird, .outside-bee, .outside-spark-3,
+  .outside-flower-1, .outside-flower-2, .outside-flower-3, .outside-flower-4,
+  .outside-flower-5, .outside-mushroom-1, .outside-mushroom-2,
+  .outside-tuft-3, .outside-tuft-4, .outside-tuft-5 { display: none; }
+  .outside-flower-6 { right: 9vw; bottom: 4vh; width: 7vw; }
+  .outside-mushroom-3 { right: 3vw; bottom: 6vh; width: 8vw; }
+  .outside-tuft-1 { left: 1vw; width: 15vw; bottom: 1vh; }
+  .outside-tuft-2 { left: 17vw; width: 13vw; bottom: 0.5vh; }
+  .outside-tuft-6 { right: 17vw; width: 13vw; bottom: 0.5vh; }
+  .outside-tuft-7 { right: 1vw; width: 15vw; bottom: 1vh; }
+
+  /* punan ang gitnang langit sa telepono */
+  .outside-hab { top: 26vh; left: 50vw; width: 25vw; }
+  .outside-cloud-6 { top: 30vh; left: 3vw; width: 30vw; }
+  .outside-happycloud-3 { top: 39vh; right: 3vw; width: 30vw; }
+  .outside-bird-4 { top: 30vh; left: 21vw; width: 7vw; animation: none; }
+  .outside-bird-5 { top: 44vh; left: 27vw; width: 6vw; animation: none; }
+  .outside-spark-6 { top: 37vh; right: 22vw; }
+  .outside-star-4 { top: 33vh; left: 13vw; width: 5vw; }
+  .outside-heart-6 { top: 46vh; left: 42vw; width: 4vw; }
+
+  /* dagdag na damuhan sa telepono */
+  .outside-tulip-1 { left: 3vw; bottom: 12vh; width: 9vw; }
+  .outside-tulip-2 { right: 3vw; bottom: 13vh; width: 8vw; }
+  .outside-tulip-3 { display: none; }
+  .outside-flower-7 { display: none; }
+  .outside-mushroom-4 { left: 14vw; bottom: 3vh; width: 8vw; }
+  .outside-ladybug { left: 27vw; bottom: 15vh; width: 5vw; }
+  .outside-hop-bunny { right: 19vw; bottom: 11vh; width: 11vw; }
 
   .hanging-frame { width: min(72vw, 260px); }
-  .room-exit { width: 96px; bottom: 18vh; }
-  .room-resident { right: 4vw; }
   .kitty-shelf { display: none; }
 
-  .hallway { --hallw: 92vw; --hallceil: 13vh; }
-  .hall-viewport { perspective: 620px; }
-  .hall-door { width: 330px; left: 460px; }
-  .hall-art, .hall-prop, .hall-lamp, .hall-chandelier { display: none; }
+  /* ── GENUINE mobile reflow, hindi lang inherited na desktop vw/vh
+     formula (na-verify sa Playwright na sanhi ito ng masyadong
+     mataas na kisame, masyadong maliit na pinto/pintura, at
+     "makitid na shaft" na pakiramdam sa portrait phones). Bawat
+     value dito ay clamp() na may TUNAY na px floor/ceiling — hindi
+     open-ended vw/vh scaling — dahil ang buong corridor ay 3D-
+     transformed (rotateY sa pader), kaya ang crush factor papunta
+     sa screen ay HINDI pareho sa lahat ng direksyon: ~0.63 lang ang
+     onscreen scale ng WIDTH ng malapit na frame pero ~0.82-0.87 ang
+     scale ng TAAS ng pinto (mas kaunti ang crush sa vertical dahil
+     rotateY ay horizontal foreshortening lang). Na-verify ang mga
+     ratios na ito gamit ang getBoundingClientRect vs offsetWidth
+     bago at pagkatapos ng bawat pagbabago dito. */
+  .hallway { --hallw: 94vw; --hallceil: clamp(95px, 16vh, 135px); }
+  /* mas malaking perspective value = mas banayad/hindi masyadong
+     matalim ang convergence papunta sa vanishing point — binawasan
+     ang "narrow shaft" na pakiramdam nang hindi ginagalaw ang
+     --hallw (iyon ang nag-aalign sa mga pinto sa camera walk-to
+     targets sa Hallway.jsx, delikado kung babaguhin) */
+  .hall-viewport { perspective: 75vw; }
+
+  /* mas malapad na walkway strip kumpara sa mga pader — dating
+     30%/40% lang (parang manipis na sinulid); ngayon halos 2/3 ng
+     buong sahig ang runner mismo */
+  .hall-runner { left: 15%; width: 70%; }
+
+  /* ── PINTO: target ~42-50% ng viewport height. Ang TAAS ay
+     halos hindi crushed (~0.82-0.87 scale) kaya sapat na ang
+     modest na px floor/ceiling dito. ── */
+  .hall-door { --doorw: clamp(210px, 64vw, 290px); }
+  .hall-door-end { --doorw: clamp(165px, 51vw, 230px); }
+
+  /* ── MGA PINTURA: bawat laki ay may sariling --fw (frame width)
+     na custom property — ito ang REFERENCE na ginagamit ng shared
+     shadow/bevel/glow formula sa ibaba, kaya proportional lagi ang
+     anino sa TUNAY na laki ng bawat partikular na frame, hindi
+     hiwalay/fixed na numero. Target: mas malaki, bumabasa bilang
+     tunay na gallery piece — pinaka-malapit na instance (hall-art-a,
+     ~0.63 scale) ang pangunahing target; ang mas malalayong pwesto
+     ng parehong class ay talagang mananatiling mas maliit pa rin
+     (sinadya — atmospheric depth cue). */
+  .hall-art-sm { --fw: clamp(1350px, 378vw, 1520px); width: var(--fw); }
+  .hall-art-md { --fw: clamp(1420px, 397vw, 1600px); width: var(--fw); }
+  .hall-art-lg { --fw: clamp(290px, 80vw, 330px); width: var(--fw); }
+  .hall-art-gold { --fw: clamp(1700px, 475vw, 1900px); width: var(--fw); }
+
+  /* MAHALAGA: WIDTH crush (~0.04) at HEIGHT crush (~0.85-0.9) ay
+     LUBHANG magkaiba sa ilalim ng rotateY (horizontal-lang ang
+     foreshortening). Kung hahayaan na LANG ang taas ay sumunod sa
+     4:3 aspect-ratio ng .scene batay sa napakalaking --fw (para sa
+     sm/md/gold), lalabas itong GROTESQUELY MATANGKAD na guhit sa
+     screen (na-verify: 76px lapad × 1244px taas!). Kailangang
+     EXPLICIT at HIWALAY ang taas mula sa --fw, at ang .scene ay
+     dapat pumuno sa BUONG taas na iyon (hindi sundin ang sarili
+     nitong aspect-ratio) para tamang hugis-frame ang lumabas. */
+  .hall-art-sm, .hall-art-md { height: clamp(160px, 45vw, 190px); }
+  .hall-art-gold { height: clamp(190px, 53vw, 225px); }
+  .hall-art-sm .scene, .hall-art-md .scene, .hall-art-gold .scene {
+    height: 100%;
+  }
+
+  /* ── ANINO/BEVEL/BORDER: DIRECTLY per-class ang mga value dito,
+     HINDI shared calc(var(--fw)*X) formula. Dahilan: na-verify sa
+     Playwright na LUBHANG magkaiba ang "crush ratio" (onscreen ÷
+     authored) ng bawat class — ~0.30 para sa hall-art-lg (malapit
+     sa hinge ng pader) pero ~0.04 lang para sa sm/md/gold (malalim
+     ang pwesto nila sa pader) — halos 7-8x na pagkakaiba! Ibig
+     sabihin, kung IISANG porsyento lang ang gagamitin sa lahat ng
+     class (calc(var(--fw)*0.06) halimbawa), grotesquely malaki ang
+     lalabas na anino sa sm/md/gold kumpara sa lg. Sa halip, bawat
+     class ay may SARILING px value, kinalkula mula sa: target =
+     (porsyento ng ONSCREEN frame width) ÷ (crush ratio ng partikular
+     na class), para pare-pareho ang FINAL onscreen na proporsyon
+     (blur ~6%, spread ~2.5%, opacity 0.15-0.20) sa lahat ng laki. */
+  .hall-art-lg {
+    --border-w: 9px; --bevel: 9px; --bevel-blur: 8px;
+    --mat1: 5px; --mat2: 8px;
+    --sh1y: 9px; --sh1blur: 19px; --sh2y: 14px; --sh2blur: 25px;
+  }
+  .hall-art-sm {
+    --border-w: 46px; --bevel: 46px; --bevel-blur: 38px;
+    --mat1: 23px; --mat2: 38px;
+    --sh1y: 46px; --sh1blur: 90px; --sh2y: 68px; --sh2blur: 120px;
+  }
+  .hall-art-md {
+    --border-w: 46px; --bevel: 46px; --bevel-blur: 38px;
+    --mat1: 23px; --mat2: 38px;
+    --sh1y: 46px; --sh1blur: 92px; --sh2y: 69px; --sh2blur: 122px;
+  }
+  .hall-art-gold {
+    --border-w: 56px; --bevel: 56px; --bevel-blur: 46px;
+    --mat1: 28px; --mat2: 46px;
+    --sh1y: 56px; --sh1blur: 111px; --sh2y: 83px; --sh2blur: 148px;
+  }
+
+  .hall-art {
+    box-shadow:
+      inset var(--bevel) var(--bevel) 0 rgba(255, 255, 255, 0.95),
+      inset calc(var(--bevel) * -1) calc(var(--bevel) * -1.08) var(--bevel-blur) rgba(120, 58, 80, 0.55),
+      0 0 0 var(--mat1) var(--blush),
+      0 0 0 var(--mat2) var(--rose),
+      var(--castx) var(--sh1y) var(--sh1blur) rgba(70, 38, 52, 0.2),
+      calc(var(--castx) * 1.5) var(--sh2y) var(--sh2blur) rgba(70, 38, 52, 0.13);
+  }
+  /* gold's OWN base rule (desktop) redeclares its buong box-shadow
+     nang direkta (hindi lang custom props) gamit ang ibang kulay —
+     kaya kailangan itong i-override dito rin nang buo para gumana
+     ang bagong mobile --sh* values sa itaas */
+  .hall-art-gold {
+    box-shadow:
+      inset var(--bevel) var(--bevel) 0 rgba(255, 250, 224, 0.92),
+      inset calc(var(--bevel) * -1) calc(var(--bevel) * -1.08) var(--bevel-blur) rgba(66, 46, 16, 0.55),
+      0 0 0 22px #d9b25f,
+      0 0 0 34px #8a6a24,
+      var(--castx) var(--sh1y) var(--sh1blur) rgba(52, 36, 14, 0.2),
+      calc(var(--castx) * 1.5) var(--sh2y) var(--sh2blur) rgba(52, 36, 14, 0.13);
+  }
+
+  .hall-wall-left .hall-art-lg { --castx: 8px; }
+  .hall-wall-right .hall-art-lg { --castx: -8px; }
+  .hall-wall-left .hall-art-sm { --castx: 38px; }
+  .hall-wall-right .hall-art-sm { --castx: -38px; }
+  .hall-wall-left .hall-art-md { --castx: 38px; }
+  .hall-wall-right .hall-art-md { --castx: -38px; }
+  .hall-wall-left .hall-art-gold { --castx: 46px; }
+  .hall-wall-right .hall-art-gold { --castx: -46px; }
+
+  /* spotlight glow pool: proportional na blur din, per-class */
+  .hall-art-lg .hall-art-glowpool { filter: blur(3px); }
+  .hall-art-sm .hall-art-glowpool,
+  .hall-art-md .hall-art-glowpool { filter: blur(14px); }
+  .hall-art-gold .hall-art-glowpool { filter: blur(17px); }
+
+  /* panatilihin ang mga painting (gallery ito!); itago lang ang mga
+     nakatayong props/ilaw na sumisikip sa makitid na view sa telepono */
+  .hall-prop, .hall-lamp, .hall-tendril { display: none; }
   .hall-end-window { display: none; }
 
   .brand { font-size: 1.3rem; }
   .hint-bar { padding: 6px 22px; }
 }
+
